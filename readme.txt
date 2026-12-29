@@ -1,5 +1,5 @@
 === Familienstammbaum ===
-Contributors: makunia
+Contributors: makunia89
 Tags: family tree, genealogy, gedcom, pedigree, stammbaum
 Requires at least: 5.8
 Tested up to: 7.2
