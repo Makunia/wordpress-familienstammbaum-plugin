@@ -21,7 +21,7 @@ msgstr "Familienstammbaum"
 msgid "Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [familienstammbaum] shortcode."
 msgstr "Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Archiv mit Bildern und Urkunden je Person, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [familienstammbaum]."
 
-#: familienstammbaum.php:101
+#: familienstammbaum.php:103
 msgid "Open family tree"
 msgstr "Stammbaum öffnen"
 
@@ -31,12 +31,12 @@ msgid "Family Tree"
 msgstr "Stammbaum"
 
 #: includes/class-fst-admin.php:25
-#: includes/class-fst-admin.php:90
+#: includes/class-fst-admin.php:93
 msgid "Persons"
 msgstr "Personen"
 
 #: includes/class-fst-admin.php:26
-#: includes/class-fst-admin.php:163
+#: includes/class-fst-admin.php:166
 msgid "Import / Export"
 msgstr "Import / Export"
 
@@ -48,372 +48,372 @@ msgstr "Einstellungen"
 msgid "Click a person to see details and add relatives. The arrow (›) at the edge takes you to further generations; double-click makes a person the main person. On your site, embed the tree with <code>[familienstammbaum]</code>."
 msgstr "Klicken Sie auf eine Person, um Details zu sehen und Angehörige hinzuzufügen. Mit dem Pfeil (›) am Rand gelangen Sie zu weiteren Generationen; Doppelklick macht eine Person zur Hauptperson. Im Frontend binden Sie den Baum mit <code>[familienstammbaum]</code> ein."
 
-#: includes/class-fst-admin.php:84
+#: includes/class-fst-admin.php:87
 #: includes/class-fst-i18n.php:18
 msgid "male"
 msgstr "männlich"
 
-#: includes/class-fst-admin.php:85
+#: includes/class-fst-admin.php:88
 #: includes/class-fst-i18n.php:19
 msgid "female"
 msgstr "weiblich"
 
-#: includes/class-fst-admin.php:86
+#: includes/class-fst-admin.php:89
 #: includes/class-fst-i18n.php:20
 msgid "unknown"
 msgstr "unbekannt"
 
-#: includes/class-fst-admin.php:91
+#: includes/class-fst-admin.php:94
 msgid "Edit in the tree"
 msgstr "Im Stammbaum bearbeiten"
 
-#: includes/class-fst-admin.php:96
+#: includes/class-fst-admin.php:99
 msgid "Search persons"
 msgstr "Personen suchen"
 
-#: includes/class-fst-admin.php:97
+#: includes/class-fst-admin.php:100
 msgid "Name, year or ID"
 msgstr "Name, Jahr oder ID"
 
-#: includes/class-fst-admin.php:98
+#: includes/class-fst-admin.php:101
 msgid "Search"
 msgstr "Suchen"
 
 #. translators: %d: number of persons.
-#: includes/class-fst-admin.php:101
+#: includes/class-fst-admin.php:104
 msgid "%d person found."
 msgid_plural "%d persons found."
 msgstr[0] "%d Person gefunden."
 msgstr[1] "%d Personen gefunden."
 
-#: includes/class-fst-admin.php:104
+#: includes/class-fst-admin.php:107
 msgid "ID"
 msgstr "ID"
 
-#: includes/class-fst-admin.php:104
+#: includes/class-fst-admin.php:107
 msgid "Name"
 msgstr "Name"
 
-#: includes/class-fst-admin.php:104
+#: includes/class-fst-admin.php:107
 #: includes/class-fst-i18n.php:105
 msgid "Sex"
 msgstr "Geschlecht"
 
-#: includes/class-fst-admin.php:104
+#: includes/class-fst-admin.php:107
 #: includes/class-fst-i18n.php:79
 msgid "Birth"
 msgstr "Geburt"
 
-#: includes/class-fst-admin.php:104
+#: includes/class-fst-admin.php:107
 #: includes/class-fst-i18n.php:82
 msgid "Death"
 msgstr "Tod"
 
-#: includes/class-fst-admin.php:104
+#: includes/class-fst-admin.php:107
 msgid "Actions"
 msgstr "Aktionen"
 
 #. translators: %s: link to the tree editor.
-#: includes/class-fst-admin.php:112
+#: includes/class-fst-admin.php:115
 msgid "No persons yet. Create the first person in the %s or import a GEDCOM file."
 msgstr "Keine Personen vorhanden. Legen Sie die erste Person im %s an oder importieren Sie eine GEDCOM-Datei."
 
-#: includes/class-fst-admin.php:113
+#: includes/class-fst-admin.php:116
 msgid "family tree"
 msgstr "Stammbaum"
 
 #. translators: %s: birth name.
-#: includes/class-fst-admin.php:125
+#: includes/class-fst-admin.php:128
 msgid "née %s"
 msgstr "geb. %s"
 
 #. translators: %s: birth name.
-#: includes/class-fst-admin.php:126
+#: includes/class-fst-admin.php:129
 #: includes/class-fst-i18n.php:85
 msgid "living"
 msgstr "lebt"
 
 #. translators: %s: place.
-#: includes/class-fst-admin.php:129
-#: includes/class-fst-admin.php:130
+#: includes/class-fst-admin.php:132
+#: includes/class-fst-admin.php:133
 msgid "in %s"
 msgstr "in %s"
 
-#: includes/class-fst-admin.php:132
+#: includes/class-fst-admin.php:135
 msgid "Open in tree"
 msgstr "Im Baum öffnen"
 
-#: includes/class-fst-admin.php:133
+#: includes/class-fst-admin.php:136
 msgid "Really delete this person? All links to them will be removed."
 msgstr "Diese Person wirklich löschen? Alle Verbindungen zu ihr werden entfernt."
 
-#: includes/class-fst-admin.php:133
+#: includes/class-fst-admin.php:136
 #: includes/class-fst-i18n.php:77
 msgid "Delete"
 msgstr "Löschen"
 
-#: includes/class-fst-admin.php:164
+#: includes/class-fst-admin.php:167
 msgid "GEDCOM is the standard exchange format of genealogy programs (e.g. Ancestry, MyHeritage, Gramps, FamilySearch, Ahnenblatt)."
 msgstr "GEDCOM ist das Standard-Austauschformat für Genealogie-Programme (z. B. Ahnenblatt, Ancestry, MyHeritage, Gramps, FamilySearch)."
 
-#: includes/class-fst-admin.php:167
+#: includes/class-fst-admin.php:170
 msgid "Export"
 msgstr "Export"
 
 #. translators: %d: number of persons.
-#: includes/class-fst-admin.php:168
+#: includes/class-fst-admin.php:171
 msgid "Currently stored: %d person."
 msgid_plural "Currently stored: %d persons."
 msgstr[0] "Aktuell gespeichert: %d Person."
 msgstr[1] "Aktuell gespeichert: %d Personen."
 
-#: includes/class-fst-admin.php:172
+#: includes/class-fst-admin.php:175
 msgid "Download GEDCOM file"
 msgstr "GEDCOM-Datei herunterladen"
 
-#: includes/class-fst-admin.php:177
+#: includes/class-fst-admin.php:180
 msgid "Import"
 msgstr "Import"
 
-#: includes/class-fst-admin.php:182
+#: includes/class-fst-admin.php:185
 msgid "<strong>Delete all</strong> existing family tree data before the import"
 msgstr "Vorhandene Stammbaum-Daten vor dem Import <strong>vollständig löschen</strong>"
 
-#: includes/class-fst-admin.php:183
+#: includes/class-fst-admin.php:186
 msgid "Without this option the persons are added to the existing ones (possible duplicates). Imported are names, sex, birth/baptism, death/burial, occupation, notes, marriages and parent-child links."
 msgstr "Ohne diese Option werden die Personen zusätzlich angelegt (mögliche Dubletten). Importiert werden Namen, Geschlecht, Geburt/Taufe, Tod/Begräbnis, Beruf, Notizen, Ehen und Eltern-Kind-Beziehungen."
 
-#: includes/class-fst-admin.php:184
+#: includes/class-fst-admin.php:187
 msgid "Start import"
 msgstr "Importieren"
 
-#: includes/class-fst-admin.php:222
+#: includes/class-fst-admin.php:225
 msgid "Family Tree – Settings"
 msgstr "Stammbaum – Einstellungen"
 
-#: includes/class-fst-admin.php:227
+#: includes/class-fst-admin.php:230
 msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-#: includes/class-fst-admin.php:228
+#: includes/class-fst-admin.php:231
 msgid "Show the family tree to visitors who are not logged in"
 msgstr "Stammbaum auch für nicht angemeldete Besucher anzeigen"
 
-#: includes/class-fst-admin.php:231
+#: includes/class-fst-admin.php:234
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: includes/class-fst-admin.php:232
+#: includes/class-fst-admin.php:235
 msgid "Anonymize persons marked as “living”"
 msgstr "Als „lebend“ markierte Personen anonymisieren"
 
-#: includes/class-fst-admin.php:233
+#: includes/class-fst-admin.php:236
 msgid "Recommended (GDPR): data and photos of living persons are hidden; without further release only “Living person” is shown."
 msgstr "Empfohlen (DSGVO): Daten und Fotos lebender Personen werden dann ausgeblendet; ohne weitere Freigabe erscheint nur „Lebende Person“."
 
-#: includes/class-fst-admin.php:236
+#: includes/class-fst-admin.php:239
 msgid "Still show living persons with"
 msgstr "Lebende Personen trotzdem zeigen mit"
 
-#: includes/class-fst-admin.php:238
+#: includes/class-fst-admin.php:241
 msgid "Name (given name, surname and birth name)"
 msgstr "Name (Vor-, Nach- und Geburtsname)"
 
-#: includes/class-fst-admin.php:239
+#: includes/class-fst-admin.php:242
 #: includes/class-fst-i18n.php:106
 msgid "Date of birth"
 msgstr "Geburtsdatum"
 
-#: includes/class-fst-admin.php:240
+#: includes/class-fst-admin.php:243
 msgid "Only applies when anonymization above is on. Place of birth, photo, occupation, notes and marriage data always stay hidden."
 msgstr "Gilt nur, wenn die Anonymisierung oben aktiv ist. Geburtsort, Foto, Beruf, Notizen und Heiratsdaten bleiben immer verborgen."
 
-#: includes/class-fst-admin.php:244
+#: includes/class-fst-admin.php:247
 msgid "Who sees living persons in full?"
 msgstr "Wer sieht lebende Personen vollständig?"
 
-#: includes/class-fst-admin.php:253
+#: includes/class-fst-admin.php:256
 msgid "(always – may edit the family tree)"
 msgstr "(immer – darf den Stammbaum bearbeiten)"
 
-#: includes/class-fst-admin.php:255
+#: includes/class-fst-admin.php:258
 msgid "Everyone else – visitors who are not logged in and logged-in users without a released role – sees living persons only anonymized."
 msgstr "Alle anderen – nicht angemeldete Besucher und angemeldete Benutzer ohne freigegebene Rolle – sehen lebende Personen nur anonymisiert."
 
-#: includes/class-fst-admin.php:261
+#: includes/class-fst-admin.php:264
 msgid "Warning:"
 msgstr "Achtung:"
 
 #. translators: %s: name of the default user role.
-#: includes/class-fst-admin.php:266
+#: includes/class-fst-admin.php:269
 msgid "Anyone can register on this site. New users get the role “%s” – this role should not be released here."
 msgstr "Auf dieser Seite kann sich jeder registrieren. Neue Benutzer erhalten die Rolle „%s“ – diese Rolle sollte hier nicht freigegeben sein."
 
-#: includes/class-fst-admin.php:275
+#: includes/class-fst-admin.php:278
 msgid "Start person (ID)"
 msgstr "Startperson (ID)"
 
-#: includes/class-fst-admin.php:278
+#: includes/class-fst-admin.php:281
 msgid "The person the family tree opens with by default. The ID is shown on every person card."
 msgstr "Person, mit der der Stammbaum standardmäßig geöffnet wird. Die ID steht auf jeder Personenkarte."
 
-#: includes/class-fst-admin.php:281
+#: includes/class-fst-admin.php:284
 #: includes/class-fst-i18n.php:28
 msgid "Generations"
 msgstr "Generationen"
 
-#: includes/class-fst-admin.php:289
+#: includes/class-fst-admin.php:292
 msgid "Editing on the site"
 msgstr "Bearbeitung im Frontend"
 
-#: includes/class-fst-admin.php:290
+#: includes/class-fst-admin.php:293
 msgid "Authorized users (administrators, editors) may edit the tree directly on the website"
 msgstr "Berechtigte Benutzer (Administratoren, Redakteure) dürfen den Baum direkt auf der Webseite bearbeiten"
 
-#: includes/class-fst-admin.php:293
+#: includes/class-fst-admin.php:296
 msgid "Uninstall"
 msgstr "Deinstallation"
 
-#: includes/class-fst-admin.php:294
+#: includes/class-fst-admin.php:297
 msgid "Permanently remove all family tree data when the plugin is deleted"
 msgstr "Beim Löschen des Plugins alle Stammbaum-Daten unwiderruflich entfernen"
 
-#: includes/class-fst-admin.php:300
+#: includes/class-fst-admin.php:303
 msgid "Embedding with a shortcode"
 msgstr "Einbindung per Shortcode"
 
-#: includes/class-fst-admin.php:301
+#: includes/class-fst-admin.php:304
 msgid "family tree with the start person and default settings"
 msgstr "Stammbaum mit Startperson und Standard-Einstellungen"
 
-#: includes/class-fst-admin.php:304
+#: includes/class-fst-admin.php:307
 msgid "ID of the start person"
 msgstr "ID der Startperson"
 
-#: includes/class-fst-admin.php:305
+#: includes/class-fst-admin.php:308
 msgid "2 to 7"
 msgstr "2 bis 7"
 
-#: includes/class-fst-admin.php:306
+#: includes/class-fst-admin.php:309
 msgid "<code>ancestors</code> (default) or <code>descendants</code>"
 msgstr "<code>ancestors</code> (Standard) oder <code>descendants</code>"
 
-#: includes/class-fst-admin.php:307
+#: includes/class-fst-admin.php:310
 msgid "height of the area, e.g. <code>800px</code> or <code>80vh</code>"
 msgstr "Höhe des Bereichs, z. B. <code>800px</code> oder <code>80vh</code>"
 
-#: includes/class-fst-admin.php:308
+#: includes/class-fst-admin.php:311
 msgid "always turn off editing on this page"
 msgstr "Bearbeitung auf dieser Seite immer ausschalten"
 
-#: includes/class-fst-admin.php:310
+#: includes/class-fst-admin.php:313
 msgid "The German attribute names also work: <code>generationen</code>, <code>ansicht=\"vorfahren|nachkommen\"</code>, <code>hoehe</code>, <code>bearbeiten=\"nein\"</code>."
 msgstr "Die deutschen Attribute funktionieren weiterhin: <code>generationen</code>, <code>ansicht=\"vorfahren|nachkommen\"</code>, <code>hoehe</code>, <code>bearbeiten=\"nein\"</code>."
 
-#: includes/class-fst-admin.php:311
+#: includes/class-fst-admin.php:314
 msgid "Permission to edit: capability <code>fst_edit_tree</code> (given to administrators and editors on activation)."
 msgstr "Berechtigung zum Bearbeiten: Fähigkeit <code>fst_edit_tree</code> (bei Aktivierung an Administratoren und Redakteure vergeben)."
 
-#: includes/class-fst-admin.php:322
-#: includes/class-fst-admin.php:337
-#: includes/class-fst-admin.php:357
+#: includes/class-fst-admin.php:325
+#: includes/class-fst-admin.php:340
+#: includes/class-fst-admin.php:363
 msgid "You are not allowed to do this."
 msgstr "Keine Berechtigung."
 
-#: includes/class-fst-admin.php:341
+#: includes/class-fst-admin.php:346
 msgid "No file uploaded."
 msgstr "Keine Datei hochgeladen."
 
-#: includes/class-fst-admin.php:344
+#: includes/class-fst-admin.php:350
 msgid "The file is too large (max. 50 MB)."
 msgstr "Die Datei ist zu groß (max. 50 MB)."
 
 #. translators: 1: number of persons, 2: number of families.
-#: includes/class-fst-admin.php:351
-msgid "Import finished: %1$d persons and %2$d families imported."
-msgstr "Import abgeschlossen: %1$d Personen und %2$d Familien importiert."
+#: includes/class-fst-admin.php:357
+msgid "Import finished. Persons: %1$d, families: %2$d."
+msgstr "Import abgeschlossen. Personen: %1$d, Familien: %2$d."
 
-#: includes/class-fst-admin.php:361
+#: includes/class-fst-admin.php:367
 #: includes/class-fst-i18n.php:97
 msgid "Person deleted."
 msgstr "Person gelöscht."
 
-#: includes/class-fst-assets.php:77
+#: includes/class-fst-assets.php:89
 msgid "The family tree requires JavaScript."
 msgstr "Für den Stammbaum wird JavaScript benötigt."
 
-#: includes/class-fst-db.php:25
+#: includes/class-fst-db.php:29
 #: includes/class-fst-i18n.php:144
 msgid "Photo"
 msgstr "Foto"
 
-#: includes/class-fst-db.php:26
+#: includes/class-fst-db.php:30
 msgid "Birth certificate"
 msgstr "Geburtsurkunde"
 
-#: includes/class-fst-db.php:27
+#: includes/class-fst-db.php:31
 msgid "Baptism record"
 msgstr "Taufeintrag"
 
-#: includes/class-fst-db.php:28
+#: includes/class-fst-db.php:32
 msgid "Marriage certificate"
 msgstr "Heiratsurkunde"
 
-#: includes/class-fst-db.php:29
+#: includes/class-fst-db.php:33
 msgid "Death certificate"
 msgstr "Sterbeurkunde"
 
-#: includes/class-fst-db.php:30
+#: includes/class-fst-db.php:34
 msgid "Grave / gravestone"
 msgstr "Grab / Grabstein"
 
-#: includes/class-fst-db.php:31
+#: includes/class-fst-db.php:35
 msgid "Census / residence record"
 msgstr "Melde- / Einwohnerunterlage"
 
-#: includes/class-fst-db.php:32
+#: includes/class-fst-db.php:36
 msgid "Military record"
 msgstr "Militärunterlage"
 
-#: includes/class-fst-db.php:33
+#: includes/class-fst-db.php:37
 msgid "Letter / written document"
 msgstr "Brief / Schriftstück"
 
-#: includes/class-fst-db.php:34
+#: includes/class-fst-db.php:38
 #: includes/class-fst-i18n.php:145
 msgid "Other document"
 msgstr "Sonstiges Dokument"
 
-#: includes/class-fst-db.php:466
+#: includes/class-fst-db.php:470
 msgid "A person cannot be their own parent."
 msgstr "Eine Person kann nicht ihr eigener Elternteil sein."
 
-#: includes/class-fst-db.php:469
+#: includes/class-fst-db.php:473
 msgid "This link would create a loop in the family tree (the person is already a descendant)."
 msgstr "Diese Verbindung würde einen Kreis im Stammbaum erzeugen (die Person ist bereits Nachkomme)."
 
-#: includes/class-fst-db.php:478
-#: includes/class-fst-db.php:573
+#: includes/class-fst-db.php:482
+#: includes/class-fst-db.php:577
 msgid "This link already exists."
 msgstr "Diese Verbindung besteht bereits."
 
-#: includes/class-fst-db.php:481
+#: includes/class-fst-db.php:485
 msgid "This person already has a mother. Please remove the parent link first."
 msgstr "Für diese Person ist bereits eine Mutter eingetragen. Bitte zuerst die Eltern-Verbindung lösen."
 
-#: includes/class-fst-db.php:481
+#: includes/class-fst-db.php:485
 msgid "This person already has a father. Please remove the parent link first."
 msgstr "Für diese Person ist bereits ein Vater eingetragen. Bitte zuerst die Eltern-Verbindung lösen."
 
-#: includes/class-fst-db.php:512
+#: includes/class-fst-db.php:516
 msgid "A person cannot be married to themselves."
 msgstr "Eine Person kann nicht mit sich selbst verheiratet sein."
 
-#: includes/class-fst-db.php:517
+#: includes/class-fst-db.php:521
 msgid "These persons are already linked as a couple."
 msgstr "Diese Personen sind bereits als Paar verbunden."
 
-#: includes/class-fst-db.php:522
+#: includes/class-fst-db.php:526
 #: includes/class-fst-rest.php:352
 #: includes/class-fst-rest.php:412
 #: includes/class-fst-rest.php:448
@@ -424,32 +424,32 @@ msgstr "Diese Personen sind bereits als Paar verbunden."
 msgid "Person not found."
 msgstr "Person nicht gefunden."
 
-#: includes/class-fst-db.php:556
+#: includes/class-fst-db.php:560
 msgid "A person cannot be their own child."
 msgstr "Eine Person kann nicht ihr eigenes Kind sein."
 
-#: includes/class-fst-db.php:559
+#: includes/class-fst-db.php:563
 msgid "This link would create a loop in the family tree (the person is already an ancestor)."
 msgstr "Diese Verbindung würde einen Kreis im Stammbaum erzeugen (die Person ist bereits Vorfahre)."
 
-#: includes/class-fst-db.php:565
+#: includes/class-fst-db.php:569
 msgid "Invalid family."
 msgstr "Ungültige Familie."
 
-#: includes/class-fst-db.php:576
+#: includes/class-fst-db.php:580
 msgid "This person already has parents. Please remove the parent link first, or add the missing parent directly on that person."
 msgstr "Diese Person hat bereits Eltern. Bitte zuerst die Eltern-Verbindung lösen oder den fehlenden Elternteil direkt bei der Person ergänzen."
 
-#: includes/class-fst-db.php:640
-#: includes/class-fst-db.php:650
+#: includes/class-fst-db.php:644
+#: includes/class-fst-db.php:654
 msgid "There is no parent link."
 msgstr "Keine Eltern-Verbindung vorhanden."
 
-#: includes/class-fst-db.php:684
+#: includes/class-fst-db.php:688
 msgid "There is no partnership."
 msgstr "Keine Partnerschaft vorhanden."
 
-#: includes/class-fst-db.php:754
+#: includes/class-fst-db.php:758
 msgid "The file was not found in the media library."
 msgstr "Die Datei wurde in der Mediathek nicht gefunden."
 

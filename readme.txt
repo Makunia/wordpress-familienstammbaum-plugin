@@ -2,8 +2,9 @@
 Contributors: makunia
 Tags: family tree, genealogy, gedcom, pedigree, stammbaum
 Requires at least: 5.8
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/makunfox
@@ -61,6 +62,10 @@ German attribute names also work:
 * When the plugin is deleted the data is kept, unless you turned on removal in the settings.
 
 == Changelog ==
+
+= 1.4.1 =
+* Fixes from the Plugin Check report (output escaping, upload checks).
+* Tested with WordPress 7.2.
 
 = 1.4.0 =
 * English interface with German translation; the language follows the site language.

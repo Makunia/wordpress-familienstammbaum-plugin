@@ -64,12 +64,15 @@ class FST_Admin {
 			__( 'Click a person to see details and add relatives. The arrow (›) at the edge takes you to further generations; double-click makes a person the main person. On your site, embed the tree with <code>[familienstammbaum]</code>.', 'familienstammbaum' ),
 			array( 'code' => array() )
 		) . '</p>';
-		echo FST_Assets::render_app( // phpcs:ignore
-			array(
-				'root'     => $root,
-				'editable' => true,
-				'height'   => '78vh',
-			)
+		echo wp_kses(
+			FST_Assets::render_app(
+				array(
+					'root'     => $root,
+					'editable' => true,
+					'height'   => '78vh',
+				)
+			),
+			FST_Assets::allowed_html()
 		);
 		echo '</div>';
 	}
@@ -337,18 +340,21 @@ class FST_Admin {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'familienstammbaum' ) );
 		}
 		check_admin_referer( 'fst_import' );
-		if ( empty( $_FILES['gedcom']['tmp_name'] ) || ! is_uploaded_file( $_FILES['gedcom']['tmp_name'] ) ) { // phpcs:ignore
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- path of an uploaded temp file, checked with is_uploaded_file().
+		$tmp = isset( $_FILES['gedcom']['tmp_name'] ) ? (string) $_FILES['gedcom']['tmp_name'] : '';
+		if ( '' === $tmp || ! is_uploaded_file( $tmp ) ) {
 			self::redirect( 'fst-gedcom', __( 'No file uploaded.', 'familienstammbaum' ), true );
 		}
-		if ( (int) $_FILES['gedcom']['size'] > 50 * MB_IN_BYTES ) {
+		$size = isset( $_FILES['gedcom']['size'] ) ? absint( $_FILES['gedcom']['size'] ) : 0;
+		if ( $size > 50 * MB_IN_BYTES ) {
 			self::redirect( 'fst-gedcom', __( 'The file is too large (max. 50 MB).', 'familienstammbaum' ), true );
 		}
-		$content = file_get_contents( $_FILES['gedcom']['tmp_name'] ); // phpcs:ignore
+		$content = file_get_contents( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local uploaded temp file.
 		$res     = FST_Gedcom::import( (string) $content, ! empty( $_POST['replace'] ) );
 		if ( is_wp_error( $res ) ) {
 			self::redirect( 'fst-gedcom', $res->get_error_message(), true );
 		}
-		self::redirect( 'fst-gedcom', sprintf( /* translators: 1: number of persons, 2: number of families. */ __( 'Import finished: %1$d persons and %2$d families imported.', 'familienstammbaum' ), $res['persons'], $res['families'] ) );
+		self::redirect( 'fst-gedcom', sprintf( /* translators: 1: number of persons, 2: number of families. */ __( 'Import finished. Persons: %1$d, families: %2$d.', 'familienstammbaum' ), $res['persons'], $res['families'] ) );
 	}
 
 	public static function handle_delete() {

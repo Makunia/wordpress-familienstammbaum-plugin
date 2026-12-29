@@ -13,6 +13,18 @@ class FST_Assets {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 	}
 
+	/** HTML that render_app() may output, for wp_kses(). */
+	public static function allowed_html() {
+		return array(
+			'div'      => array(
+				'class'       => true,
+				'style'       => true,
+				'data-config' => true,
+			),
+			'noscript' => array(),
+		);
+	}
+
 	public static function register() {
 		wp_register_style( 'fst-tree', FST_URL . 'assets/css/tree.css', array(), FST_VERSION );
 		wp_register_script( 'fst-tree', FST_URL . 'assets/js/tree.js', array(), FST_VERSION, true );

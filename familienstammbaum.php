@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Familienstammbaum
  * Description:       Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [familienstammbaum] shortcode.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Plugin URI:        https://github.com/Makunia/wordpress-familienstammbaum-plugin
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FST_VERSION', '1.4.0' );
+define( 'FST_VERSION', '1.4.1' );
 define( 'FST_FILE', __FILE__ );
 define( 'FST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FST_URL', plugin_dir_url( __FILE__ ) );
@@ -79,6 +79,8 @@ register_activation_hook( __FILE__, array( 'FST_DB', 'activate' ) );
 add_action(
 	'init',
 	function () {
+		// Loads the translations shipped in /languages (installs from GitHub or ZIP).
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
 		load_plugin_textdomain( 'familienstammbaum', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	},
 	0

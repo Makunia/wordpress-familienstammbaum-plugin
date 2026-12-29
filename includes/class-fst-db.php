@@ -12,6 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// This class is the data layer for the plugin's own tables, so it has to query them directly.
+// Results are not cached in the object cache: the tree is edited live and must always be current.
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
 class FST_DB {
 
 	const DB_VERSION = '1.1';
