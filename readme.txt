@@ -4,7 +4,7 @@ Tags: family tree, genealogy, gedcom, pedigree, ancestry
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/makunfox
@@ -62,6 +62,9 @@ German attribute names also work:
 * When the plugin is deleted the data is kept, unless you turned on removal in the settings.
 
 == Changelog ==
+
+= 1.6.2 =
+* Escape the column list in the data migration (Plugin Check).
 
 = 1.6.1 =
 * Escape table and column names in the data migration (Plugin Check).

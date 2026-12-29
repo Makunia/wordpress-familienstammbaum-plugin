@@ -120,7 +120,7 @@ class FAMST_DB {
 						return (bool) preg_match( '/^[A-Za-z0-9_]+$/', $col );
 					}
 				);
-				$list = '`' . implode( '`, `', $cols ) . '`';
+				$list = esc_sql( '`' . implode( '`, `', $cols ) . '`' );
 				$wpdb->query( "INSERT INTO `$to` ($list) SELECT $list FROM `$from`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table and column names.
 				$new_rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `$to`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table names.
 			}

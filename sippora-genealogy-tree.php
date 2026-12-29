@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Sippora – Genealogy Tree
  * Description:       Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [sippora] shortcode.
- * Version:           1.6.1
+ * Version:           1.6.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Plugin URI:        https://github.com/Makunia/wordpress-familienstammbaum-plugin
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FAMST_VERSION', '1.6.1' );
+define( 'FAMST_VERSION', '1.6.2' );
 define( 'FAMST_FILE', __FILE__ );
 define( 'FAMST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FAMST_URL', plugin_dir_url( __FILE__ ) );
