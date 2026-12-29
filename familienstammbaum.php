@@ -1,0 +1,79 @@
+<?php
+/**
+ * Plugin Name:       Familienstammbaum
+ * Description:       Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [familienstammbaum].
+ * Version:           1.1.0
+ * Requires at least: 5.8
+ * Requires PHP:      7.4
+ * Author:            Familienforschung Kuttig
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       familienstammbaum
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'FST_VERSION', '1.1.0' );
+define( 'FST_FILE', __FILE__ );
+define( 'FST_DIR', plugin_dir_path( __FILE__ ) );
+define( 'FST_URL', plugin_dir_url( __FILE__ ) );
+
+require_once FST_DIR . 'includes/class-fst-db.php';
+require_once FST_DIR . 'includes/class-fst-rest.php';
+require_once FST_DIR . 'includes/class-fst-gedcom.php';
+require_once FST_DIR . 'includes/class-fst-assets.php';
+require_once FST_DIR . 'includes/class-fst-admin.php';
+require_once FST_DIR . 'includes/class-fst-shortcode.php';
+
+/**
+ * Standard-Einstellungen.
+ */
+function fst_default_settings() {
+	return array(
+		'public_view'         => 1, // Stammbaum für Besucher ohne Anmeldung sichtbar.
+		'hide_living'         => 1, // Lebende Personen für nicht angemeldete Besucher anonymisieren.
+		'living_show_name'    => 0, // Trotz Anonymisierung den Namen lebender Personen zeigen.
+		'living_show_birth'   => 0, // Trotz Anonymisierung das Geburtsdatum lebender Personen zeigen.
+		'default_root'        => 0, // Startperson.
+		'generations'         => 4, // Standard-Generationen in der Ansicht.
+		'frontend_edit'       => 1, // Bearbeitung im Frontend für berechtigte Benutzer.
+		'delete_on_uninstall' => 0, // Daten beim Löschen des Plugins entfernen.
+	);
+}
+
+/**
+ * Einstellungen lesen.
+ *
+ * @param string|null $key Einzelner Schlüssel oder null für alle.
+ * @return mixed
+ */
+function fst_settings( $key = null ) {
+	$s = wp_parse_args( (array) get_option( 'fst_settings', array() ), fst_default_settings() );
+	if ( null === $key ) {
+		return $s;
+	}
+	return isset( $s[ $key ] ) ? $s[ $key ] : null;
+}
+
+register_activation_hook( __FILE__, array( 'FST_DB', 'activate' ) );
+
+add_action(
+	'plugins_loaded',
+	function () {
+		FST_DB::maybe_upgrade();
+		FST_REST::init();
+		FST_Assets::init();
+		FST_Admin::init();
+		FST_Shortcode::init();
+	}
+);
+
+add_filter(
+	'plugin_action_links_' . plugin_basename( __FILE__ ),
+	function ( $links ) {
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=fst-tree' ) ) . '">Stammbaum öffnen</a>' );
+		return $links;
+	}
+);

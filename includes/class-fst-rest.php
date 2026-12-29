@@ -1,0 +1,553 @@
+<?php
+/**
+ * REST-API (Namespace fst/v1) für die interaktive Stammbaum-Ansicht.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class FST_REST {
+
+	const NS = 'fst/v1';
+
+	public static function init() {
+		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Berechtigungen                                                      */
+	/* ------------------------------------------------------------------ */
+
+	public static function can_view() {
+		return (bool) fst_settings( 'public_view' ) || is_user_logged_in();
+	}
+
+	public static function can_edit() {
+		return current_user_can( 'fst_edit_tree' );
+	}
+
+	public static function is_private( $p ) {
+		if ( ! $p || self::can_edit() || is_user_logged_in() ) {
+			return false;
+		}
+		return (bool) fst_settings( 'hide_living' ) && ! empty( $p['living'] );
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Routen                                                              */
+	/* ------------------------------------------------------------------ */
+
+	public static function routes() {
+		$view = array( __CLASS__, 'can_view' );
+		$edit = array( __CLASS__, 'can_edit' );
+		$id   = array(
+			'id' => array(
+				'validate_callback' => function ( $v ) {
+					return is_numeric( $v ) && (int) $v > 0;
+				},
+			),
+		);
+
+		register_rest_route(
+			self::NS,
+			'/tree/(?P<id>\d+)',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( __CLASS__, 'get_tree' ),
+				'permission_callback' => $view,
+				'args'                => $id,
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/descendants/(?P<id>\d+)',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( __CLASS__, 'get_descendants' ),
+				'permission_callback' => $view,
+				'args'                => $id,
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/persons',
+			array(
+				array(
+					'methods'             => 'GET',
+					'callback'            => array( __CLASS__, 'list_persons' ),
+					'permission_callback' => $view,
+				),
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( __CLASS__, 'create_person' ),
+					'permission_callback' => $edit,
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/persons/(?P<id>\d+)',
+			array(
+				array(
+					'methods'             => 'GET',
+					'callback'            => array( __CLASS__, 'get_person' ),
+					'permission_callback' => $view,
+					'args'                => $id,
+				),
+				array(
+					'methods'             => 'POST, PUT, PATCH',
+					'callback'            => array( __CLASS__, 'update_person' ),
+					'permission_callback' => $edit,
+					'args'                => $id,
+				),
+				array(
+					'methods'             => 'DELETE',
+					'callback'            => array( __CLASS__, 'delete_person' ),
+					'permission_callback' => $edit,
+					'args'                => $id,
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/persons/(?P<id>\d+)/relations',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( __CLASS__, 'add_relation' ),
+				'permission_callback' => $edit,
+				'args'                => $id,
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/persons/(?P<id>\d+)/unlink',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( __CLASS__, 'remove_relation' ),
+				'permission_callback' => $edit,
+				'args'                => $id,
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/families/(?P<id>\d+)',
+			array(
+				'methods'             => 'POST, PUT, PATCH',
+				'callback'            => array( __CLASS__, 'update_family' ),
+				'permission_callback' => $edit,
+				'args'                => $id,
+			)
+		);
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Formatierung                                                        */
+	/* ------------------------------------------------------------------ */
+
+	public static function year( $s ) {
+		return preg_match( '/(\d{4})/', (string) $s, $m ) ? $m[1] : '';
+	}
+
+	public static function lifespan( $p ) {
+		$b = self::year( $p['birth_date'] );
+		$d = self::year( $p['death_date'] );
+		if ( ! empty( $p['living'] ) ) {
+			return $b ? $b . '–Lebend' : 'Lebend';
+		}
+		if ( ! $b && ! $d ) {
+			return ( $p['death_date'] || $p['death_place'] ) ? 'Verstorben' : '';
+		}
+		return ( $b ? $b : '?' ) . '–' . ( $d ? $d : '?' );
+	}
+
+	public static function photo_url( $photo_id, $size = 'thumbnail' ) {
+		if ( ! $photo_id ) {
+			return '';
+		}
+		$url = wp_get_attachment_image_url( (int) $photo_id, $size );
+		return $url ? $url : '';
+	}
+
+	/** Kompakte Darstellung einer Person für Karten. */
+	public static function summary( $p ) {
+		if ( ! $p ) {
+			return null;
+		}
+		$id = (int) $p['id'];
+		if ( self::is_private( $p ) ) {
+			$show_name  = (bool) fst_settings( 'living_show_name' );
+			$show_birth = (bool) fst_settings( 'living_show_birth' ) && '' !== trim( (string) $p['birth_date'] );
+			$name       = $show_name ? trim( $p['given_name'] . ' ' . $p['surname'] ) : '';
+			$year       = $show_birth ? self::year( $p['birth_date'] ) : '';
+			return array(
+				'id'          => $id,
+				'private'     => true,
+				'name_hidden' => ! $show_name,
+				'given_name'  => $show_name ? $p['given_name'] : 'Lebende Person',
+				'surname'     => $show_name ? $p['surname'] : '',
+				'birth_name'  => $show_name ? $p['birth_name'] : '',
+				'name'        => $name ? $name : 'Lebende Person',
+				'sex'         => $p['sex'],
+				'birth_date'  => $show_birth ? $p['birth_date'] : '',
+				'lifespan'    => $year ? $year . '–Lebend' : 'Lebend',
+				'living'      => true,
+				'photo'       => '',
+			);
+		}
+		return array(
+			'id'          => $id,
+			'private'     => false,
+			'given_name'  => $p['given_name'],
+			'surname'     => $p['surname'],
+			'name'        => trim( $p['given_name'] . ' ' . $p['surname'] ),
+			'sex'         => $p['sex'],
+			'birth_date'  => $p['birth_date'],
+			'birth_place' => $p['birth_place'],
+			'death_date'  => $p['death_date'],
+			'death_place' => $p['death_place'],
+			'living'      => (bool) $p['living'],
+			'lifespan'    => self::lifespan( $p ),
+			'photo'       => self::photo_url( $p['photo_id'] ),
+		);
+	}
+
+	public static function summary_by_id( $id ) {
+		return $id ? self::summary( FST_DB::get_person( $id ) ) : null;
+	}
+
+	/** Ausführliche Darstellung inkl. Beziehungen. */
+	public static function detail( $p ) {
+		$out = self::summary( $p );
+		if ( ! $out['private'] ) {
+			$out['birth_name']  = $p['birth_name'];
+			$out['occupation']  = $p['occupation'];
+			$out['notes']       = (string) $p['notes'];
+			$out['photo_id']    = (int) $p['photo_id'];
+			$out['photo_large'] = self::photo_url( $p['photo_id'], 'medium' );
+		}
+		$id = (int) $p['id'];
+
+		list( $fa, $mo, $pfid ) = FST_DB::get_parents( $id );
+		$out['parent_family_id'] = $pfid;
+		$out['father']           = self::summary_by_id( $fa );
+		$out['mother']           = self::summary_by_id( $mo );
+
+		$siblings = array();
+		if ( $pfid ) {
+			foreach ( FST_DB::get_children_ids( $pfid ) as $sid ) {
+				if ( $sid !== $id ) {
+					$siblings[] = self::summary_by_id( $sid );
+				}
+			}
+		}
+		$out['siblings'] = array_values( array_filter( $siblings ) );
+
+		$families = array();
+		foreach ( FST_DB::get_partner_families( $id ) as $fam ) {
+			$spouse_id = ( (int) $fam['partner1_id'] === $id ) ? (int) $fam['partner2_id'] : (int) $fam['partner1_id'];
+			$children  = array();
+			foreach ( FST_DB::get_children_ids( (int) $fam['id'] ) as $cid ) {
+				$children[] = self::summary_by_id( $cid );
+			}
+			$families[] = array(
+				'id'             => (int) $fam['id'],
+				'spouse'         => self::summary_by_id( $spouse_id ),
+				'marriage_date'  => $out['private'] ? '' : $fam['marriage_date'],
+				'marriage_place' => $out['private'] ? '' : $fam['marriage_place'],
+				'children'       => array_values( array_filter( $children ) ),
+			);
+		}
+		$out['families'] = $families;
+		return $out;
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Lesen                                                               */
+	/* ------------------------------------------------------------------ */
+
+	protected static function generations( $req, $default = 4 ) {
+		$g = (int) $req->get_param( 'generations' );
+		if ( $g <= 0 ) {
+			$g = (int) fst_settings( 'generations' );
+		}
+		if ( $g <= 0 ) {
+			$g = $default;
+		}
+		return max( 2, min( 7, $g ) );
+	}
+
+	protected static function build_ancestors( $id, $gen, $max ) {
+		$p = FST_DB::get_person( $id );
+		if ( ! $p ) {
+			return null;
+		}
+		$node                    = self::summary( $p );
+		list( $fa, $mo, $fid )   = FST_DB::get_parents( $id );
+		$node['parent_family_id'] = $fid;
+		$node['father_id']        = $fa;
+		$node['mother_id']        = $mo;
+		$node['has_parents']      = (bool) ( $fa || $mo );
+		if ( $gen < $max - 1 ) {
+			$node['father'] = $fa ? self::build_ancestors( $fa, $gen + 1, $max ) : null;
+			$node['mother'] = $mo ? self::build_ancestors( $mo, $gen + 1, $max ) : null;
+		}
+		return $node;
+	}
+
+	public static function get_tree( WP_REST_Request $req ) {
+		$id = (int) $req['id'];
+		if ( ! FST_DB::get_person( $id ) ) {
+			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+		}
+		$max  = self::generations( $req );
+		$root = self::build_ancestors( $id, 0, $max );
+
+		$children = array();
+		$spouses  = array();
+		foreach ( FST_DB::get_partner_families( $id ) as $fam ) {
+			$spouse_id = ( (int) $fam['partner1_id'] === $id ) ? (int) $fam['partner2_id'] : (int) $fam['partner1_id'];
+			if ( $spouse_id ) {
+				$spouses[] = self::summary_by_id( $spouse_id );
+			}
+			foreach ( FST_DB::get_children_ids( (int) $fam['id'] ) as $cid ) {
+				$children[] = self::summary_by_id( $cid );
+			}
+		}
+
+		return rest_ensure_response(
+			array(
+				'root'        => $root,
+				'generations' => $max,
+				'spouses'     => array_values( array_filter( $spouses ) ),
+				'children'    => array_values( array_filter( $children ) ),
+			)
+		);
+	}
+
+	protected static function build_descendants( $id, $gen, $max, &$count ) {
+		$p = FST_DB::get_person( $id );
+		if ( ! $p ) {
+			return null;
+		}
+		$count++;
+		$node             = self::summary( $p );
+		$node['families'] = array();
+		foreach ( FST_DB::get_partner_families( $id ) as $fam ) {
+			$spouse_id = ( (int) $fam['partner1_id'] === (int) $id ) ? (int) $fam['partner2_id'] : (int) $fam['partner1_id'];
+			$kids      = FST_DB::get_children_ids( (int) $fam['id'] );
+			$children  = array();
+			if ( $gen < $max - 1 && $count < 1500 ) {
+				foreach ( $kids as $cid ) {
+					$c = self::build_descendants( $cid, $gen + 1, $max, $count );
+					if ( $c ) {
+						$children[] = $c;
+					}
+				}
+			}
+			$node['families'][] = array(
+				'id'          => (int) $fam['id'],
+				'spouse'      => self::summary_by_id( $spouse_id ),
+				'child_count' => count( $kids ),
+				'children'    => $children,
+			);
+		}
+		return $node;
+	}
+
+	public static function get_descendants( WP_REST_Request $req ) {
+		$id = (int) $req['id'];
+		if ( ! FST_DB::get_person( $id ) ) {
+			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+		}
+		$count = 0;
+		return rest_ensure_response(
+			array(
+				'root'        => self::build_descendants( $id, 0, self::generations( $req, 3 ), $count ),
+				'generations' => self::generations( $req, 3 ),
+			)
+		);
+	}
+
+	public static function list_persons( WP_REST_Request $req ) {
+		$per  = max( 1, min( 100, (int) ( $req->get_param( 'per_page' ) ? $req->get_param( 'per_page' ) : 20 ) ) );
+		$page = max( 1, (int) $req->get_param( 'page' ) );
+		$res  = FST_DB::search_persons( (string) $req->get_param( 'search' ), $per, ( $page - 1 ) * $per );
+		$items = array();
+		foreach ( $res['items'] as $p ) {
+			$s = self::summary( $p );
+			// Anonymisierte Personen tauchen in der Suche nicht auf.
+			if ( $s['private'] && $s['name_hidden'] ) {
+				$res['total']--;
+				continue;
+			}
+			$items[] = $s;
+		}
+		return rest_ensure_response(
+			array(
+				'total' => $res['total'],
+				'items' => $items,
+			)
+		);
+	}
+
+	public static function get_person( WP_REST_Request $req ) {
+		$p = FST_DB::get_person( (int) $req['id'] );
+		if ( ! $p ) {
+			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+		}
+		return rest_ensure_response( self::detail( $p ) );
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Schreiben                                                           */
+	/* ------------------------------------------------------------------ */
+
+	protected static function person_payload( $data ) {
+		$data = is_array( $data ) ? $data : array();
+		if ( empty( $data['given_name'] ) && empty( $data['surname'] ) ) {
+			return new WP_Error( 'fst_name', 'Bitte mindestens Vor- oder Nachnamen angeben.', array( 'status' => 400 ) );
+		}
+		return $data;
+	}
+
+	public static function create_person( WP_REST_Request $req ) {
+		$data = self::person_payload( $req->get_json_params() );
+		if ( is_wp_error( $data ) ) {
+			return $data;
+		}
+		$id = FST_DB::create_person( $data );
+		if ( ! $id ) {
+			return new WP_Error( 'fst_db', 'Person konnte nicht gespeichert werden.', array( 'status' => 500 ) );
+		}
+		return rest_ensure_response( self::detail( FST_DB::get_person( $id ) ) );
+	}
+
+	public static function update_person( WP_REST_Request $req ) {
+		$id = (int) $req['id'];
+		if ( ! FST_DB::get_person( $id ) ) {
+			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+		}
+		$data = self::person_payload( $req->get_json_params() );
+		if ( is_wp_error( $data ) ) {
+			return $data;
+		}
+		FST_DB::update_person( $id, $data );
+		return rest_ensure_response( self::detail( FST_DB::get_person( $id ) ) );
+	}
+
+	public static function delete_person( WP_REST_Request $req ) {
+		$id = (int) $req['id'];
+		if ( ! FST_DB::get_person( $id ) ) {
+			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+		}
+		FST_DB::delete_person( $id );
+		return rest_ensure_response( array( 'deleted' => true ) );
+	}
+
+	/**
+	 * Body: { type: father|mother|spouse|child, person_id?: int, person?: {...}, family_id?: int, marriage_date?, marriage_place? }
+	 */
+	public static function add_relation( WP_REST_Request $req ) {
+		$anchor = (int) $req['id'];
+		if ( ! FST_DB::get_person( $anchor ) ) {
+			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+		}
+		$body = (array) $req->get_json_params();
+		$type = isset( $body['type'] ) ? (string) $body['type'] : '';
+		if ( ! in_array( $type, array( 'father', 'mother', 'spouse', 'child' ), true ) ) {
+			return new WP_Error( 'fst_type', 'Unbekannte Beziehungsart.', array( 'status' => 400 ) );
+		}
+
+		$created = false;
+		$other   = isset( $body['person_id'] ) ? (int) $body['person_id'] : 0;
+		if ( $other ) {
+			if ( ! FST_DB::get_person( $other ) ) {
+				return new WP_Error( 'fst_not_found', 'Ausgewählte Person nicht gefunden.', array( 'status' => 404 ) );
+			}
+		} else {
+			$pdata = self::person_payload( isset( $body['person'] ) ? $body['person'] : array() );
+			if ( is_wp_error( $pdata ) ) {
+				return $pdata;
+			}
+			$other   = FST_DB::create_person( $pdata );
+			$created = true;
+			if ( ! $other ) {
+				return new WP_Error( 'fst_db', 'Person konnte nicht gespeichert werden.', array( 'status' => 500 ) );
+			}
+		}
+
+		$extra = array(
+			'marriage_date'  => isset( $body['marriage_date'] ) ? (string) $body['marriage_date'] : '',
+			'marriage_place' => isset( $body['marriage_place'] ) ? (string) $body['marriage_place'] : '',
+		);
+
+		switch ( $type ) {
+			case 'father':
+			case 'mother':
+				$res = FST_DB::add_parent( $anchor, $other, $type );
+				break;
+			case 'spouse':
+				$res = FST_DB::add_spouse( $anchor, $other, $extra );
+				break;
+			default:
+				$res = FST_DB::add_child( $anchor, $other, isset( $body['family_id'] ) ? (int) $body['family_id'] : 0 );
+		}
+
+		if ( is_wp_error( $res ) ) {
+			if ( $created ) {
+				FST_DB::delete_person( $other );
+			}
+			$res->add_data( array( 'status' => 400 ) );
+			return $res;
+		}
+
+		return rest_ensure_response(
+			array(
+				'person_id' => $other,
+				'anchor'    => self::detail( FST_DB::get_person( $anchor ) ),
+			)
+		);
+	}
+
+	/**
+	 * Body: { type: parents|father|mother|spouse|child, other_id?: int }
+	 */
+	public static function remove_relation( WP_REST_Request $req ) {
+		$id    = (int) $req['id'];
+		$body  = (array) $req->get_json_params();
+		$type  = isset( $body['type'] ) ? (string) $body['type'] : '';
+		$other = isset( $body['other_id'] ) ? (int) $body['other_id'] : 0;
+
+		switch ( $type ) {
+			case 'parents':
+				$res = FST_DB::remove_parents( $id );
+				break;
+			case 'parent':
+				$res = FST_DB::remove_parent( $id, $other );
+				break;
+			case 'spouse':
+				$res = FST_DB::remove_spouse( $id, $other );
+				break;
+			case 'child':
+				$res = FST_DB::remove_child( $id, $other );
+				break;
+			default:
+				$res = new WP_Error( 'fst_type', 'Unbekannte Beziehungsart.' );
+		}
+		if ( is_wp_error( $res ) ) {
+			$res->add_data( array( 'status' => 400 ) );
+			return $res;
+		}
+		return rest_ensure_response( self::detail( FST_DB::get_person( $id ) ) );
+	}
+
+	public static function update_family( WP_REST_Request $req ) {
+		$fid = (int) $req['id'];
+		if ( ! FST_DB::get_family( $fid ) ) {
+			return new WP_Error( 'fst_not_found', 'Familie nicht gefunden.', array( 'status' => 404 ) );
+		}
+		FST_DB::update_family( $fid, (array) $req->get_json_params() );
+		return rest_ensure_response( array( 'updated' => true ) );
+	}
+}
