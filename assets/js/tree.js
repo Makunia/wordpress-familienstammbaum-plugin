@@ -16,6 +16,12 @@
 		'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="currentColor"/>' +
 		'<path d="M10 58c0-13 10-20 22-20s22 7 22 20z" fill="currentColor"/></svg>';
 
+	var ICON_ARCHIVE =
+		'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2h8v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+	var ICON_DOC =
+		'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 4h17l9 9v31H12z" fill="#fff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>' +
+		'<path d="M29 4v9h9M17 22h16M17 28h16M17 34h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+
 	function esc(s) {
 		return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
 			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -112,7 +118,19 @@
 				'<aside class="fst-panel" hidden></aside>' +
 			'</div>' +
 			'<div class="fst-modal" hidden><div class="fst-modal-box" role="dialog" aria-modal="true"></div></div>' +
-			'<div class="fst-toast" hidden></div>';
+			'<div class="fst-toast" hidden></div>' +
+			'<div class="fst-lightbox" hidden role="dialog" aria-modal="true" aria-label="Archiv">' +
+				'<div class="fst-lb-top"><div class="fst-lb-head"><strong class="fst-lb-person"></strong><span class="fst-lb-count"></span></div>' +
+					'<div class="fst-lb-tools"></div>' +
+					'<button type="button" class="fst-lb-close" data-lb="close" title="Schließen (Esc)">&times;</button></div>' +
+				'<div class="fst-lb-main">' +
+					'<button type="button" class="fst-lb-nav fst-lb-prev" data-lb="prev" title="Vorheriges (←)">&lsaquo;</button>' +
+					'<div class="fst-lb-stage"></div>' +
+					'<button type="button" class="fst-lb-nav fst-lb-next" data-lb="next" title="Nächstes (→)">&rsaquo;</button>' +
+				'</div>' +
+				'<div class="fst-lb-caption"></div>' +
+				'<div class="fst-lb-thumbs"></div>' +
+			'</div>';
 
 		this.$canvas = this.el.querySelector('.fst-canvas');
 		this.$sizer = this.el.querySelector('.fst-sizer');
@@ -121,6 +139,7 @@
 		this.$modal = this.el.querySelector('.fst-modal');
 		this.$box = this.el.querySelector('.fst-modal-box');
 		this.$toast = this.el.querySelector('.fst-toast');
+		this.$lb = this.el.querySelector('.fst-lightbox');
 		this.$search = this.el.querySelector('.fst-search input');
 		this.$results = this.el.querySelector('.fst-search-results');
 		this.$back = this.el.querySelector('[data-tool="back"]');
@@ -178,6 +197,21 @@
 		});
 
 		this.$panel.addEventListener('click', function (e) { self.onPanelClick(e); });
+		this.$lb.addEventListener('click', function (e) { self.onLightboxClick(e); });
+		document.addEventListener('keydown', function (e) {
+			if (self.$lb.hidden || !self.$modal.hidden) return;
+			if (e.key === 'Escape') self.closeLightbox();
+			if (e.key === 'ArrowLeft') self.showLightbox(self.lbIndex - 1);
+			if (e.key === 'ArrowRight') self.showLightbox(self.lbIndex + 1);
+		});
+		var touchX = null;
+		this.$lb.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+		this.$lb.addEventListener('touchend', function (e) {
+			if (touchX === null) return;
+			var dx = e.changedTouches[0].clientX - touchX;
+			touchX = null;
+			if (Math.abs(dx) > 50) self.showLightbox(self.lbIndex + (dx < 0 ? 1 : -1));
+		});
 
 		this.$search.addEventListener('input', debounce(function () { self.search(); }, 250));
 		this.$search.addEventListener('keydown', function (e) {
@@ -322,7 +356,9 @@
 			'<div class="fst-photo">' + photo + '</div>' +
 			'<div class="fst-info"><div class="fst-name">' + name + '</div>' +
 			'<div class="fst-life">' + esc(p.lifespan || '') + '</div>' +
-			'<div class="fst-pid">ID ' + p.id + '</div></div></div>';
+			'<div class="fst-pid">ID ' + p.id + '</div></div>' +
+			(p.archive_count ? '<span class="fst-badge" title="' + p.archive_count + ' Archiv-Einträge">' + ICON_ARCHIVE + p.archive_count + '</span>' : '') +
+			'</div>';
 	};
 
 	App.prototype.addSlotHtml = function (role, anchorId, x, y) {
@@ -590,6 +626,8 @@
 				: '<p class="fst-muted">Keine Angaben.</p>') + '</section>';
 		}
 
+		if (!d.private) h += this.archiveSection(d, ed);
+
 		// Eltern
 		h += '<section><h3>Eltern</h3><ul class="fst-rels">';
 		h += d.father ? this.personLink(d.father, { type: 'parent', other: d.father.id }) : (ed ? '<li><button type="button" class="fst-link-add" data-act="add" data-role="father">+ Vater hinzufügen</button></li>' : '');
@@ -652,6 +690,8 @@
 			return this.openRelationForm(b.getAttribute('data-role'), d.id, parseInt(b.getAttribute('data-family') || '0', 10));
 		}
 		if (act === 'family') return this.openFamilyForm(parseInt(b.getAttribute('data-family'), 10));
+		if (act === 'archive-open') return this.openLightbox(parseInt(b.getAttribute('data-idx'), 10));
+		if (act === 'archive-add') return this.pickArchiveFiles();
 		if (act === 'delete') {
 			if (!window.confirm('„' + d.name + '“ wirklich löschen? Alle Verbindungen zu dieser Person werden entfernt. Dies kann nicht rückgängig gemacht werden.')) return;
 			this.api('persons/' + d.id, 'DELETE').then(function () {
@@ -927,6 +967,238 @@
 				});
 			});
 		}).catch(function (err) { self.toast(err.message, true); });
+	};
+
+	/* ------------------------------------------------------------------ */
+	/* Archiv (Bilder & Dokumente)                                          */
+	/* ------------------------------------------------------------------ */
+
+	function fileExt(url) {
+		var m = /\.([a-z0-9]{2,5})(?:\?|#|$)/i.exec(url || '');
+		return m ? m[1].toUpperCase() : 'DATEI';
+	}
+
+	App.prototype.archiveSection = function (d, ed) {
+		var all = d.archive || [];
+		var photos = all.filter(function (m) { return m.doc_type === 'photo'; });
+		var docs = all.filter(function (m) { return m.doc_type !== 'photo'; });
+		this.archiveView = photos.concat(docs);
+		var idx = 0;
+		function grid(list) {
+			return '<div class="fst-agrid">' + list.map(function (m) {
+				var i = idx++;
+				var inner = m.thumb
+					? '<img src="' + esc(m.thumb) + '" alt="' + esc(m.title) + '" loading="lazy">'
+					: '<span class="fst-adoc">' + ICON_DOC + '<b>' + esc(fileExt(m.url)) + '</b></span>';
+				return '<button type="button" class="fst-athumb" data-act="archive-open" data-idx="' + i + '" title="' + esc(m.title) + '">' + inner +
+					(m.doc_type !== 'photo' ? '<span class="fst-alabel">' + esc(m.type_label) + '</span>' : '') + '</button>';
+			}).join('') + '</div>';
+		}
+		var h = '<section class="fst-archive"><h3>Archiv' + (all.length ? ' <span class="fst-acount">' + all.length + '</span>' : '') + '</h3>';
+		if (!all.length) h += '<p class="fst-muted">Noch keine Bilder oder Dokumente.</p>';
+		if (photos.length) h += (docs.length ? '<h4>Fotos</h4>' : '') + grid(photos);
+		if (docs.length) h += '<h4>Dokumente</h4>' + grid(docs);
+		if (ed) {
+			h += (window.wp && window.wp.media && G.canMedia)
+				? '<button type="button" class="fst-link-add" data-act="archive-add">+ Bilder / Dokumente hinzufügen</button>'
+				: '<p class="fst-muted">Zum Hinzufügen wird die Berechtigung zum Hochladen von Dateien benötigt.</p>';
+		}
+		return h + '</section>';
+	};
+
+	App.prototype.pickArchiveFiles = function () {
+		var self = this;
+		var frame = window.wp.media({
+			title: 'Bilder und Dokumente zum Archiv hinzufügen',
+			library: { type: ['image', 'application/pdf'] },
+			multiple: 'add',
+			button: { text: 'Zum Archiv hinzufügen' }
+		});
+		frame.on('select', function () {
+			var files = frame.state().get('selection').toJSON().map(function (a) {
+				var isImg = a.type === 'image';
+				return {
+					attachment_id: a.id,
+					doc_type: isImg ? 'photo' : 'other',
+					title: '',
+					doc_date: '',
+					description: '',
+					placeholder: a.title || a.filename || '',
+					thumb: isImg ? ((a.sizes && (a.sizes.medium || a.sizes.thumbnail)) || a).url : (a.sizes && a.sizes.medium ? a.sizes.medium.url : ''),
+					url: a.url
+				};
+			});
+			if (files.length) self.openArchiveForm(files, null);
+		});
+		frame.open();
+	};
+
+	/** Formular für neue Einträge (items) oder einen vorhandenen Eintrag (existing). */
+	App.prototype.openArchiveForm = function (items, existing) {
+		var self = this;
+		var types = G.docTypes || { photo: 'Foto', other: 'Sonstiges Dokument' };
+		var person = this.person;
+		function row(m, i) {
+			var opts = Object.keys(types).map(function (k) {
+				return '<option value="' + esc(k) + '"' + (k === m.doc_type ? ' selected' : '') + '>' + esc(types[k]) + '</option>';
+			}).join('');
+			return '<div class="fst-arow" data-i="' + i + '">' +
+				'<div class="fst-arow-prev">' + (m.thumb ? '<img src="' + esc(m.thumb) + '" alt="">' : '<span class="fst-adoc">' + ICON_DOC + '<b>' + esc(fileExt(m.url)) + '</b></span>') + '</div>' +
+				'<div class="fst-grid">' +
+					'<label>Art<select name="doc_type">' + opts + '</select></label>' +
+					'<label>Datum<input name="doc_date" value="' + esc(m.doc_date) + '" placeholder="z.B. 1923, 04.06.1990"></label>' +
+					'<label class="fst-full">Titel<input name="title" value="' + esc(m.own_title != null ? m.own_title : m.title) + '" placeholder="' + esc(m.placeholder || m.title || '') + '"></label>' +
+					'<label class="fst-full">Beschreibung / Quelle<textarea name="description" rows="2" placeholder="z.B. Standesamt Görlitz, Nr. 123/1990">' + esc(m.description) + '</textarea></label>' +
+				'</div></div>';
+		}
+		this.openModal(
+			'<form class="fst-form fst-aform">' +
+				'<h2>' + (existing ? 'Archiv-Eintrag bearbeiten' : 'Zum Archiv hinzufügen') + '</h2>' +
+				'<p class="fst-sub">für <strong>' + esc(person.name) + '</strong>' + (existing ? '' : ' – ' + items.length + ' Datei(en)') + '</p>' +
+				items.map(row).join('') +
+				'<div class="fst-form-actions"><button type="button" class="fst-btn" data-cancel>Abbrechen</button>' +
+				'<button type="submit" class="fst-btn fst-primary">Speichern</button></div>' +
+			'</form>'
+		);
+		var form = this.$box.querySelector('form');
+		form.querySelector('[data-cancel]').addEventListener('click', function () { self.closeModal(); });
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var data = Array.prototype.map.call(form.querySelectorAll('.fst-arow'), function (r) {
+				var m = items[parseInt(r.getAttribute('data-i'), 10)];
+				return {
+					attachment_id: m.attachment_id,
+					doc_type: r.querySelector('[name=doc_type]').value,
+					doc_date: r.querySelector('[name=doc_date]').value.trim(),
+					title: r.querySelector('[name=title]').value.trim(),
+					description: r.querySelector('[name=description]').value.trim()
+				};
+			});
+			var btn = form.querySelector('[type=submit]');
+			btn.disabled = true;
+			var req = existing
+				? self.api('archive/' + existing.id, 'POST', data[0])
+				: self.api('persons/' + person.id + '/archive', 'POST', { items: data });
+			req.then(function (r) {
+				self.closeModal();
+				self.toast(existing ? 'Gespeichert.' : 'Zum Archiv hinzugefügt.');
+				self.afterArchiveChange(r.archive, existing ? existing.id : 0);
+			}).catch(function (err) {
+				btn.disabled = false;
+				self.toast(err.message, true);
+			});
+		});
+	};
+
+	/** Panel, Baum (Zähler) und ggf. Galerie nach einer Änderung aktualisieren. */
+	App.prototype.afterArchiveChange = function (archive, focusId) {
+		var self = this;
+		this.person.archive = archive;
+		this.renderPanel(this.person);
+		if (!this.$lb.hidden) {
+			if (!this.archiveView.length) {
+				this.closeLightbox();
+			} else {
+				var i = 0;
+				this.archiveView.forEach(function (m, k) { if (m.id === focusId) i = k; });
+				this.showLightbox(focusId ? i : Math.min(this.lbIndex, this.archiveView.length - 1));
+			}
+		}
+		this.load().then(function () {
+			self.$stage.querySelectorAll('.fst-card[data-id="' + self.person.id + '"]').forEach(function (c) { c.classList.add('fst-selected'); });
+		});
+	};
+
+	App.prototype.openLightbox = function (i) {
+		if (!this.archiveView || !this.archiveView.length) return;
+		this.$lb.hidden = false;
+		document.documentElement.classList.add('fst-noscroll');
+		this.$lb.querySelector('.fst-lb-person').textContent = this.person.name;
+		this.showLightbox(i);
+		this.$lb.querySelector('.fst-lb-close').focus();
+	};
+
+	App.prototype.closeLightbox = function () {
+		this.$lb.hidden = true;
+		this.$lb.querySelector('.fst-lb-stage').innerHTML = '';
+		document.documentElement.classList.remove('fst-noscroll');
+	};
+
+	App.prototype.showLightbox = function (i) {
+		var list = this.archiveView || [];
+		if (!list.length || this.$lb.hidden) return;
+		i = (i + list.length) % list.length;
+		this.lbIndex = i;
+		var m = list[i];
+		var ed = this.editable && !this.person.private;
+		var isPdf = /pdf/i.test(m.mime) || /\.pdf($|\?)/i.test(m.url);
+		var stage;
+		if (m.is_image) {
+			stage = '<img src="' + esc(m.large || m.url) + '" alt="' + esc(m.title) + '">';
+		} else if (isPdf) {
+			stage = '<iframe src="' + esc(m.url) + '" title="' + esc(m.title) + '"></iframe>';
+		} else {
+			stage = '<a class="fst-lb-file" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + ICON_DOC + '<span>Datei öffnen</span></a>';
+		}
+		this.$lb.querySelector('.fst-lb-stage').innerHTML = stage;
+		this.$lb.querySelector('.fst-lb-count').textContent = (i + 1) + ' / ' + list.length;
+		this.$lb.querySelectorAll('.fst-lb-nav').forEach(function (b) { b.hidden = list.length < 2; });
+		this.$lb.querySelector('.fst-lb-caption').innerHTML =
+			'<div class="fst-lb-title">' + esc(m.title) + '</div>' +
+			'<div class="fst-lb-meta"><span class="fst-lb-type">' + esc(m.type_label) + '</span>' + (m.doc_date ? ' · ' + esc(m.doc_date) : '') + '</div>' +
+			(m.description ? '<div class="fst-lb-desc">' + esc(m.description).replace(/\n/g, '<br>') + '</div>' : '');
+		var tools = '<a class="fst-btn" href="' + esc(m.url) + '" target="_blank" rel="noopener">Original öffnen</a>';
+		if (ed) {
+			tools += '<button type="button" class="fst-btn" data-lb="edit">Bearbeiten</button>';
+			if (m.is_image && this.person.photo_id !== m.attachment) tools += '<button type="button" class="fst-btn" data-lb="profile">Als Profilbild</button>';
+			var same = list.filter(function (x) { return (x.doc_type === 'photo') === (m.doc_type === 'photo'); });
+			if (same.length > 1) {
+				tools += '<button type="button" class="fst-btn fst-icon" data-lb="left" title="Nach vorne verschieben">&larr;</button>' +
+					'<button type="button" class="fst-btn fst-icon" data-lb="right" title="Nach hinten verschieben">&rarr;</button>';
+			}
+			tools += '<button type="button" class="fst-btn fst-danger" data-lb="remove">Entfernen</button>';
+		}
+		this.$lb.querySelector('.fst-lb-tools').innerHTML = tools;
+		this.$lb.querySelector('.fst-lb-thumbs').innerHTML = list.length < 2 ? '' : list.map(function (x, k) {
+			return '<button type="button" data-lb="go" data-idx="' + k + '" class="' + (k === i ? 'fst-active' : '') + '" title="' + esc(x.title) + '">' +
+				(x.thumb ? '<img src="' + esc(x.thumb) + '" alt="">' : '<span class="fst-adoc">' + ICON_DOC + '</span>') + '</button>';
+		}).join('');
+		var act = this.$lb.querySelector('.fst-lb-thumbs .fst-active');
+		if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });
+	};
+
+	App.prototype.onLightboxClick = function (e) {
+		var self = this;
+		if (e.target === this.$lb || e.target.classList.contains('fst-lb-main') || e.target.classList.contains('fst-lb-stage')) return this.closeLightbox();
+		var b = e.target.closest('[data-lb]');
+		if (!b) return;
+		var a = b.getAttribute('data-lb');
+		var m = this.archiveView[this.lbIndex];
+		if (a === 'close') return this.closeLightbox();
+		if (a === 'prev') return this.showLightbox(this.lbIndex - 1);
+		if (a === 'next') return this.showLightbox(this.lbIndex + 1);
+		if (a === 'go') return this.showLightbox(parseInt(b.getAttribute('data-idx'), 10));
+		if (a === 'edit') return this.openArchiveForm([m], m);
+		if (a === 'left' || a === 'right') {
+			return this.api('archive/' + m.id, 'POST', { move: a === 'left' ? -1 : 1 }).then(function (r) {
+				self.afterArchiveChange(r.archive, m.id);
+			}).catch(function (err) { self.toast(err.message, true); });
+		}
+		if (a === 'remove') {
+			if (!window.confirm('„' + m.title + '“ aus dem Archiv dieser Person entfernen? Die Datei selbst bleibt in der Mediathek erhalten.')) return;
+			return this.api('archive/' + m.id, 'DELETE').then(function (r) {
+				self.toast('Aus dem Archiv entfernt.');
+				self.afterArchiveChange(r.archive, 0);
+			}).catch(function (err) { self.toast(err.message, true); });
+		}
+		if (a === 'profile') {
+			return this.api('persons/' + this.person.id, 'POST', { photo_id: m.attachment }).then(function (p) {
+				self.toast('Profilbild geändert.');
+				var arch = self.person.archive;
+				self.person = p;
+				self.afterArchiveChange(arch, m.id);
+			}).catch(function (err) { self.toast(err.message, true); });
+		}
 	};
 
 	App.prototype.openFamilyForm = function (familyId) {

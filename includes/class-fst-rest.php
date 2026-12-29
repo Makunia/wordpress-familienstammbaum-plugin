@@ -160,6 +160,34 @@ class FST_REST {
 				'args'                => $id,
 			)
 		);
+		register_rest_route(
+			self::NS,
+			'/persons/(?P<id>\d+)/archive',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( __CLASS__, 'add_archive' ),
+				'permission_callback' => $edit,
+				'args'                => $id,
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/archive/(?P<id>\d+)',
+			array(
+				array(
+					'methods'             => 'POST, PUT, PATCH',
+					'callback'            => array( __CLASS__, 'update_archive' ),
+					'permission_callback' => $edit,
+					'args'                => $id,
+				),
+				array(
+					'methods'             => 'DELETE',
+					'callback'            => array( __CLASS__, 'delete_archive' ),
+					'permission_callback' => $edit,
+					'args'                => $id,
+				),
+			)
+		);
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -230,6 +258,7 @@ class FST_REST {
 			'living'      => (bool) $p['living'],
 			'lifespan'    => self::lifespan( $p ),
 			'photo'       => self::photo_url( $p['photo_id'] ),
+			'archive_count' => FST_DB::count_media( $id ),
 		);
 	}
 
@@ -280,6 +309,7 @@ class FST_REST {
 			);
 		}
 		$out['families'] = $families;
+		$out['archive']  = $out['private'] ? array() : self::archive( $id );
 		return $out;
 	}
 
@@ -424,9 +454,10 @@ class FST_REST {
 	/* Schreiben                                                           */
 	/* ------------------------------------------------------------------ */
 
-	protected static function person_payload( $data ) {
+	protected static function person_payload( $data, $partial = false ) {
 		$data = is_array( $data ) ? $data : array();
-		if ( empty( $data['given_name'] ) && empty( $data['surname'] ) ) {
+		$names_given = array_key_exists( 'given_name', $data ) || array_key_exists( 'surname', $data );
+		if ( ( ! $partial || $names_given ) && empty( $data['given_name'] ) && empty( $data['surname'] ) ) {
 			return new WP_Error( 'fst_name', 'Bitte mindestens Vor- oder Nachnamen angeben.', array( 'status' => 400 ) );
 		}
 		return $data;
@@ -449,7 +480,7 @@ class FST_REST {
 		if ( ! FST_DB::get_person( $id ) ) {
 			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
 		}
-		$data = self::person_payload( $req->get_json_params() );
+		$data = self::person_payload( $req->get_json_params(), true );
 		if ( is_wp_error( $data ) ) {
 			return $data;
 		}
@@ -570,5 +601,98 @@ class FST_REST {
 		}
 		FST_DB::update_family( $fid, (array) $req->get_json_params() );
 		return rest_ensure_response( array( 'updated' => true ) );
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Archiv                                                              */
+	/* ------------------------------------------------------------------ */
+
+	public static function format_media( $row ) {
+		$aid = (int) $row['attachment_id'];
+		$url = wp_get_attachment_url( $aid );
+		if ( ! $url ) {
+			return null; // Datei wurde aus der Mediathek gelöscht.
+		}
+		$is_image = wp_attachment_is_image( $aid );
+		$thumb    = wp_get_attachment_image_url( $aid, 'medium' );
+		$large    = wp_get_attachment_image_url( $aid, 'large' );
+		$type     = isset( FST_DB::$doc_types[ $row['doc_type'] ] ) ? $row['doc_type'] : 'other';
+		$title    = '' !== $row['title'] ? $row['title'] : get_the_title( $aid );
+		return array(
+			'id'          => (int) $row['id'],
+			'attachment'  => $aid,
+			'doc_type'    => $type,
+			'type_label'  => FST_DB::$doc_types[ $type ],
+			'title'       => (string) $title,
+			'own_title'   => (string) $row['title'],
+			'doc_date'    => (string) $row['doc_date'],
+			'description' => (string) $row['description'],
+			'is_image'    => (bool) $is_image,
+			'mime'        => (string) get_post_mime_type( $aid ),
+			'thumb'       => $thumb ? $thumb : '',
+			'large'       => $large ? $large : ( $is_image ? $url : '' ),
+			'url'         => $url,
+		);
+	}
+
+	public static function archive( $person_id ) {
+		$out = array();
+		foreach ( FST_DB::get_media( $person_id ) as $row ) {
+			$m = self::format_media( $row );
+			if ( $m ) {
+				$out[] = $m;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Body: { items: [ { attachment_id, doc_type?, title?, doc_date?, description? } ] }
+	 */
+	public static function add_archive( WP_REST_Request $req ) {
+		$pid = (int) $req['id'];
+		if ( ! FST_DB::get_person( $pid ) ) {
+			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+		}
+		$body  = (array) $req->get_json_params();
+		$items = isset( $body['items'] ) && is_array( $body['items'] ) ? $body['items'] : array();
+		if ( ! $items ) {
+			return new WP_Error( 'fst_empty', 'Keine Dateien ausgewählt.', array( 'status' => 400 ) );
+		}
+		foreach ( array_slice( $items, 0, 100 ) as $item ) {
+			$item = (array) $item;
+			$aid  = isset( $item['attachment_id'] ) ? (int) $item['attachment_id'] : 0;
+			if ( ! $aid || ! current_user_can( 'read_post', $aid ) ) {
+				continue;
+			}
+			$res = FST_DB::add_media( $pid, $aid, $item );
+			if ( is_wp_error( $res ) ) {
+				$res->add_data( array( 'status' => 400 ) );
+				return $res;
+			}
+		}
+		return rest_ensure_response( array( 'archive' => self::archive( $pid ) ) );
+	}
+
+	public static function update_archive( WP_REST_Request $req ) {
+		$item = FST_DB::get_media_item( (int) $req['id'] );
+		if ( ! $item ) {
+			return new WP_Error( 'fst_not_found', 'Archiv-Eintrag nicht gefunden.', array( 'status' => 404 ) );
+		}
+		$body = (array) $req->get_json_params();
+		if ( isset( $body['move'] ) ) {
+			FST_DB::move_media( (int) $item['id'], (int) $body['move'] );
+		}
+		FST_DB::update_media( (int) $item['id'], $body );
+		return rest_ensure_response( array( 'archive' => self::archive( (int) $item['person_id'] ) ) );
+	}
+
+	public static function delete_archive( WP_REST_Request $req ) {
+		$item = FST_DB::get_media_item( (int) $req['id'] );
+		if ( ! $item ) {
+			return new WP_Error( 'fst_not_found', 'Archiv-Eintrag nicht gefunden.', array( 'status' => 404 ) );
+		}
+		FST_DB::delete_media( (int) $item['id'] );
+		return rest_ensure_response( array( 'archive' => self::archive( (int) $item['person_id'] ) ) );
 	}
 }

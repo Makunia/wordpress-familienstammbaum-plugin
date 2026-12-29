@@ -1,7 +1,7 @@
 === Familienstammbaum ===
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 
 Interaktiver Familienstammbaum für WordPress: Porträt-Ahnentafel, Nachkommenansicht,
@@ -19,7 +19,9 @@ Personenverwaltung direkt im Baum, Fotos, Datenschutz für Lebende, GEDCOM-Impor
 
 == Bedienung ==
 
-* Klick auf eine Person: Detailbereich mit Lebensdaten, Eltern, Ehepartnern, Kindern, Geschwistern.
+* Klick auf eine Person: Detailbereich mit Lebensdaten, Archiv, Eltern, Ehepartnern, Kindern, Geschwistern.
+* Archiv: Bei jeder Person „+ Bilder / Dokumente hinzufügen“ – Fotos und Urkunden (Bild oder PDF)
+  mit Art, Titel, Datum und Quelle. Besucher öffnen sie per Klick in einer Galerie-Großansicht.
 * Doppelklick oder „Stammbaum dieser Person“: Person wird Hauptperson.
 * Pfeil (›) am rechten Rand: weitere Vorfahren anzeigen.
 * Gestrichelte Felder „+ Vater/Mutter/Kind hinzufügen“: Angehörige direkt im Baum ergänzen –

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Familienstammbaum
- * Description:       Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [familienstammbaum].
- * Version:           1.2.0
+ * Description:       Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Archiv mit Bildern und Urkunden je Person, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [familienstammbaum].
+ * Version:           1.3.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Familienforschung Kuttig
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FST_VERSION', '1.2.0' );
+define( 'FST_VERSION', '1.3.0' );
 define( 'FST_FILE', __FILE__ );
 define( 'FST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FST_URL', plugin_dir_url( __FILE__ ) );

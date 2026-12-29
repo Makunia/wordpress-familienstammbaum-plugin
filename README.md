@@ -12,6 +12,7 @@ und GEDCOM-Import/-Export.
 - **Nachkommenansicht** mit Ehepartnern, gruppiert nach Partnerschaft.
 - **Bearbeiten im Baum:** Vater, Mutter, Ehepartner oder Kind als neue Person anlegen oder eine vorhandene Person auswählen; Verbindungen lösen; Personen bearbeiten und löschen. Schutz vor Kreisen im Stammbaum.
 - **Detailbereich** mit Lebensdaten, Eltern, Ehepartnern, Kindern, Geschwistern und Notizen.
+- **Archiv je Person:** Fotos und Dokumente (z. B. Geburts-, Heirats- oder Sterbeurkunden, Taufeinträge, Briefe, Grabsteine) als Bild oder PDF hochladen, mit Art, Titel, Datum und Beschreibung/Quelle. Besucher sehen sie im Detailbereich als Galerie und blättern in einer Großansicht (auch mit Pfeiltasten und Wischen). Bearbeiter können Einträge bearbeiten, sortieren, entfernen und ein Foto als Profilbild übernehmen. Karten im Baum zeigen die Anzahl der Archiv-Einträge.
 - **Suche**, Zoom (auch Strg + Mausrad), Verschieben mit der Maus, „Zurück“.
 - **Freie Datumsangaben:** „12.03.1850“, „03.1850“, „um 1850“, „vor 1900“, „nach 1900“, „zwischen 1850 und 1860“.
 - **GEDCOM 5.5.1** Import und Export (Ahnenblatt, Gramps, MyHeritage, Ancestry, FamilySearch …).
@@ -47,6 +48,10 @@ Für ein Update dieselben Schritte wiederholen und „Vorhandene durch hochgelad
 |---|---|
 | ![Formular](docs/form.png) | ![Nachkommen](docs/desc.png) |
 
+| Archiv im Detailbereich | Großansicht eines Dokuments |
+|---|---|
+| ![Archiv](docs/archive-panel.png) | ![Galerie](docs/archive-lightbox.png) |
+
 | Besucheransicht (lebende Person) | Einstellungen |
 |---|---|
 | ![Besucher](docs/visitor-living.png) | ![Einstellungen](docs/settings.png) |
@@ -56,9 +61,10 @@ Die Screenshots zeigen erfundene Testdaten.
 ## Technik
 
 - PHP ≥ 7.4, WordPress ≥ 5.8, keine externen Abhängigkeiten.
-- Eigene Tabellen `wp_fst_persons`, `wp_fst_families`, `wp_fst_children` (an GEDCOM angelehnt).
+- Eigene Tabellen `wp_fst_persons`, `wp_fst_families`, `wp_fst_children` (an GEDCOM angelehnt) und `wp_fst_media` (Archiv; die Dateien selbst liegen in der WordPress-Mediathek).
 - REST-API unter `/wp-json/fst/v1/` für die Oberfläche; schreibende Aufrufe nur mit `fst_edit_tree` und WordPress-Nonce.
 - Beim Löschen des Plugins bleiben die Daten erhalten, außer dies wurde in den Einstellungen aktiviert.
+- Hinweis Datenschutz: Dateien der Mediathek sind über ihre Adresse grundsätzlich öffentlich abrufbar. Das Archiv lebender Personen wird anonymisierten Besuchern nicht angezeigt; heikle Dokumente lebender Personen sollten trotzdem nicht hochgeladen werden.
 
 ## Lizenz
 

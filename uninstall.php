@@ -19,7 +19,7 @@ foreach ( array( 'administrator', 'editor' ) as $fst_role_name ) {
 
 if ( ! empty( $fst_settings['delete_on_uninstall'] ) ) {
 	global $wpdb;
-	foreach ( array( 'children', 'families', 'persons' ) as $fst_table ) {
+	foreach ( array( 'media', 'children', 'families', 'persons' ) as $fst_table ) {
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'fst_' . $fst_table ); // phpcs:ignore
 	}
 	delete_option( 'fst_settings' );

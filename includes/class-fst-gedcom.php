@@ -125,6 +125,10 @@ class FST_Gedcom {
 		$persons  = FST_DB::all_persons();
 		$families = FST_DB::all_families();
 		$children = FST_DB::all_children();
+		$media    = array();
+		foreach ( FST_DB::all_media() as $m ) {
+			$media[ (int) $m['person_id'] ][] = $m;
+		}
 
 		$famc = array();
 		$fams = array();
@@ -182,6 +186,21 @@ class FST_Gedcom {
 			$l = array_merge( $l, $death );
 			if ( trim( (string) $p['notes'] ) !== '' ) {
 				$l = array_merge( $l, self::text_lines( 1, 'NOTE', $p['notes'] ) );
+			}
+			if ( isset( $media[ $id ] ) ) {
+				foreach ( $media[ $id ] as $m ) {
+					$url = wp_get_attachment_url( (int) $m['attachment_id'] );
+					if ( ! $url ) {
+						continue;
+					}
+					$ext   = strtolower( pathinfo( wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
+					$title = '' !== $m['title'] ? $m['title'] : get_the_title( (int) $m['attachment_id'] );
+					$label = isset( FST_DB::$doc_types[ $m['doc_type'] ] ) ? FST_DB::$doc_types[ $m['doc_type'] ] : '';
+					$l[]   = '1 OBJE';
+					$l[]   = '2 FILE ' . $url;
+					$l[]   = '3 FORM ' . ( 'jpeg' === $ext ? 'jpg' : $ext );
+					$l[]   = '2 TITL ' . trim( $label . ': ' . $title . ( $m['doc_date'] ? ' (' . $m['doc_date'] . ')' : '' ), ': ' );
+				}
 			}
 			if ( isset( $famc[ $id ] ) ) {
 				foreach ( $famc[ $id ] as $fid ) {

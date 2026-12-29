@@ -14,7 +14,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class FST_DB {
 
-	const DB_VERSION = '1.0';
+	const DB_VERSION = '1.1';
+
+	/** Arten von Archiv-Einträgen. */
+	public static $doc_types = array(
+		'photo'    => 'Foto',
+		'birth'    => 'Geburtsurkunde',
+		'baptism'  => 'Taufeintrag',
+		'marriage' => 'Heiratsurkunde',
+		'death'    => 'Sterbeurkunde',
+		'burial'   => 'Grab / Grabstein',
+		'census'   => 'Melde- / Einwohnerunterlage',
+		'military' => 'Militärunterlage',
+		'letter'   => 'Brief / Schriftstück',
+		'other'    => 'Sonstiges Dokument',
+	);
 
 	/** Felder einer Person, die bearbeitet werden dürfen. */
 	public static $person_fields = array(
@@ -117,19 +131,36 @@ class FST_DB {
 		) $charset;"
 		);
 
+		$m = self::t( 'media' );
+		dbDelta(
+			"CREATE TABLE $m (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			person_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			attachment_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			doc_type varchar(20) NOT NULL DEFAULT 'photo',
+			title varchar(191) NOT NULL DEFAULT '',
+			doc_date varchar(64) NOT NULL DEFAULT '',
+			description text NULL,
+			sort int(11) NOT NULL DEFAULT 0,
+			created_at datetime NOT NULL DEFAULT '1970-01-01 00:00:00',
+			PRIMARY KEY  (id),
+			KEY person_id (person_id)
+		) $charset;"
+		);
+
 		update_option( 'fst_db_version', self::DB_VERSION );
 	}
 
 	public static function truncate_all() {
 		global $wpdb;
-		foreach ( array( 'children', 'families', 'persons' ) as $t ) {
+		foreach ( array( 'media', 'children', 'families', 'persons' ) as $t ) {
 			$wpdb->query( 'TRUNCATE TABLE ' . self::t( $t ) ); // phpcs:ignore
 		}
 	}
 
 	public static function drop_all() {
 		global $wpdb;
-		foreach ( array( 'children', 'families', 'persons' ) as $t ) {
+		foreach ( array( 'media', 'children', 'families', 'persons' ) as $t ) {
 			$wpdb->query( 'DROP TABLE IF EXISTS ' . self::t( $t ) ); // phpcs:ignore
 		}
 		delete_option( 'fst_db_version' );
@@ -213,6 +244,7 @@ class FST_DB {
 		$wpdb->delete( self::t( 'children' ), array( 'child_id' => $id ) );
 		$wpdb->query( $wpdb->prepare( "UPDATE $f SET partner1_id = 0 WHERE partner1_id = %d", $id ) ); // phpcs:ignore
 		$wpdb->query( $wpdb->prepare( "UPDATE $f SET partner2_id = 0 WHERE partner2_id = %d", $id ) ); // phpcs:ignore
+		$wpdb->delete( self::t( 'media' ), array( 'person_id' => $id ) );
 		$wpdb->delete( self::t( 'persons' ), array( 'id' => $id ) );
 		self::cleanup_families();
 		return true;
@@ -664,5 +696,125 @@ class FST_DB {
 	/** Löst die Verbindung Elternteil -> Kind. */
 	public static function remove_child( $person_id, $child_id ) {
 		return self::remove_parent( $child_id, $person_id );
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Archiv (Bilder und Dokumente einer Person)                          */
+	/* ------------------------------------------------------------------ */
+
+	public static function sanitize_media( $data ) {
+		$out = array();
+		if ( isset( $data['doc_type'] ) ) {
+			$t               = sanitize_key( $data['doc_type'] );
+			$out['doc_type'] = isset( self::$doc_types[ $t ] ) ? $t : 'other';
+		}
+		if ( isset( $data['title'] ) ) {
+			$out['title'] = mb_substr( sanitize_text_field( (string) $data['title'] ), 0, 190 );
+		}
+		if ( isset( $data['doc_date'] ) ) {
+			$out['doc_date'] = mb_substr( sanitize_text_field( (string) $data['doc_date'] ), 0, 64 );
+		}
+		if ( isset( $data['description'] ) ) {
+			$out['description'] = sanitize_textarea_field( (string) $data['description'] );
+		}
+		return $out;
+	}
+
+	public static function get_media( $person_id ) {
+		global $wpdb;
+		return $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . self::t( 'media' ) . ' WHERE person_id = %d ORDER BY sort ASC, id ASC', (int) $person_id ), ARRAY_A ); // phpcs:ignore
+	}
+
+	public static function get_media_item( $id ) {
+		global $wpdb;
+		return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::t( 'media' ) . ' WHERE id = %d', (int) $id ), ARRAY_A ); // phpcs:ignore
+	}
+
+	public static function count_media( $person_id ) {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::t( 'media' ) . ' WHERE person_id = %d', (int) $person_id ) ); // phpcs:ignore
+	}
+
+	public static function all_media() {
+		global $wpdb;
+		return $wpdb->get_results( 'SELECT * FROM ' . self::t( 'media' ) . ' ORDER BY person_id ASC, sort ASC, id ASC', ARRAY_A ); // phpcs:ignore
+	}
+
+	/**
+	 * @return int|WP_Error ID des Archiv-Eintrags.
+	 */
+	public static function add_media( $person_id, $attachment_id, $data = array() ) {
+		global $wpdb;
+		$attachment_id = (int) $attachment_id;
+		if ( 'attachment' !== get_post_type( $attachment_id ) ) {
+			return new WP_Error( 'fst_attachment', 'Die Datei wurde in der Mediathek nicht gefunden.' );
+		}
+		$m      = self::t( 'media' );
+		$exists = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $m WHERE person_id = %d AND attachment_id = %d", (int) $person_id, $attachment_id ) ); // phpcs:ignore
+		if ( $exists ) {
+			return $exists;
+		}
+		$row = array_merge(
+			array(
+				'doc_type'    => wp_attachment_is_image( $attachment_id ) ? 'photo' : 'other',
+				'title'       => '',
+				'doc_date'    => '',
+				'description' => '',
+			),
+			self::sanitize_media( $data )
+		);
+		$row['person_id']     = (int) $person_id;
+		$row['attachment_id'] = $attachment_id;
+		$row['sort']          = 1 + (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(sort) FROM $m WHERE person_id = %d", (int) $person_id ) ); // phpcs:ignore
+		$row['created_at']    = current_time( 'mysql' );
+		$wpdb->insert( $m, $row );
+		return (int) $wpdb->insert_id;
+	}
+
+	public static function update_media( $id, $data ) {
+		global $wpdb;
+		$d = self::sanitize_media( $data );
+		if ( ! $d ) {
+			return true;
+		}
+		return false !== $wpdb->update( self::t( 'media' ), $d, array( 'id' => (int) $id ) );
+	}
+
+	public static function delete_media( $id ) {
+		global $wpdb;
+		return (bool) $wpdb->delete( self::t( 'media' ), array( 'id' => (int) $id ) );
+	}
+
+	/** Verschiebt einen Eintrag eine Position nach vorne (-1) oder hinten (+1). */
+	public static function move_media( $id, $direction ) {
+		global $wpdb;
+		$item = self::get_media_item( $id );
+		if ( ! $item ) {
+			return false;
+		}
+		$list = self::get_media( $item['person_id'] );
+		$ids  = array_map( 'intval', wp_list_pluck( $list, 'id' ) );
+		// Nur mit dem nächsten Eintrag derselben Gruppe tauschen (Fotos bzw. Dokumente werden getrennt angezeigt).
+		$is_photo = ( 'photo' === $item['doc_type'] );
+		$group    = array();
+		foreach ( $list as $k => $row ) {
+			if ( ( 'photo' === $row['doc_type'] ) === $is_photo ) {
+				$group[] = $k;
+			}
+		}
+		$gpos = array_search( array_search( (int) $id, $ids, true ), $group, true );
+		$gnew = $gpos + ( $direction < 0 ? -1 : 1 );
+		if ( false === $gpos || $gnew < 0 || $gnew >= count( $group ) ) {
+			return true;
+		}
+		$a         = $group[ $gpos ];
+		$b         = $group[ $gnew ];
+		$tmp       = $ids[ $a ];
+		$ids[ $a ] = $ids[ $b ];
+		$ids[ $b ] = $tmp;
+		foreach ( $ids as $i => $mid ) {
+			$wpdb->update( self::t( 'media' ), array( 'sort' => $i ), array( 'id' => $mid ) );
+		}
+		return true;
 	}
 }

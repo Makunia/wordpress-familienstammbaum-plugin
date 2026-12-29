@@ -45,6 +45,7 @@ class FST_Assets {
 					'restUrl'  => esc_url_raw( rest_url( FST_REST::NS . '/' ) ),
 					'nonce'    => wp_create_nonce( 'wp_rest' ),
 					'canMedia' => current_user_can( 'upload_files' ),
+					'docTypes' => FST_DB::$doc_types,
 				)
 			);
 		}
