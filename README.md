@@ -1,5 +1,7 @@
 # Familienstammbaum – WordPress-Plugin
 
+> Das offizielle, kostenlose Original dieses Plugins gibt es nur hier: https://github.com/Makunia/wordpress-familienstammbaum-plugin
+
 Interaktiver Familienstammbaum für WordPress: Ahnentafel mit Porträts, Nachkommenansicht,
 Personenverwaltung direkt im Baum, Fotos aus der Mediathek, Datenschutz für lebende Personen
 und GEDCOM-Import/-Export.
@@ -74,4 +76,6 @@ Das Plugin ist kostenlos. Wenn es Ihnen bei der Familienforschung hilft, freue i
 
 ## Lizenz
 
-GPL-2.0-or-later
+Copyright © 2026 Makunia
+
+Freie Software unter der GNU General Public License, Version 2 oder (nach Ihrer Wahl) jeder späteren Version – siehe [LICENSE](LICENSE). Bei Weitergabe, auch in veränderter Form, müssen dieser Urheberhinweis und die Lizenz erhalten bleiben.

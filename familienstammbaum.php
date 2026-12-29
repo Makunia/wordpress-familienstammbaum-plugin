@@ -2,20 +2,34 @@
 /**
  * Plugin Name:       Familienstammbaum
  * Description:       Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Archiv mit Bildern und Urkunden je Person, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [familienstammbaum].
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
- * Author:            Familienforschung Kuttig
+ * Plugin URI:        https://github.com/Makunia/wordpress-familienstammbaum-plugin
+ * Author:            Makunia
+ * Author URI:        https://github.com/Makunia
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       familienstammbaum
+ *
+ * Copyright (C) 2026 Makunia
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details (file LICENSE).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FST_VERSION', '1.3.0' );
+define( 'FST_VERSION', '1.3.1' );
 define( 'FST_FILE', __FILE__ );
 define( 'FST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FST_URL', plugin_dir_url( __FILE__ ) );
