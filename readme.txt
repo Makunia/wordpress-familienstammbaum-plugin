@@ -1,46 +1,80 @@
 === Familienstammbaum ===
+Contributors: makunia
+Tags: family tree, genealogy, gedcom, pedigree, stammbaum
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Donate link: https://ko-fi.com/makunfox
 
-Interaktiver Familienstammbaum für WordPress: Porträt-Ahnentafel, Nachkommenansicht,
-Personenverwaltung direkt im Baum, Fotos, Datenschutz für Lebende, GEDCOM-Import/-Export.
+Interactive family tree: portrait pedigree, descendant view, editing in the tree, photo and document archive, privacy for living persons, GEDCOM.
+
+== Description ==
+
+Familienstammbaum shows your family tree on your WordPress site and lets you build it right in the tree.
+The interface is available in English and German and follows the site language.
+
+* Ancestor view (portrait pedigree, 2–7 generations) and descendant view with spouses.
+* Add a father, mother, spouse or child as a new person or pick an existing one; remove links; loops are prevented.
+* Detail panel with life events, parents, spouses, children, siblings and notes.
+* Archive per person: photos and documents (certificates, letters, gravestones …) as image or PDF, shown to visitors as a gallery.
+* Search, zoom, dragging, “Back”.
+* Free-form dates such as “12 Mar 1850”, “about 1850”, “between 1850 and 1860” (German input works too).
+* GEDCOM 5.5.1 import and export.
+* Privacy: living persons are anonymized, optionally still with name and/or date of birth; choose which user roles see them in full.
 
 == Installation ==
 
-1. Im WordPress-Admin: Plugins → Installieren → „Plugin hochladen“.
-2. Die Datei familienstammbaum.zip auswählen → „Jetzt installieren“ → „Aktivieren“.
-3. Im Menü erscheint „Stammbaum“. Dort die erste Person anlegen oder unter
-   „Stammbaum → Import / Export“ eine GEDCOM-Datei importieren.
-4. Eine Seite anlegen (z. B. „Stammbaum“) und den Shortcode einfügen:
+1. In WordPress admin: Plugins → Add New → Upload Plugin.
+2. Choose familienstammbaum.zip → Install Now → Activate.
+3. The menu “Family Tree” appears. Create the first person there, or import a GEDCOM file under
+   “Family Tree → Import / Export”.
+4. Create a page (e.g. “Family Tree”) and add the shortcode:
    [familienstammbaum]
-   Tipp: Für viel Platz eine Seitenvorlage „volle Breite“ des Themes wählen.
+   Tip: choose a full-width page template of your theme for plenty of room.
 
-== Bedienung ==
+== Usage ==
 
-* Klick auf eine Person: Detailbereich mit Lebensdaten, Archiv, Eltern, Ehepartnern, Kindern, Geschwistern.
-* Archiv: Bei jeder Person „+ Bilder / Dokumente hinzufügen“ – Fotos und Urkunden (Bild oder PDF)
-  mit Art, Titel, Datum und Quelle. Besucher öffnen sie per Klick in einer Galerie-Großansicht.
-* Doppelklick oder „Stammbaum dieser Person“: Person wird Hauptperson.
-* Pfeil (›) am rechten Rand: weitere Vorfahren anzeigen.
-* Gestrichelte Felder „+ Vater/Mutter/Kind hinzufügen“: Angehörige direkt im Baum ergänzen –
-  als neue Person oder durch Auswahl einer bereits vorhandenen Person.
-* „× “ neben einer Beziehung: Verbindung lösen (Personen bleiben erhalten).
-* Suche, Umschalten Vorfahren/Nachkommen, 2–7 Generationen, Zoom (auch Strg + Mausrad),
-  Verschieben durch Ziehen mit der Maus.
-* Datumsangaben frei: „12.03.1850“, „03.1850“, „um 1850“, „vor 1900“, „nach 1900“,
-  „zwischen 1850 und 1860“ (werden beim GEDCOM-Export umgewandelt).
+* Click a person: detail panel with life events, archive, parents, spouses, children, siblings.
+* Archive: “+ Add pictures / documents” on every person – photos and records (image or PDF)
+  with type, title, date and source. Visitors open them in a large gallery view.
+* Double-click or “This person's tree”: the person becomes the main person.
+* Arrow (›) at the right edge: show more ancestors.
+* Dashed boxes “+ Add father / mother / child”: add relatives right in the tree –
+  as a new person or by picking an existing one.
+* “×” next to a relationship: remove the link (the persons are kept).
 
 == Shortcode ==
 
+[familienstammbaum person="12" generations="5" view="descendants" height="800px" edit="no"]
+
+German attribute names also work:
 [familienstammbaum person="12" generationen="5" ansicht="nachkommen" hoehe="800px" bearbeiten="nein"]
 
-== Berechtigungen und Datenschutz ==
+== Permissions and privacy ==
 
-* Bearbeiten dürfen Benutzer mit der Fähigkeit „fst_edit_tree“ (Administratoren und Redakteure).
-* Einstellungen: Sichtbarkeit für Besucher, Anonymisierung lebender Personen (empfohlen) –
-  wahlweise trotzdem mit Name und/oder Geburtsdatum, Auswahl der Benutzerrollen, die
-  lebende Personen vollständig sehen (Bearbeiter immer),
-  Startperson, Bearbeitung im Frontend.
-* Beim Löschen des Plugins bleiben die Daten erhalten, außer dies wurde in den Einstellungen aktiviert.
+* Users with the capability “fst_edit_tree” (administrators and editors) may edit.
+* Settings: visibility for visitors, anonymization of living persons (recommended) –
+  optionally still with name and/or date of birth, the user roles that see living persons
+  in full (editors always), start person, editing on the site.
+* When the plugin is deleted the data is kept, unless you turned on removal in the settings.
+
+== Changelog ==
+
+= 1.4.0 =
+* English interface with German translation; the language follows the site language.
+* English shortcode attributes (generations, view, height, edit); the German ones keep working.
+* Dates can be entered in English or German.
+
+= 1.3.1 =
+* License file and copyright notice.
+
+= 1.3.0 =
+* Archive per person with gallery.
+
+= 1.2.0 =
+* Choose which user roles see living persons in full.
+
+= 1.1.0 =
+* Optionally show name and/or date of birth of living persons.

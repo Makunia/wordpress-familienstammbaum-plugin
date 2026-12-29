@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin-Bereich: Stammbaum-Editor, Personenliste, Import/Export, Einstellungen.
+ * Admin area: tree editor, person list, import/export, settings.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,11 +19,12 @@ class FST_Admin {
 	}
 
 	public static function menu() {
-		add_menu_page( 'Familienstammbaum', 'Stammbaum', 'fst_edit_tree', 'fst-tree', array( __CLASS__, 'page_tree' ), 'dashicons-networking', 26 );
-		add_submenu_page( 'fst-tree', 'Stammbaum', 'Stammbaum', 'fst_edit_tree', 'fst-tree', array( __CLASS__, 'page_tree' ) );
-		add_submenu_page( 'fst-tree', 'Personen', 'Personen', 'fst_edit_tree', 'fst-persons', array( __CLASS__, 'page_persons' ) );
-		add_submenu_page( 'fst-tree', 'Import / Export', 'Import / Export', 'fst_edit_tree', 'fst-gedcom', array( __CLASS__, 'page_gedcom' ) );
-		add_submenu_page( 'fst-tree', 'Einstellungen', 'Einstellungen', 'manage_options', 'fst-settings', array( __CLASS__, 'page_settings' ) );
+		$tree = __( 'Family Tree', 'familienstammbaum' );
+		add_menu_page( $tree, $tree, 'fst_edit_tree', 'fst-tree', array( __CLASS__, 'page_tree' ), 'dashicons-networking', 26 );
+		add_submenu_page( 'fst-tree', $tree, $tree, 'fst_edit_tree', 'fst-tree', array( __CLASS__, 'page_tree' ) );
+		add_submenu_page( 'fst-tree', __( 'Persons', 'familienstammbaum' ), __( 'Persons', 'familienstammbaum' ), 'fst_edit_tree', 'fst-persons', array( __CLASS__, 'page_persons' ) );
+		add_submenu_page( 'fst-tree', __( 'Import / Export', 'familienstammbaum' ), __( 'Import / Export', 'familienstammbaum' ), 'fst_edit_tree', 'fst-gedcom', array( __CLASS__, 'page_gedcom' ) );
+		add_submenu_page( 'fst-tree', __( 'Settings', 'familienstammbaum' ), __( 'Settings', 'familienstammbaum' ), 'manage_options', 'fst-settings', array( __CLASS__, 'page_settings' ) );
 	}
 
 	public static function notices() {
@@ -53,13 +54,16 @@ class FST_Admin {
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Seiten                                                              */
+	/* Pages                                                               */
 	/* ------------------------------------------------------------------ */
 
 	public static function page_tree() {
 		$root = isset( $_GET['person'] ) ? absint( $_GET['person'] ) : 0; // phpcs:ignore
-		echo '<div class="wrap fst-admin-wrap"><h1 class="wp-heading-inline">Familienstammbaum</h1>';
-		echo '<p class="description">Klicken Sie auf eine Person, um Details zu sehen und Angehörige hinzuzufügen. Mit dem Pfeil (›) am Rand gelangen Sie zu weiteren Generationen; Doppelklick macht eine Person zur Hauptperson. Im Frontend binden Sie den Baum mit <code>[familienstammbaum]</code> ein.</p>';
+		echo '<div class="wrap fst-admin-wrap"><h1 class="wp-heading-inline">' . esc_html__( 'Family Tree', 'familienstammbaum' ) . '</h1>';
+		echo '<p class="description">' . wp_kses(
+			__( 'Click a person to see details and add relatives. The arrow (›) at the edge takes you to further generations; double-click makes a person the main person. On your site, embed the tree with <code>[familienstammbaum]</code>.', 'familienstammbaum' ),
+			array( 'code' => array() )
+		) . '</p>';
 		echo FST_Assets::render_app( // phpcs:ignore
 			array(
 				'root'     => $root,
@@ -77,31 +81,39 @@ class FST_Admin {
 		$res    = FST_DB::search_persons( $search, $per, ( $paged - 1 ) * $per );
 		$pages  = max( 1, (int) ceil( $res['total'] / $per ) );
 		$sex    = array(
-			'M' => 'männlich',
-			'F' => 'weiblich',
-			'U' => 'unbekannt',
+			'M' => __( 'male', 'familienstammbaum' ),
+			'F' => __( 'female', 'familienstammbaum' ),
+			'U' => __( 'unknown', 'familienstammbaum' ),
 		);
 		?>
 		<div class="wrap">
-			<h1 class="wp-heading-inline">Personen</h1>
-			<a class="page-title-action" href="<?php echo esc_url( admin_url( 'admin.php?page=fst-tree' ) ); ?>">Im Stammbaum bearbeiten</a>
+			<h1 class="wp-heading-inline"><?php esc_html_e( 'Persons', 'familienstammbaum' ); ?></h1>
+			<a class="page-title-action" href="<?php echo esc_url( admin_url( 'admin.php?page=fst-tree' ) ); ?>"><?php esc_html_e( 'Edit in the tree', 'familienstammbaum' ); ?></a>
 			<hr class="wp-header-end">
 			<form method="get">
 				<input type="hidden" name="page" value="fst-persons">
 				<p class="search-box">
-					<label class="screen-reader-text" for="fst-s">Personen suchen</label>
-					<input type="search" id="fst-s" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="Name, Jahr oder ID">
-					<input type="submit" class="button" value="Suchen">
+					<label class="screen-reader-text" for="fst-s"><?php esc_html_e( 'Search persons', 'familienstammbaum' ); ?></label>
+					<input type="search" id="fst-s" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Name, year or ID', 'familienstammbaum' ); ?>">
+					<input type="submit" class="button" value="<?php esc_attr_e( 'Search', 'familienstammbaum' ); ?>">
 				</p>
 			</form>
-			<p><?php echo esc_html( sprintf( '%d Person(en) gefunden.', $res['total'] ) ); ?></p>
+			<p><?php echo esc_html( sprintf( /* translators: %d: number of persons. */ _n( '%d person found.', '%d persons found.', $res['total'], 'familienstammbaum' ), $res['total'] ) ); ?></p>
 			<table class="wp-list-table widefat fixed striped">
 				<thead><tr>
-					<th style="width:70px">ID</th><th>Name</th><th>Geschlecht</th><th>Geburt</th><th>Tod</th><th style="width:240px">Aktionen</th>
+					<th style="width:70px"><?php esc_html_e( 'ID', 'familienstammbaum' ); ?></th><th><?php esc_html_e( 'Name', 'familienstammbaum' ); ?></th><th><?php esc_html_e( 'Sex', 'familienstammbaum' ); ?></th><th><?php esc_html_e( 'Birth', 'familienstammbaum' ); ?></th><th><?php esc_html_e( 'Death', 'familienstammbaum' ); ?></th><th style="width:240px"><?php esc_html_e( 'Actions', 'familienstammbaum' ); ?></th>
 				</tr></thead>
 				<tbody>
 				<?php if ( ! $res['items'] ) : ?>
-					<tr><td colspan="6">Keine Personen vorhanden. Legen Sie die erste Person im <a href="<?php echo esc_url( admin_url( 'admin.php?page=fst-tree' ) ); ?>">Stammbaum</a> an oder importieren Sie eine GEDCOM-Datei.</td></tr>
+					<tr><td colspan="6">
+					<?php
+					printf(
+						/* translators: %s: link to the tree editor. */
+						esc_html__( 'No persons yet. Create the first person in the %s or import a GEDCOM file.', 'familienstammbaum' ),
+						'<a href="' . esc_url( admin_url( 'admin.php?page=fst-tree' ) ) . '">' . esc_html__( 'family tree', 'familienstammbaum' ) . '</a>'
+					);
+					?>
+					</td></tr>
 				<?php endif; ?>
 				<?php foreach ( $res['items'] as $p ) : ?>
 					<?php
@@ -110,15 +122,15 @@ class FST_Admin {
 					<tr>
 						<td><?php echo (int) $p['id']; ?></td>
 						<td><strong><a href="<?php echo esc_url( admin_url( 'admin.php?page=fst-tree&person=' . (int) $p['id'] ) ); ?>"><?php echo esc_html( trim( $p['given_name'] . ' ' . $p['surname'] ) ); ?></a></strong>
-							<?php if ( $p['birth_name'] ) : ?><br><small>geb. <?php echo esc_html( $p['birth_name'] ); ?></small><?php endif; ?>
-							<?php if ( $p['living'] ) : ?><br><small><em>lebt</em></small><?php endif; ?>
+							<?php if ( $p['birth_name'] ) : ?><br><small><?php echo esc_html( sprintf( /* translators: %s: birth name. */ __( 'née %s', 'familienstammbaum' ), $p['birth_name'] ) ); ?></small><?php endif; ?>
+							<?php if ( $p['living'] ) : ?><br><small><em><?php esc_html_e( 'living', 'familienstammbaum' ); ?></em></small><?php endif; ?>
 						</td>
 						<td><?php echo esc_html( $sex[ $p['sex'] ] ?? '' ); ?></td>
-						<td><?php echo esc_html( trim( $p['birth_date'] . ' ' . ( $p['birth_place'] ? 'in ' . $p['birth_place'] : '' ) ) ); ?></td>
-						<td><?php echo esc_html( trim( $p['death_date'] . ' ' . ( $p['death_place'] ? 'in ' . $p['death_place'] : '' ) ) ); ?></td>
+						<td><?php echo esc_html( trim( $p['birth_date'] . ' ' . ( $p['birth_place'] ? sprintf( /* translators: %s: place. */ __( 'in %s', 'familienstammbaum' ), $p['birth_place'] ) : '' ) ) ); ?></td>
+						<td><?php echo esc_html( trim( $p['death_date'] . ' ' . ( $p['death_place'] ? sprintf( /* translators: %s: place. */ __( 'in %s', 'familienstammbaum' ), $p['death_place'] ) : '' ) ) ); ?></td>
 						<td>
-							<a class="button button-small" href="<?php echo esc_url( admin_url( 'admin.php?page=fst-tree&person=' . (int) $p['id'] ) ); ?>">Im Baum öffnen</a>
-							<a class="button button-small" style="color:#b32d2e" href="<?php echo esc_url( $del ); ?>" onclick="return confirm('Diese Person wirklich löschen? Alle Verbindungen zu ihr werden entfernt.');">Löschen</a>
+							<a class="button button-small" href="<?php echo esc_url( admin_url( 'admin.php?page=fst-tree&person=' . (int) $p['id'] ) ); ?>"><?php esc_html_e( 'Open in tree', 'familienstammbaum' ); ?></a>
+							<a class="button button-small" style="color:#b32d2e" href="<?php echo esc_url( $del ); ?>" onclick="return confirm(<?php echo esc_attr( wp_json_encode( __( 'Really delete this person? All links to them will be removed.', 'familienstammbaum' ) ) ); ?>);"><?php esc_html_e( 'Delete', 'familienstammbaum' ); ?></a>
 						</td>
 					</tr>
 				<?php endforeach; ?>
@@ -148,28 +160,28 @@ class FST_Admin {
 		$count = FST_DB::count_persons();
 		?>
 		<div class="wrap">
-			<h1>Import / Export</h1>
-			<p>GEDCOM ist das Standard-Austauschformat für Genealogie-Programme (z.&nbsp;B. Ahnenblatt, Ancestry, MyHeritage, Gramps, FamilySearch).</p>
+			<h1><?php esc_html_e( 'Import / Export', 'familienstammbaum' ); ?></h1>
+			<p><?php esc_html_e( 'GEDCOM is the standard exchange format of genealogy programs (e.g. Ancestry, MyHeritage, Gramps, FamilySearch, Ahnenblatt).', 'familienstammbaum' ); ?></p>
 
 			<div class="card" style="max-width:720px">
-				<h2>Export</h2>
-				<p>Aktuell gespeichert: <strong><?php echo (int) $count; ?></strong> Personen.</p>
+				<h2><?php esc_html_e( 'Export', 'familienstammbaum' ); ?></h2>
+				<p><?php echo esc_html( sprintf( /* translators: %d: number of persons. */ _n( 'Currently stored: %d person.', 'Currently stored: %d persons.', $count, 'familienstammbaum' ), $count ) ); ?></p>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="fst_export">
 					<?php wp_nonce_field( 'fst_export' ); ?>
-					<p><button class="button button-primary">GEDCOM-Datei herunterladen</button></p>
+					<p><button class="button button-primary"><?php esc_html_e( 'Download GEDCOM file', 'familienstammbaum' ); ?></button></p>
 				</form>
 			</div>
 
 			<div class="card" style="max-width:720px">
-				<h2>Import</h2>
+				<h2><?php esc_html_e( 'Import', 'familienstammbaum' ); ?></h2>
 				<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="fst_import">
 					<?php wp_nonce_field( 'fst_import' ); ?>
 					<p><input type="file" name="gedcom" accept=".ged,.gedcom,text/plain" required></p>
-					<p><label><input type="checkbox" name="replace" value="1"> Vorhandene Stammbaum-Daten vor dem Import <strong>vollständig löschen</strong></label></p>
-					<p class="description">Ohne diese Option werden die Personen zusätzlich angelegt (mögliche Dubletten). Importiert werden Namen, Geschlecht, Geburt/Taufe, Tod/Begräbnis, Beruf, Notizen, Ehen und Eltern-Kind-Beziehungen.</p>
-					<p><button class="button button-primary">Importieren</button></p>
+					<p><label><input type="checkbox" name="replace" value="1"> <?php echo wp_kses( __( '<strong>Delete all</strong> existing family tree data before the import', 'familienstammbaum' ), array( 'strong' => array() ) ); ?></label></p>
+					<p class="description"><?php esc_html_e( 'Without this option the persons are added to the existing ones (possible duplicates). Imported are names, sex, birth/baptism, death/burial, occupation, notes, marriages and parent-child links.', 'familienstammbaum' ); ?></p>
+					<p><button class="button button-primary"><?php esc_html_e( 'Start import', 'familienstammbaum' ); ?></button></p>
 				</form>
 			</div>
 		</div>
@@ -207,29 +219,29 @@ class FST_Admin {
 		$root = $s['default_root'] ? FST_DB::get_person( $s['default_root'] ) : null;
 		?>
 		<div class="wrap">
-			<h1>Stammbaum – Einstellungen</h1>
+			<h1><?php esc_html_e( 'Family Tree – Settings', 'familienstammbaum' ); ?></h1>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'fst_settings_group' ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row">Sichtbarkeit</th>
-						<td><label><input type="checkbox" name="fst_settings[public_view]" value="1" <?php checked( $s['public_view'] ); ?>> Stammbaum auch für nicht angemeldete Besucher anzeigen</label></td>
+						<th scope="row"><?php esc_html_e( 'Visibility', 'familienstammbaum' ); ?></th>
+						<td><label><input type="checkbox" name="fst_settings[public_view]" value="1" <?php checked( $s['public_view'] ); ?>> <?php esc_html_e( 'Show the family tree to visitors who are not logged in', 'familienstammbaum' ); ?></label></td>
 					</tr>
 					<tr>
-						<th scope="row">Datenschutz</th>
-						<td><label><input type="checkbox" name="fst_settings[hide_living]" value="1" <?php checked( $s['hide_living'] ); ?>> Als „lebend“ markierte Personen anonymisieren</label>
-						<p class="description">Empfohlen (DSGVO): Daten und Fotos lebender Personen werden dann ausgeblendet; ohne weitere Freigabe erscheint nur „Lebende Person“.</p></td>
+						<th scope="row"><?php esc_html_e( 'Privacy', 'familienstammbaum' ); ?></th>
+						<td><label><input type="checkbox" name="fst_settings[hide_living]" value="1" <?php checked( $s['hide_living'] ); ?>> <?php esc_html_e( 'Anonymize persons marked as “living”', 'familienstammbaum' ); ?></label>
+						<p class="description"><?php esc_html_e( 'Recommended (GDPR): data and photos of living persons are hidden; without further release only “Living person” is shown.', 'familienstammbaum' ); ?></p></td>
 					</tr>
 					<tr>
-						<th scope="row">Lebende Personen trotzdem zeigen mit</th>
+						<th scope="row"><?php esc_html_e( 'Still show living persons with', 'familienstammbaum' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="fst_settings[living_show_name]" value="1" <?php checked( $s['living_show_name'] ); ?>> Name (Vor-, Nach- und Geburtsname)</label><br>
-							<label><input type="checkbox" name="fst_settings[living_show_birth]" value="1" <?php checked( $s['living_show_birth'] ); ?>> Geburtsdatum</label>
-							<p class="description">Gilt nur, wenn die Anonymisierung oben aktiv ist. Geburtsort, Foto, Beruf, Notizen und Heiratsdaten bleiben immer verborgen.</p>
+							<label><input type="checkbox" name="fst_settings[living_show_name]" value="1" <?php checked( $s['living_show_name'] ); ?>> <?php esc_html_e( 'Name (given name, surname and birth name)', 'familienstammbaum' ); ?></label><br>
+							<label><input type="checkbox" name="fst_settings[living_show_birth]" value="1" <?php checked( $s['living_show_birth'] ); ?>> <?php esc_html_e( 'Date of birth', 'familienstammbaum' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Only applies when anonymization above is on. Place of birth, photo, occupation, notes and marriage data always stay hidden.', 'familienstammbaum' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Wer sieht lebende Personen vollständig?</th>
+						<th scope="row"><?php esc_html_e( 'Who sees living persons in full?', 'familienstammbaum' ); ?></th>
 						<td>
 							<?php
 							foreach ( wp_roles()->get_names() as $fst_role_key => $fst_role_name ) :
@@ -238,26 +250,35 @@ class FST_Admin {
 								?>
 								<label><input type="checkbox" name="fst_settings[living_roles][]" value="<?php echo esc_attr( $fst_role_key ); ?>"
 									<?php checked( $fst_always || in_array( $fst_role_key, (array) $s['living_roles'], true ) ); ?> <?php disabled( $fst_always ); ?>>
-									<?php echo esc_html( translate_user_role( $fst_role_name ) ); ?><?php echo $fst_always ? ' <em>(immer – darf den Stammbaum bearbeiten)</em>' : ''; ?></label><br>
+									<?php echo esc_html( translate_user_role( $fst_role_name ) ); ?><?php echo $fst_always ? ' <em>' . esc_html__( '(always – may edit the family tree)', 'familienstammbaum' ) . '</em>' : ''; ?></label><br>
 							<?php endforeach; ?>
-							<p class="description">Alle anderen – nicht angemeldete Besucher und angemeldete Benutzer ohne freigegebene Rolle – sehen lebende Personen nur anonymisiert.
+							<p class="description"><?php esc_html_e( 'Everyone else – visitors who are not logged in and logged-in users without a released role – sees living persons only anonymized.', 'familienstammbaum' ); ?>
 							<?php
 							if ( get_option( 'users_can_register' ) ) :
 								$fst_default_role = (string) get_option( 'default_role', 'subscriber' );
 								$fst_role_names   = wp_roles()->get_names();
 								?>
-								<br><strong>Achtung:</strong> Auf dieser Seite kann sich jeder registrieren. Neue Benutzer erhalten die Rolle „<?php echo esc_html( isset( $fst_role_names[ $fst_default_role ] ) ? translate_user_role( $fst_role_names[ $fst_default_role ] ) : $fst_default_role ); ?>“ – diese Rolle sollte hier nicht freigegeben sein.
+								<br><strong><?php esc_html_e( 'Warning:', 'familienstammbaum' ); ?></strong>
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: %s: name of the default user role. */
+										__( 'Anyone can register on this site. New users get the role “%s” – this role should not be released here.', 'familienstammbaum' ),
+										isset( $fst_role_names[ $fst_default_role ] ) ? translate_user_role( $fst_role_names[ $fst_default_role ] ) : $fst_default_role
+									)
+								);
+								?>
 							<?php endif; ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="fst-root">Startperson (ID)</label></th>
+						<th scope="row"><label for="fst-root"><?php esc_html_e( 'Start person (ID)', 'familienstammbaum' ); ?></label></th>
 						<td><input type="number" min="0" id="fst-root" name="fst_settings[default_root]" value="<?php echo (int) $s['default_root']; ?>" class="small-text">
 						<?php if ( $root ) : ?><span class="description"><?php echo esc_html( trim( $root['given_name'] . ' ' . $root['surname'] ) ); ?></span><?php endif; ?>
-						<p class="description">Person, mit der der Stammbaum standardmäßig geöffnet wird. Die ID steht auf jeder Personenkarte.</p></td>
+						<p class="description"><?php esc_html_e( 'The person the family tree opens with by default. The ID is shown on every person card.', 'familienstammbaum' ); ?></p></td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="fst-gen">Generationen</label></th>
+						<th scope="row"><label for="fst-gen"><?php esc_html_e( 'Generations', 'familienstammbaum' ); ?></label></th>
 						<td><select id="fst-gen" name="fst_settings[generations]">
 							<?php for ( $i = 2; $i <= 7; $i++ ) : ?>
 								<option value="<?php echo (int) $i; ?>" <?php selected( (int) $s['generations'], $i ); ?>><?php echo (int) $i; ?></option>
@@ -265,39 +286,40 @@ class FST_Admin {
 						</select></td>
 					</tr>
 					<tr>
-						<th scope="row">Bearbeitung im Frontend</th>
-						<td><label><input type="checkbox" name="fst_settings[frontend_edit]" value="1" <?php checked( $s['frontend_edit'] ); ?>> Berechtigte Benutzer (Administratoren, Redakteure) dürfen den Baum direkt auf der Webseite bearbeiten</label></td>
+						<th scope="row"><?php esc_html_e( 'Editing on the site', 'familienstammbaum' ); ?></th>
+						<td><label><input type="checkbox" name="fst_settings[frontend_edit]" value="1" <?php checked( $s['frontend_edit'] ); ?>> <?php esc_html_e( 'Authorized users (administrators, editors) may edit the tree directly on the website', 'familienstammbaum' ); ?></label></td>
 					</tr>
 					<tr>
-						<th scope="row">Deinstallation</th>
-						<td><label><input type="checkbox" name="fst_settings[delete_on_uninstall]" value="1" <?php checked( $s['delete_on_uninstall'] ); ?>> Beim Löschen des Plugins alle Stammbaum-Daten unwiderruflich entfernen</label></td>
+						<th scope="row"><?php esc_html_e( 'Uninstall', 'familienstammbaum' ); ?></th>
+						<td><label><input type="checkbox" name="fst_settings[delete_on_uninstall]" value="1" <?php checked( $s['delete_on_uninstall'] ); ?>> <?php esc_html_e( 'Permanently remove all family tree data when the plugin is deleted', 'familienstammbaum' ); ?></label></td>
 					</tr>
 				</table>
 				<?php submit_button(); ?>
 			</form>
 
-			<h2>Einbindung per Shortcode</h2>
-			<p><code>[familienstammbaum]</code> – Stammbaum mit Startperson und Standard-Einstellungen</p>
-			<p><code>[familienstammbaum person="12" generationen="5" ansicht="nachkommen" hoehe="800px" bearbeiten="nein"]</code></p>
+			<h2><?php esc_html_e( 'Embedding with a shortcode', 'familienstammbaum' ); ?></h2>
+			<p><code>[familienstammbaum]</code> – <?php esc_html_e( 'family tree with the start person and default settings', 'familienstammbaum' ); ?></p>
+			<p><code>[familienstammbaum person="12" generations="5" view="descendants" height="800px" edit="no"]</code></p>
 			<ul style="list-style:disc;padding-left:20px">
-				<li><code>person</code> – ID der Startperson</li>
-				<li><code>generationen</code> – 2 bis 7</li>
-				<li><code>ansicht</code> – <code>vorfahren</code> (Standard) oder <code>nachkommen</code></li>
-				<li><code>hoehe</code> – Höhe des Bereichs, z.&nbsp;B. <code>800px</code> oder <code>80vh</code></li>
-				<li><code>bearbeiten="nein"</code> – Bearbeitung auf dieser Seite immer ausschalten</li>
+				<li><code>person</code> – <?php esc_html_e( 'ID of the start person', 'familienstammbaum' ); ?></li>
+				<li><code>generations</code> – <?php esc_html_e( '2 to 7', 'familienstammbaum' ); ?></li>
+				<li><code>view</code> – <?php echo wp_kses( __( '<code>ancestors</code> (default) or <code>descendants</code>', 'familienstammbaum' ), array( 'code' => array() ) ); ?></li>
+				<li><code>height</code> – <?php echo wp_kses( __( 'height of the area, e.g. <code>800px</code> or <code>80vh</code>', 'familienstammbaum' ), array( 'code' => array() ) ); ?></li>
+				<li><code>edit="no"</code> – <?php esc_html_e( 'always turn off editing on this page', 'familienstammbaum' ); ?></li>
 			</ul>
-			<p>Berechtigung zum Bearbeiten: Fähigkeit <code>fst_edit_tree</code> (bei Aktivierung an Administratoren und Redakteure vergeben).</p>
+			<p><?php echo wp_kses( __( 'The German attribute names also work: <code>generationen</code>, <code>ansicht="vorfahren|nachkommen"</code>, <code>hoehe</code>, <code>bearbeiten="nein"</code>.', 'familienstammbaum' ), array( 'code' => array() ) ); ?></p>
+			<p><?php echo wp_kses( __( 'Permission to edit: capability <code>fst_edit_tree</code> (given to administrators and editors on activation).', 'familienstammbaum' ), array( 'code' => array() ) ); ?></p>
 		</div>
 		<?php
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Aktionen                                                            */
+	/* Actions                                                             */
 	/* ------------------------------------------------------------------ */
 
 	public static function handle_export() {
 		if ( ! current_user_can( 'fst_edit_tree' ) ) {
-			wp_die( 'Keine Berechtigung.' );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'familienstammbaum' ) );
 		}
 		check_admin_referer( 'fst_export' );
 		$ged  = FST_Gedcom::export();
@@ -312,30 +334,30 @@ class FST_Admin {
 
 	public static function handle_import() {
 		if ( ! current_user_can( 'fst_edit_tree' ) ) {
-			wp_die( 'Keine Berechtigung.' );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'familienstammbaum' ) );
 		}
 		check_admin_referer( 'fst_import' );
 		if ( empty( $_FILES['gedcom']['tmp_name'] ) || ! is_uploaded_file( $_FILES['gedcom']['tmp_name'] ) ) { // phpcs:ignore
-			self::redirect( 'fst-gedcom', 'Keine Datei hochgeladen.', true );
+			self::redirect( 'fst-gedcom', __( 'No file uploaded.', 'familienstammbaum' ), true );
 		}
 		if ( (int) $_FILES['gedcom']['size'] > 50 * MB_IN_BYTES ) {
-			self::redirect( 'fst-gedcom', 'Die Datei ist zu groß (max. 50 MB).', true );
+			self::redirect( 'fst-gedcom', __( 'The file is too large (max. 50 MB).', 'familienstammbaum' ), true );
 		}
 		$content = file_get_contents( $_FILES['gedcom']['tmp_name'] ); // phpcs:ignore
 		$res     = FST_Gedcom::import( (string) $content, ! empty( $_POST['replace'] ) );
 		if ( is_wp_error( $res ) ) {
 			self::redirect( 'fst-gedcom', $res->get_error_message(), true );
 		}
-		self::redirect( 'fst-gedcom', sprintf( 'Import abgeschlossen: %d Personen und %d Familien importiert.', $res['persons'], $res['families'] ) );
+		self::redirect( 'fst-gedcom', sprintf( /* translators: 1: number of persons, 2: number of families. */ __( 'Import finished: %1$d persons and %2$d families imported.', 'familienstammbaum' ), $res['persons'], $res['families'] ) );
 	}
 
 	public static function handle_delete() {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
 		if ( ! current_user_can( 'fst_edit_tree' ) ) {
-			wp_die( 'Keine Berechtigung.' );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'familienstammbaum' ) );
 		}
 		check_admin_referer( 'fst_delete_' . $id );
 		FST_DB::delete_person( $id );
-		self::redirect( 'fst-persons', 'Person gelöscht.' );
+		self::redirect( 'fst-persons', __( 'Person deleted.', 'familienstammbaum' ) );
 	}
 }

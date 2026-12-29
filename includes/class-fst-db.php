@@ -16,19 +16,24 @@ class FST_DB {
 
 	const DB_VERSION = '1.1';
 
-	/** Arten von Archiv-Einträgen. */
-	public static $doc_types = array(
-		'photo'    => 'Foto',
-		'birth'    => 'Geburtsurkunde',
-		'baptism'  => 'Taufeintrag',
-		'marriage' => 'Heiratsurkunde',
-		'death'    => 'Sterbeurkunde',
-		'burial'   => 'Grab / Grabstein',
-		'census'   => 'Melde- / Einwohnerunterlage',
-		'military' => 'Militärunterlage',
-		'letter'   => 'Brief / Schriftstück',
-		'other'    => 'Sonstiges Dokument',
-	);
+	/** Archive entry types (keys are stored in the database). */
+	public static $doc_types = array( 'photo', 'birth', 'baptism', 'marriage', 'death', 'burial', 'census', 'military', 'letter', 'other' );
+
+	/** Archive entry types with translated labels. */
+	public static function doc_types() {
+		return array(
+			'photo'    => __( 'Photo', 'familienstammbaum' ),
+			'birth'    => __( 'Birth certificate', 'familienstammbaum' ),
+			'baptism'  => __( 'Baptism record', 'familienstammbaum' ),
+			'marriage' => __( 'Marriage certificate', 'familienstammbaum' ),
+			'death'    => __( 'Death certificate', 'familienstammbaum' ),
+			'burial'   => __( 'Grave / gravestone', 'familienstammbaum' ),
+			'census'   => __( 'Census / residence record', 'familienstammbaum' ),
+			'military' => __( 'Military record', 'familienstammbaum' ),
+			'letter'   => __( 'Letter / written document', 'familienstammbaum' ),
+			'other'    => __( 'Other document', 'familienstammbaum' ),
+		);
+	}
 
 	/** Felder einer Person, die bearbeitet werden dürfen. */
 	public static $person_fields = array(
@@ -458,23 +463,22 @@ class FST_DB {
 		$child_id  = (int) $child_id;
 		$parent_id = (int) $parent_id;
 		if ( $child_id === $parent_id ) {
-			return new WP_Error( 'fst_self', 'Eine Person kann nicht ihr eigener Elternteil sein.' );
+			return new WP_Error( 'fst_self', __( 'A person cannot be their own parent.', 'familienstammbaum' ) );
 		}
 		if ( self::is_ancestor( $child_id, $parent_id ) ) {
-			return new WP_Error( 'fst_cycle', 'Diese Verbindung würde einen Kreis im Stammbaum erzeugen (die Person ist bereits Nachkomme).' );
+			return new WP_Error( 'fst_cycle', __( 'This link would create a loop in the family tree (the person is already a descendant).', 'familienstammbaum' ) );
 		}
 		$slot  = ( 'mother' === $role ) ? 'partner2_id' : 'partner1_id';
 		$other = ( 'mother' === $role ) ? 'partner1_id' : 'partner2_id';
-		$label = ( 'mother' === $role ) ? 'eine Mutter' : 'ein Vater';
 
 		$fid = self::get_parent_family_id( $child_id );
 		if ( $fid ) {
 			$fam = self::get_family( $fid );
 			if ( (int) $fam[ $slot ] === $parent_id ) {
-				return new WP_Error( 'fst_exists', 'Diese Verbindung besteht bereits.' );
+				return new WP_Error( 'fst_exists', __( 'This link already exists.', 'familienstammbaum' ) );
 			}
 			if ( (int) $fam[ $slot ] ) {
-				return new WP_Error( 'fst_slot', 'Für diese Person ist bereits ' . $label . ' eingetragen. Bitte zuerst die Eltern-Verbindung lösen.' );
+				return new WP_Error( 'fst_slot', ( 'mother' === $role ? __( 'This person already has a mother. Please remove the parent link first.', 'familienstammbaum' ) : __( 'This person already has a father. Please remove the parent link first.', 'familienstammbaum' ) ) );
 			}
 			$other_id = (int) $fam[ $other ];
 			if ( $other_id ) {
@@ -505,17 +509,17 @@ class FST_DB {
 		$person_id = (int) $person_id;
 		$spouse_id = (int) $spouse_id;
 		if ( $person_id === $spouse_id ) {
-			return new WP_Error( 'fst_self', 'Eine Person kann nicht mit sich selbst verheiratet sein.' );
+			return new WP_Error( 'fst_self', __( 'A person cannot be married to themselves.', 'familienstammbaum' ) );
 		}
 		$f      = self::t( 'families' );
 		$exists = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $f WHERE (partner1_id = %d AND partner2_id = %d) OR (partner1_id = %d AND partner2_id = %d) LIMIT 1", $person_id, $spouse_id, $spouse_id, $person_id ) ); // phpcs:ignore
 		if ( $exists ) {
-			return new WP_Error( 'fst_exists', 'Diese Personen sind bereits als Paar verbunden.' );
+			return new WP_Error( 'fst_exists', __( 'These persons are already linked as a couple.', 'familienstammbaum' ) );
 		}
 		$p = self::get_person( $person_id );
 		$s = self::get_person( $spouse_id );
 		if ( ! $p || ! $s ) {
-			return new WP_Error( 'fst_missing', 'Person nicht gefunden.' );
+			return new WP_Error( 'fst_missing', __( 'Person not found.', 'familienstammbaum' ) );
 		}
 
 		// Gibt es eine Ein-Eltern-Familie der Person (Kinder ohne zweiten Elternteil)? Dann dort ergänzen.
@@ -549,16 +553,16 @@ class FST_DB {
 		$f         = self::t( 'families' );
 
 		if ( $person_id === $child_id ) {
-			return new WP_Error( 'fst_self', 'Eine Person kann nicht ihr eigenes Kind sein.' );
+			return new WP_Error( 'fst_self', __( 'A person cannot be their own child.', 'familienstammbaum' ) );
 		}
 		if ( self::is_ancestor( $child_id, $person_id ) ) {
-			return new WP_Error( 'fst_cycle', 'Diese Verbindung würde einen Kreis im Stammbaum erzeugen (die Person ist bereits Vorfahre).' );
+			return new WP_Error( 'fst_cycle', __( 'This link would create a loop in the family tree (the person is already an ancestor).', 'familienstammbaum' ) );
 		}
 
 		if ( $family_id ) {
 			$fam = self::get_family( $family_id );
 			if ( ! $fam || ( (int) $fam['partner1_id'] !== $person_id && (int) $fam['partner2_id'] !== $person_id ) ) {
-				return new WP_Error( 'fst_family', 'Ungültige Familie.' );
+				return new WP_Error( 'fst_family', __( 'Invalid family.', 'familienstammbaum' ) );
 			}
 		}
 
@@ -566,10 +570,10 @@ class FST_DB {
 		if ( $child_fid ) {
 			$cf = self::get_family( $child_fid );
 			if ( $family_id && $child_fid === $family_id ) {
-				return new WP_Error( 'fst_exists', 'Diese Verbindung besteht bereits.' );
+				return new WP_Error( 'fst_exists', __( 'This link already exists.', 'familienstammbaum' ) );
 			}
 			if ( (int) $cf['partner1_id'] || (int) $cf['partner2_id'] ) {
-				return new WP_Error( 'fst_has_parents', 'Diese Person hat bereits Eltern. Bitte zuerst die Eltern-Verbindung lösen oder den fehlenden Elternteil direkt bei der Person ergänzen.' );
+				return new WP_Error( 'fst_has_parents', __( 'This person already has parents. Please remove the parent link first, or add the missing parent directly on that person.', 'familienstammbaum' ) );
 			}
 			// Elternlose Geschwistergruppe: Person herauslösen.
 			$wpdb->delete( self::t( 'children' ), array( 'child_id' => $child_id ) );
@@ -633,7 +637,7 @@ class FST_DB {
 		global $wpdb;
 		$fid = self::get_parent_family_id( $child_id );
 		if ( ! $fid ) {
-			return new WP_Error( 'fst_none', 'Keine Eltern-Verbindung vorhanden.' );
+			return new WP_Error( 'fst_none', __( 'There is no parent link.', 'familienstammbaum' ) );
 		}
 		$fam = self::get_family( $fid );
 		$slot = null;
@@ -643,7 +647,7 @@ class FST_DB {
 			$slot = 'partner2_id';
 		}
 		if ( ! $slot ) {
-			return new WP_Error( 'fst_none', 'Keine Eltern-Verbindung vorhanden.' );
+			return new WP_Error( 'fst_none', __( 'There is no parent link.', 'familienstammbaum' ) );
 		}
 		$siblings = self::get_children_ids( $fid );
 		if ( count( $siblings ) <= 1 ) {
@@ -677,7 +681,7 @@ class FST_DB {
 		$f   = self::t( 'families' );
 		$fam = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $f WHERE (partner1_id = %d AND partner2_id = %d) OR (partner1_id = %d AND partner2_id = %d) LIMIT 1", $person_id, $spouse_id, $spouse_id, $person_id ), ARRAY_A ); // phpcs:ignore
 		if ( ! $fam ) {
-			return new WP_Error( 'fst_none', 'Keine Partnerschaft vorhanden.' );
+			return new WP_Error( 'fst_none', __( 'There is no partnership.', 'familienstammbaum' ) );
 		}
 		$slot = ( (int) $fam['partner1_id'] === (int) $spouse_id ) ? 'partner1_id' : 'partner2_id';
 		$wpdb->update(
@@ -706,7 +710,7 @@ class FST_DB {
 		$out = array();
 		if ( isset( $data['doc_type'] ) ) {
 			$t               = sanitize_key( $data['doc_type'] );
-			$out['doc_type'] = isset( self::$doc_types[ $t ] ) ? $t : 'other';
+			$out['doc_type'] = in_array( $t, self::$doc_types, true ) ? $t : 'other';
 		}
 		if ( isset( $data['title'] ) ) {
 			$out['title'] = mb_substr( sanitize_text_field( (string) $data['title'] ), 0, 190 );
@@ -747,7 +751,7 @@ class FST_DB {
 		global $wpdb;
 		$attachment_id = (int) $attachment_id;
 		if ( 'attachment' !== get_post_type( $attachment_id ) ) {
-			return new WP_Error( 'fst_attachment', 'Die Datei wurde in der Mediathek nicht gefunden.' );
+			return new WP_Error( 'fst_attachment', __( 'The file was not found in the media library.', 'familienstammbaum' ) );
 		}
 		$m      = self::t( 'media' );
 		$exists = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $m WHERE person_id = %d AND attachment_id = %d", (int) $person_id, $attachment_id ) ); // phpcs:ignore

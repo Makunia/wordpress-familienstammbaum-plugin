@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Familienstammbaum
- * Description:       Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Archiv mit Bildern und Urkunden je Person, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [familienstammbaum].
- * Version:           1.3.1
+ * Description:       Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [familienstammbaum] shortcode.
+ * Version:           1.4.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Plugin URI:        https://github.com/Makunia/wordpress-familienstammbaum-plugin
@@ -11,6 +11,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       familienstammbaum
+ * Domain Path:       /languages
  *
  * Copyright (C) 2026 Makunia
  *
@@ -29,11 +30,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FST_VERSION', '1.3.1' );
+define( 'FST_VERSION', '1.4.0' );
 define( 'FST_FILE', __FILE__ );
 define( 'FST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FST_URL', plugin_dir_url( __FILE__ ) );
 
+require_once FST_DIR . 'includes/class-fst-i18n.php';
 require_once FST_DIR . 'includes/class-fst-db.php';
 require_once FST_DIR . 'includes/class-fst-rest.php';
 require_once FST_DIR . 'includes/class-fst-gedcom.php';
@@ -75,6 +77,14 @@ function fst_settings( $key = null ) {
 register_activation_hook( __FILE__, array( 'FST_DB', 'activate' ) );
 
 add_action(
+	'init',
+	function () {
+		load_plugin_textdomain( 'familienstammbaum', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	},
+	0
+);
+
+add_action(
 	'plugins_loaded',
 	function () {
 		FST_DB::maybe_upgrade();
@@ -88,7 +98,7 @@ add_action(
 add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),
 	function ( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=fst-tree' ) ) . '">Stammbaum öffnen</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=fst-tree' ) ) . '">' . esc_html__( 'Open family tree', 'familienstammbaum' ) . '</a>' );
 		return $links;
 	}
 );

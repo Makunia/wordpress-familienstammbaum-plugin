@@ -45,7 +45,8 @@ class FST_Assets {
 					'restUrl'  => esc_url_raw( rest_url( FST_REST::NS . '/' ) ),
 					'nonce'    => wp_create_nonce( 'wp_rest' ),
 					'canMedia' => current_user_can( 'upload_files' ),
-					'docTypes' => FST_DB::$doc_types,
+					'docTypes' => FST_DB::doc_types(),
+					'i18n'     => FST_I18n::js_strings(),
 				)
 			);
 		}
@@ -70,9 +71,10 @@ class FST_Assets {
 		}
 
 		return sprintf(
-			'<div class="fst-root" style="height:%s" data-config="%s"><noscript>Für den Stammbaum wird JavaScript benötigt.</noscript></div>',
+			'<div class="fst-root" style="height:%s" data-config="%s"><noscript>%s</noscript></div>',
 			esc_attr( $height ),
-			esc_attr( wp_json_encode( $config ) )
+			esc_attr( wp_json_encode( $config ) ),
+			esc_html__( 'The family tree requires JavaScript.', 'familienstammbaum' )
 		);
 	}
 }

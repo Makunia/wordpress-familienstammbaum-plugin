@@ -1,10 +1,103 @@
+# Familienstammbaum – Family Tree for WordPress
+
+**English** · [Deutsch](#deutsch)
+
+> The official, free original of this plugin is only available here: https://github.com/Makunia/wordpress-familienstammbaum-plugin
+
+Interactive family tree for WordPress: portrait pedigree, descendant view, editing right in the tree,
+photos from the media library, a per-person archive for pictures and records, privacy for living
+persons and GEDCOM import/export.
+
+The plugin speaks **English** and **German**. It follows the site language set in
+**Settings → General → Site Language** (German formal and informal both use the German text).
+
+![Family tree in the admin area](docs/en/admin-tree.png)
+
+## Features
+
+- **Ancestor view:** main person on the left, parents, grandparents and so on to the right (2–7 generations), the main person's children beside them. The arrow › at the edge shows more ancestors.
+- **Descendant view** with spouses, grouped by partnership.
+- **Editing in the tree:** add a father, mother, spouse or child as a new person or pick an existing one; remove links; edit and delete persons. Loops in the tree are prevented.
+- **Detail panel** with life events, parents, spouses, children, siblings and notes.
+- **Archive per person:** upload photos and documents (birth, marriage or death certificates, baptism records, letters, gravestones …) as image or PDF, with type, title, date and description/source. Visitors see them as a gallery in the detail panel and can page through a large view (arrow keys and swiping work). Editors can edit, sort and remove entries and use a photo as the profile picture. Cards in the tree show the number of archive entries.
+- **Search**, zoom (also Ctrl + mouse wheel), dragging with the mouse, “Back”.
+- **Free-form dates:** “12 Mar 1850”, “Mar 1850”, “about 1850”, “before 1900”, “after 1900”, “between 1850 and 1860”. German input such as “12.03.1850” or “um 1850” works too.
+- **GEDCOM 5.5.1** import and export (Gramps, MyHeritage, Ancestry, FamilySearch, Ahnenblatt …).
+- **Privacy:** persons marked as “living” are anonymized, optionally still with name and/or date of birth. Only users who may edit the tree, and the user roles you release in the settings, see them in full. If anyone can register on the site, the settings page warns you when new users would be affected. The tree can also be limited to logged-in users.
+- **Permissions:** editing requires the capability `fst_edit_tree` (given to administrators and editors on activation).
+
+## Installation
+
+1. On GitHub choose **Code → Download ZIP**.
+2. In WordPress admin: **Plugins → Add New → Upload Plugin**, choose the ZIP file, install and activate.
+3. In the **Family Tree** menu create the first person, or import a GEDCOM file under **Family Tree → Import / Export**.
+4. Create a page and add the shortcode: `[familienstammbaum]`
+
+To update, repeat these steps and confirm “Replace current with uploaded”. Your family tree data is kept.
+
+## Shortcode
+
+```
+[familienstammbaum person="12" generations="5" view="descendants" height="800px" edit="no"]
+```
+
+| Attribute | Meaning |
+|---|---|
+| `person` | ID of the start person (shown on every person card) |
+| `generations` | 2 to 7 |
+| `view` | `ancestors` (default) or `descendants` |
+| `height` | height of the area, e.g. `800px` or `80vh` |
+| `edit="no"` | always turn off editing on this page |
+
+`[stammbaum]` works as a short form. The German attribute names from earlier versions keep working.
+
+## Screenshots
+
+| Add a person | Visitor view (living person) |
+|---|---|
+| ![Form](docs/en/form.png) | ![Visitor](docs/en/visitor-living.png) |
+
+![Settings](docs/en/settings.png)
+
+The screenshots show made-up test data.
+
+## Technical notes
+
+- PHP ≥ 7.4, WordPress ≥ 5.8, no external dependencies.
+- Own tables `wp_fst_persons`, `wp_fst_families`, `wp_fst_children` (modelled on GEDCOM) and `wp_fst_media` (archive; the files themselves live in the WordPress media library).
+- REST API under `/wp-json/fst/v1/` for the interface; writing calls only with `fst_edit_tree` and a WordPress nonce.
+- When the plugin is deleted the data is kept, unless you turned on removal in the settings.
+- Translations: `languages/familienstammbaum.pot` is the template for new languages; German is in `languages/familienstammbaum-de_DE.po`. Texts of the JavaScript app are listed in `includes/class-fst-i18n.php`.
+- Privacy note: files in the media library can generally be opened by anyone who knows their address. The archive of living persons is not shown to anonymized visitors; still, do not upload sensitive documents of living persons.
+
+## Support
+
+The plugin is free. If it helps you with your family research, I'd be glad about a coffee:
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/makunfox)
+
+## License
+
+Copyright © 2026 Makunia
+
+Free software under the GNU General Public License, version 2 or (at your option) any later version – see [LICENSE](LICENSE). Anyone who passes it on, changed or not, must keep this copyright notice and the license.
+
+---
+
+<a id="deutsch"></a>
+
 # Familienstammbaum – WordPress-Plugin
+
+[English](#familienstammbaum--family-tree-for-wordpress) · **Deutsch**
 
 > Das offizielle, kostenlose Original dieses Plugins gibt es nur hier: https://github.com/Makunia/wordpress-familienstammbaum-plugin
 
 Interaktiver Familienstammbaum für WordPress: Ahnentafel mit Porträts, Nachkommenansicht,
-Personenverwaltung direkt im Baum, Fotos aus der Mediathek, Datenschutz für lebende Personen
-und GEDCOM-Import/-Export.
+Personenverwaltung direkt im Baum, Fotos aus der Mediathek, Archiv je Person, Datenschutz für
+lebende Personen und GEDCOM-Import/-Export.
+
+Das Plugin ist **zweisprachig (Deutsch/Englisch)** und richtet sich nach der Sprache der Website
+unter **Einstellungen → Allgemein → Sprache der Website**. Auf einer deutschen Website ist alles deutsch.
 
 ![Stammbaum im Admin-Bereich](docs/admin-tree.png)
 
@@ -44,6 +137,8 @@ Für ein Update dieselben Schritte wiederholen und „Vorhandene durch hochgelad
 | `hoehe` | Höhe des Bereichs, z. B. `800px` oder `80vh` |
 | `bearbeiten="nein"` | Bearbeitung auf dieser Seite immer ausschalten |
 
+Die englischen Namen (`generations`, `view="ancestors|descendants"`, `height`, `edit="no"`) funktionieren ebenso.
+
 ## Screenshots
 
 | Person hinzufügen | Nachkommen |
@@ -66,6 +161,7 @@ Die Screenshots zeigen erfundene Testdaten.
 - Eigene Tabellen `wp_fst_persons`, `wp_fst_families`, `wp_fst_children` (an GEDCOM angelehnt) und `wp_fst_media` (Archiv; die Dateien selbst liegen in der WordPress-Mediathek).
 - REST-API unter `/wp-json/fst/v1/` für die Oberfläche; schreibende Aufrufe nur mit `fst_edit_tree` und WordPress-Nonce.
 - Beim Löschen des Plugins bleiben die Daten erhalten, außer dies wurde in den Einstellungen aktiviert.
+- Übersetzung: Die deutschen Texte stehen in `languages/familienstammbaum-de_DE.po`, die Vorlage für weitere Sprachen in `languages/familienstammbaum.pot`.
 - Hinweis Datenschutz: Dateien der Mediathek sind über ihre Adresse grundsätzlich öffentlich abrufbar. Das Archiv lebender Personen wird anonymisierten Besuchern nicht angezeigt; heikle Dokumente lebender Personen sollten trotzdem nicht hochgeladen werden.
 
 ## Unterstützen

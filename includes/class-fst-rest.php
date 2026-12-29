@@ -202,10 +202,10 @@ class FST_REST {
 		$b = self::year( $p['birth_date'] );
 		$d = self::year( $p['death_date'] );
 		if ( ! empty( $p['living'] ) ) {
-			return $b ? $b . '–Lebend' : 'Lebend';
+			return $b ? $b . '–' . __( 'Living', 'familienstammbaum' ) : __( 'Living', 'familienstammbaum' );
 		}
 		if ( ! $b && ! $d ) {
-			return ( $p['death_date'] || $p['death_place'] ) ? 'Verstorben' : '';
+			return ( $p['death_date'] || $p['death_place'] ) ? __( 'Deceased', 'familienstammbaum' ) : '';
 		}
 		return ( $b ? $b : '?' ) . '–' . ( $d ? $d : '?' );
 	}
@@ -233,13 +233,13 @@ class FST_REST {
 				'id'          => $id,
 				'private'     => true,
 				'name_hidden' => ! $show_name,
-				'given_name'  => $show_name ? $p['given_name'] : 'Lebende Person',
+				'given_name'  => $show_name ? $p['given_name'] : __( 'Living person', 'familienstammbaum' ),
 				'surname'     => $show_name ? $p['surname'] : '',
 				'birth_name'  => $show_name ? $p['birth_name'] : '',
-				'name'        => $name ? $name : 'Lebende Person',
+				'name'        => $name ? $name : __( 'Living person', 'familienstammbaum' ),
 				'sex'         => $p['sex'],
 				'birth_date'  => $show_birth ? $p['birth_date'] : '',
-				'lifespan'    => $year ? $year . '–Lebend' : 'Lebend',
+				'lifespan'    => $year ? $year . '–' . __( 'Living', 'familienstammbaum' ) : __( 'Living', 'familienstammbaum' ),
 				'living'      => true,
 				'photo'       => '',
 			);
@@ -349,7 +349,7 @@ class FST_REST {
 	public static function get_tree( WP_REST_Request $req ) {
 		$id = (int) $req['id'];
 		if ( ! FST_DB::get_person( $id ) ) {
-			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Person not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		$max  = self::generations( $req );
 		$root = self::build_ancestors( $id, 0, $max );
@@ -409,7 +409,7 @@ class FST_REST {
 	public static function get_descendants( WP_REST_Request $req ) {
 		$id = (int) $req['id'];
 		if ( ! FST_DB::get_person( $id ) ) {
-			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Person not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		$count = 0;
 		return rest_ensure_response(
@@ -445,7 +445,7 @@ class FST_REST {
 	public static function get_person( WP_REST_Request $req ) {
 		$p = FST_DB::get_person( (int) $req['id'] );
 		if ( ! $p ) {
-			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Person not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		return rest_ensure_response( self::detail( $p ) );
 	}
@@ -458,7 +458,7 @@ class FST_REST {
 		$data = is_array( $data ) ? $data : array();
 		$names_given = array_key_exists( 'given_name', $data ) || array_key_exists( 'surname', $data );
 		if ( ( ! $partial || $names_given ) && empty( $data['given_name'] ) && empty( $data['surname'] ) ) {
-			return new WP_Error( 'fst_name', 'Bitte mindestens Vor- oder Nachnamen angeben.', array( 'status' => 400 ) );
+			return new WP_Error( 'fst_name', __( 'Please enter at least a given name or a surname.', 'familienstammbaum' ), array( 'status' => 400 ) );
 		}
 		return $data;
 	}
@@ -470,7 +470,7 @@ class FST_REST {
 		}
 		$id = FST_DB::create_person( $data );
 		if ( ! $id ) {
-			return new WP_Error( 'fst_db', 'Person konnte nicht gespeichert werden.', array( 'status' => 500 ) );
+			return new WP_Error( 'fst_db', __( 'The person could not be saved.', 'familienstammbaum' ), array( 'status' => 500 ) );
 		}
 		return rest_ensure_response( self::detail( FST_DB::get_person( $id ) ) );
 	}
@@ -478,7 +478,7 @@ class FST_REST {
 	public static function update_person( WP_REST_Request $req ) {
 		$id = (int) $req['id'];
 		if ( ! FST_DB::get_person( $id ) ) {
-			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Person not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		$data = self::person_payload( $req->get_json_params(), true );
 		if ( is_wp_error( $data ) ) {
@@ -491,7 +491,7 @@ class FST_REST {
 	public static function delete_person( WP_REST_Request $req ) {
 		$id = (int) $req['id'];
 		if ( ! FST_DB::get_person( $id ) ) {
-			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Person not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		FST_DB::delete_person( $id );
 		return rest_ensure_response( array( 'deleted' => true ) );
@@ -503,19 +503,19 @@ class FST_REST {
 	public static function add_relation( WP_REST_Request $req ) {
 		$anchor = (int) $req['id'];
 		if ( ! FST_DB::get_person( $anchor ) ) {
-			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Person not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		$body = (array) $req->get_json_params();
 		$type = isset( $body['type'] ) ? (string) $body['type'] : '';
 		if ( ! in_array( $type, array( 'father', 'mother', 'spouse', 'child' ), true ) ) {
-			return new WP_Error( 'fst_type', 'Unbekannte Beziehungsart.', array( 'status' => 400 ) );
+			return new WP_Error( 'fst_type', __( 'Unknown relationship type.', 'familienstammbaum' ), array( 'status' => 400 ) );
 		}
 
 		$created = false;
 		$other   = isset( $body['person_id'] ) ? (int) $body['person_id'] : 0;
 		if ( $other ) {
 			if ( ! FST_DB::get_person( $other ) ) {
-				return new WP_Error( 'fst_not_found', 'Ausgewählte Person nicht gefunden.', array( 'status' => 404 ) );
+				return new WP_Error( 'fst_not_found', __( 'The selected person was not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 			}
 		} else {
 			$pdata = self::person_payload( isset( $body['person'] ) ? $body['person'] : array() );
@@ -525,7 +525,7 @@ class FST_REST {
 			$other   = FST_DB::create_person( $pdata );
 			$created = true;
 			if ( ! $other ) {
-				return new WP_Error( 'fst_db', 'Person konnte nicht gespeichert werden.', array( 'status' => 500 ) );
+				return new WP_Error( 'fst_db', __( 'The person could not be saved.', 'familienstammbaum' ), array( 'status' => 500 ) );
 			}
 		}
 
@@ -585,7 +585,7 @@ class FST_REST {
 				$res = FST_DB::remove_child( $id, $other );
 				break;
 			default:
-				$res = new WP_Error( 'fst_type', 'Unbekannte Beziehungsart.' );
+				$res = new WP_Error( 'fst_type', __( 'Unknown relationship type.', 'familienstammbaum' ) );
 		}
 		if ( is_wp_error( $res ) ) {
 			$res->add_data( array( 'status' => 400 ) );
@@ -597,7 +597,7 @@ class FST_REST {
 	public static function update_family( WP_REST_Request $req ) {
 		$fid = (int) $req['id'];
 		if ( ! FST_DB::get_family( $fid ) ) {
-			return new WP_Error( 'fst_not_found', 'Familie nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Family not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		FST_DB::update_family( $fid, (array) $req->get_json_params() );
 		return rest_ensure_response( array( 'updated' => true ) );
@@ -616,13 +616,14 @@ class FST_REST {
 		$is_image = wp_attachment_is_image( $aid );
 		$thumb    = wp_get_attachment_image_url( $aid, 'medium' );
 		$large    = wp_get_attachment_image_url( $aid, 'large' );
-		$type     = isset( FST_DB::$doc_types[ $row['doc_type'] ] ) ? $row['doc_type'] : 'other';
+		$types    = FST_DB::doc_types();
+		$type     = isset( $types[ $row['doc_type'] ] ) ? $row['doc_type'] : 'other';
 		$title    = '' !== $row['title'] ? $row['title'] : get_the_title( $aid );
 		return array(
 			'id'          => (int) $row['id'],
 			'attachment'  => $aid,
 			'doc_type'    => $type,
-			'type_label'  => FST_DB::$doc_types[ $type ],
+			'type_label'  => $types[ $type ],
 			'title'       => (string) $title,
 			'own_title'   => (string) $row['title'],
 			'doc_date'    => (string) $row['doc_date'],
@@ -652,12 +653,12 @@ class FST_REST {
 	public static function add_archive( WP_REST_Request $req ) {
 		$pid = (int) $req['id'];
 		if ( ! FST_DB::get_person( $pid ) ) {
-			return new WP_Error( 'fst_not_found', 'Person nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Person not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		$body  = (array) $req->get_json_params();
 		$items = isset( $body['items'] ) && is_array( $body['items'] ) ? $body['items'] : array();
 		if ( ! $items ) {
-			return new WP_Error( 'fst_empty', 'Keine Dateien ausgewählt.', array( 'status' => 400 ) );
+			return new WP_Error( 'fst_empty', __( 'No files selected.', 'familienstammbaum' ), array( 'status' => 400 ) );
 		}
 		foreach ( array_slice( $items, 0, 100 ) as $item ) {
 			$item = (array) $item;
@@ -677,7 +678,7 @@ class FST_REST {
 	public static function update_archive( WP_REST_Request $req ) {
 		$item = FST_DB::get_media_item( (int) $req['id'] );
 		if ( ! $item ) {
-			return new WP_Error( 'fst_not_found', 'Archiv-Eintrag nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Archive entry not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		$body = (array) $req->get_json_params();
 		if ( isset( $body['move'] ) ) {
@@ -690,7 +691,7 @@ class FST_REST {
 	public static function delete_archive( WP_REST_Request $req ) {
 		$item = FST_DB::get_media_item( (int) $req['id'] );
 		if ( ! $item ) {
-			return new WP_Error( 'fst_not_found', 'Archiv-Eintrag nicht gefunden.', array( 'status' => 404 ) );
+			return new WP_Error( 'fst_not_found', __( 'Archive entry not found.', 'familienstammbaum' ), array( 'status' => 404 ) );
 		}
 		FST_DB::delete_media( (int) $item['id'] );
 		return rest_ensure_response( array( 'archive' => self::archive( (int) $item['person_id'] ) ) );

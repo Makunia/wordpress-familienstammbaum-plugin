@@ -1,6 +1,6 @@
 <?php
 /**
- * GEDCOM 5.5.1 Import und Export.
+ * GEDCOM 5.5.1 import and export.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,10 +12,19 @@ class FST_Gedcom {
 	protected static $months = array( 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC' );
 
 	/* ------------------------------------------------------------------ */
-	/* Datumsumwandlung                                                    */
+	/* Date conversion                                                     */
 	/* ------------------------------------------------------------------ */
 
-	/** Deutsches Freitext-Datum -> GEDCOM ("12.03.1850" -> "12 MAR 1850", "um 1850" -> "ABT 1850"). */
+	/** Is the site language German? Then imported dates use the German style (12.03.1850). */
+	protected static function german_style() {
+		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+		return 0 === strpos( (string) $locale, 'de' );
+	}
+
+	/**
+	 * Free-text date (German or English) -> GEDCOM.
+	 * "12.03.1850" / "1850-03-12" / "12 Mar 1850" -> "12 MAR 1850", "um 1850" / "about 1850" -> "ABT 1850".
+	 */
 	public static function date_to_ged( $s ) {
 		$s = trim( (string) $s );
 		if ( '' === $s ) {
@@ -23,9 +32,9 @@ class FST_Gedcom {
 		}
 		$prefix = '';
 		$map    = array(
-			'/^(um|ca\.?|etwa)\s+/iu' => 'ABT ',
-			'/^vor\s+/iu'             => 'BEF ',
-			'/^nach\s+/iu'            => 'AFT ',
+			'/^(um|ca\.?|circa|etwa|about|abt\.?|approx\.?)\s+/iu' => 'ABT ',
+			'/^(vor|before|bef\.?)\s+/iu'                           => 'BEF ',
+			'/^(nach|after|aft\.?)\s+/iu'                           => 'AFT ',
 		);
 		foreach ( $map as $re => $p ) {
 			if ( preg_match( $re, $s ) ) {
@@ -34,14 +43,20 @@ class FST_Gedcom {
 				break;
 			}
 		}
-		if ( preg_match( '/^zwischen\s+(.+?)\s+und\s+(.+)$/iu', $s, $m ) ) {
+		if ( preg_match( '/^(?:zwischen|between|bet\.?)\s+(.+?)\s+(?:und|and)\s+(.+)$/iu', $s, $m ) ) {
 			return 'BET ' . self::date_to_ged( $m[1] ) . ' AND ' . self::date_to_ged( $m[2] );
 		}
 		if ( preg_match( '/^(\d{1,2})\.(\d{1,2})\.(\d{3,4})$/', $s, $m ) && (int) $m[2] >= 1 && (int) $m[2] <= 12 ) {
 			return $prefix . (int) $m[1] . ' ' . self::$months[ (int) $m[2] - 1 ] . ' ' . $m[3];
 		}
+		if ( preg_match( '/^(\d{3,4})-(\d{1,2})-(\d{1,2})$/', $s, $m ) && (int) $m[2] >= 1 && (int) $m[2] <= 12 ) {
+			return $prefix . (int) $m[3] . ' ' . self::$months[ (int) $m[2] - 1 ] . ' ' . $m[1];
+		}
 		if ( preg_match( '/^(\d{1,2})\.(\d{3,4})$/', $s, $m ) && (int) $m[1] >= 1 && (int) $m[1] <= 12 ) {
 			return $prefix . self::$months[ (int) $m[1] - 1 ] . ' ' . $m[2];
+		}
+		if ( preg_match( '/^(?:(\d{1,2})\s+)?([a-z]{3})[a-z]*\.?\s+(\d{3,4})$/i', $s, $m ) && in_array( strtoupper( $m[2] ), self::$months, true ) ) {
+			return $prefix . trim( $m[1] . ' ' . strtoupper( $m[2] ) . ' ' . $m[3] );
 		}
 		if ( preg_match( '/^\d{3,4}$/', $s ) ) {
 			return $prefix . $s;
@@ -49,7 +64,7 @@ class FST_Gedcom {
 		return $prefix ? $prefix . $s : '(' . $s . ')';
 	}
 
-	/** GEDCOM-Datum -> deutsches Format. */
+	/** GEDCOM date -> readable date in the site language. */
 	public static function date_from_ged( $s ) {
 		$s = trim( (string) $s );
 		if ( '' === $s ) {
@@ -59,27 +74,38 @@ class FST_Gedcom {
 			return $m[1];
 		}
 		if ( preg_match( '/^(BET|FROM)\s+(.+?)\s+(AND|TO)\s+(.+)$/i', $s, $m ) ) {
-			return 'zwischen ' . self::date_from_ged( $m[2] ) . ' und ' . self::date_from_ged( $m[4] );
+			/* translators: 1: earliest date, 2: latest date. */
+			return sprintf( __( 'between %1$s and %2$s', 'familienstammbaum' ), self::date_from_ged( $m[2] ), self::date_from_ged( $m[4] ) );
 		}
-		$prefix = '';
+		$fmt = '%s';
 		if ( preg_match( '/^(ABT|EST|CAL|BEF|AFT|FROM|TO|INT)\s+(.*)$/i', $s, $m ) ) {
-			$p      = strtoupper( $m[1] );
-			$prefix = in_array( $p, array( 'ABT', 'EST', 'CAL' ), true ) ? 'um ' : ( 'BEF' === $p || 'TO' === $p ? 'vor ' : ( 'AFT' === $p || 'FROM' === $p ? 'nach ' : '' ) );
-			$s      = preg_replace( '/\s*\(.*\)$/', '', $m[2] );
+			$p = strtoupper( $m[1] );
+			if ( in_array( $p, array( 'ABT', 'EST', 'CAL' ), true ) ) {
+				/* translators: %s: date. */
+				$fmt = __( 'about %s', 'familienstammbaum' );
+			} elseif ( 'BEF' === $p || 'TO' === $p ) {
+				/* translators: %s: date. */
+				$fmt = __( 'before %s', 'familienstammbaum' );
+			} elseif ( 'AFT' === $p || 'FROM' === $p ) {
+				/* translators: %s: date. */
+				$fmt = __( 'after %s', 'familienstammbaum' );
+			}
+			$s = preg_replace( '/\s*\(.*\)$/', '', $m[2] );
 		}
+		$german = self::german_style();
 		if ( preg_match( '/^(\d{1,2})\s+([A-Z]{3})\s+(\d{3,4})$/i', $s, $m ) ) {
 			$mi = array_search( strtoupper( $m[2] ), self::$months, true );
 			if ( false !== $mi ) {
-				return $prefix . sprintf( '%02d.%02d.%s', $m[1], $mi + 1, $m[3] );
+				return sprintf( $fmt, $german ? sprintf( '%02d.%02d.%s', $m[1], $mi + 1, $m[3] ) : sprintf( '%d %s %s', $m[1], ucfirst( strtolower( $m[2] ) ), $m[3] ) );
 			}
 		}
 		if ( preg_match( '/^([A-Z]{3})\s+(\d{3,4})$/i', $s, $m ) ) {
 			$mi = array_search( strtoupper( $m[1] ), self::$months, true );
 			if ( false !== $mi ) {
-				return $prefix . sprintf( '%02d.%s', $mi + 1, $m[2] );
+				return sprintf( $fmt, $german ? sprintf( '%02d.%s', $mi + 1, $m[2] ) : ucfirst( strtolower( $m[1] ) ) . ' ' . $m[2] );
 			}
 		}
-		return $prefix . $s;
+		return sprintf( $fmt, $s );
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -125,7 +151,8 @@ class FST_Gedcom {
 		$persons  = FST_DB::all_persons();
 		$families = FST_DB::all_families();
 		$children = FST_DB::all_children();
-		$media    = array();
+		$doc_labels = FST_DB::doc_types();
+		$media      = array();
 		foreach ( FST_DB::all_media() as $m ) {
 			$media[ (int) $m['person_id'] ][] = $m;
 		}
@@ -155,7 +182,7 @@ class FST_Gedcom {
 		$l[] = '2 VERS 5.5.1';
 		$l[] = '2 FORM LINEAGE-LINKED';
 		$l[] = '1 CHAR UTF-8';
-		$l[] = '1 LANG German';
+		$l[] = '1 LANG ' . ( self::german_style() ? 'German' : 'English' );
 		$l[] = '1 SUBM @U1@';
 		$l[] = '0 @U1@ SUBM';
 		$l[] = '1 NAME ' . get_bloginfo( 'name' );
@@ -195,7 +222,7 @@ class FST_Gedcom {
 					}
 					$ext   = strtolower( pathinfo( wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
 					$title = '' !== $m['title'] ? $m['title'] : get_the_title( (int) $m['attachment_id'] );
-					$label = isset( FST_DB::$doc_types[ $m['doc_type'] ] ) ? FST_DB::$doc_types[ $m['doc_type'] ] : '';
+					$label = isset( $doc_labels[ $m['doc_type'] ] ) ? $doc_labels[ $m['doc_type'] ] : '';
 					$l[]   = '1 OBJE';
 					$l[]   = '2 FILE ' . $url;
 					$l[]   = '3 FORM ' . ( 'jpeg' === $ext ? 'jpg' : $ext );
@@ -344,7 +371,7 @@ class FST_Gedcom {
 		}
 		$records = self::parse( $content );
 		if ( ! $records || 'HEAD' !== $records[0]->tag ) {
-			return new WP_Error( 'fst_gedcom', 'Die Datei scheint keine gültige GEDCOM-Datei zu sein.' );
+			return new WP_Error( 'fst_gedcom', __( 'The file does not seem to be a valid GEDCOM file.', 'familienstammbaum' ) );
 		}
 
 		$notes = array();
@@ -404,10 +431,12 @@ class FST_Gedcom {
 			$birth = self::event_data( $r, array( 'BIRT', 'CHR', 'BAPM' ) );
 			$death = self::event_data( $r, array( 'DEAT', 'BURI', 'CREM' ) );
 			if ( $birth['found'] && 'BIRT' !== $birth['tag'] && $birth['date'] ) {
-				$birth['date'] = 'getauft ' . $birth['date'];
+				/* translators: %s: baptism date. */
+				$birth['date'] = sprintf( __( 'baptized %s', 'familienstammbaum' ), $birth['date'] );
 			}
 			if ( $death['found'] && 'DEAT' !== $death['tag'] && $death['date'] ) {
-				$death['date'] = 'begraben ' . $death['date'];
+				/* translators: %s: burial date. */
+				$death['date'] = sprintf( __( 'buried %s', 'familienstammbaum' ), $death['date'] );
 			}
 
 			$note_parts = array();
