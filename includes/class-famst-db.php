@@ -105,7 +105,8 @@ class FAMST_DB {
 
 		self::install();
 		foreach ( $old as $name => $from ) {
-			$to       = self::t( $name );
+			$from     = esc_sql( $from );
+			$to       = esc_sql( $wpdb->prefix . 'famst_' . $name );
 			$old_rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `$from`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table names.
 			$new_rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `$to`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table names.
 			if ( $old_rows && ! $new_rows ) {
@@ -113,6 +114,12 @@ class FAMST_DB {
 				if ( ! $cols ) {
 					return;
 				}
+				$cols = array_filter(
+					$cols,
+					function ( $col ) {
+						return (bool) preg_match( '/^[A-Za-z0-9_]+$/', $col );
+					}
+				);
 				$list = '`' . implode( '`, `', $cols ) . '`';
 				$wpdb->query( "INSERT INTO `$to` ($list) SELECT $list FROM `$from`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table and column names.
 				$new_rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `$to`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table names.
@@ -133,6 +140,7 @@ class FAMST_DB {
 			}
 		}
 		foreach ( $old as $from ) {
+			$from = esc_sql( $from );
 			$wpdb->query( "DROP TABLE IF EXISTS `$from`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange -- fixed table names.
 		}
 		delete_option( 'fst_settings' );
