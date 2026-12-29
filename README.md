@@ -66,6 +66,12 @@ Die Screenshots zeigen erfundene Testdaten.
 - Beim Löschen des Plugins bleiben die Daten erhalten, außer dies wurde in den Einstellungen aktiviert.
 - Hinweis Datenschutz: Dateien der Mediathek sind über ihre Adresse grundsätzlich öffentlich abrufbar. Das Archiv lebender Personen wird anonymisierten Besuchern nicht angezeigt; heikle Dokumente lebender Personen sollten trotzdem nicht hochgeladen werden.
 
+## Unterstützen
+
+Das Plugin ist kostenlos. Wenn es Ihnen bei der Familienforschung hilft, freue ich mich über einen Kaffee:
+
+[![Unterstützen auf Ko-fi](https://img.shields.io/badge/Ko--fi-Unterst%C3%BCtzen-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/makunfox)
+
 ## Lizenz
 
 GPL-2.0-or-later
