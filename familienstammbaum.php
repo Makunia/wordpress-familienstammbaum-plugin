@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Familienstammbaum
  * Description:       Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [familienstammbaum] shortcode.
- * Version:           1.5.0
+ * Version:           1.5.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Plugin URI:        https://github.com/Makunia/wordpress-familienstammbaum-plugin
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FAMST_VERSION', '1.5.0' );
+define( 'FAMST_VERSION', '1.5.1' );
 define( 'FAMST_FILE', __FILE__ );
 define( 'FAMST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FAMST_URL', plugin_dir_url( __FILE__ ) );
@@ -103,4 +103,16 @@ add_filter(
 		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=famst-tree' ) ) . '">' . esc_html__( 'Open family tree', 'familienstammbaum' ) . '</a>' );
 		return $links;
 	}
+);
+
+add_filter(
+	'plugin_row_meta',
+	function ( $meta, $file ) {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$meta[] = '<a href="https://ko-fi.com/makunfox" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support on Ko-fi', 'familienstammbaum' ) . '</a>';
+		}
+		return $meta;
+	},
+	10,
+	2
 );

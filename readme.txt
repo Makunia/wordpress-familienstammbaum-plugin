@@ -4,7 +4,7 @@ Tags: family tree, genealogy, gedcom, pedigree, stammbaum
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/makunfox
@@ -62,6 +62,9 @@ German attribute names also work:
 * When the plugin is deleted the data is kept, unless you turned on removal in the settings.
 
 == Changelog ==
+
+= 1.5.1 =
+* Ko-fi support link on the settings page and in the plugin list (admins only).
 
 = 1.5.0 =
 * Longer, unique prefix "famst" for functions, classes, options, tables and the REST API.

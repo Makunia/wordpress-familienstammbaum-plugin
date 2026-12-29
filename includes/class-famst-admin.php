@@ -312,6 +312,12 @@ class FAMST_Admin {
 			</ul>
 			<p><?php echo wp_kses( __( 'The German attribute names also work: <code>generationen</code>, <code>ansicht="vorfahren|nachkommen"</code>, <code>hoehe</code>, <code>bearbeiten="nein"</code>.', 'familienstammbaum' ), array( 'code' => array() ) ); ?></p>
 			<p><?php echo wp_kses( __( 'Permission to edit: capability <code>famst_edit_tree</code> (given to administrators and editors on activation).', 'familienstammbaum' ), array( 'code' => array() ) ); ?></p>
+
+			<hr>
+			<p class="description">
+				<?php esc_html_e( 'Do you like the plugin? It is free – if it helps you with your family research, you can support its development:', 'familienstammbaum' ); ?>
+				<a href="https://ko-fi.com/makunfox" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support on Ko-fi', 'familienstammbaum' ); ?></a>
+			</p>
 		</div>
 		<?php
 	}

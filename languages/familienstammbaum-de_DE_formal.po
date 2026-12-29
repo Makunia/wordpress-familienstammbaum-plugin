@@ -25,6 +25,11 @@ msgstr "Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und 
 msgid "Open family tree"
 msgstr "Stammbaum öffnen"
 
+#: familienstammbaum.php:112
+#: includes/class-famst-admin.php:319
+msgid "Support on Ko-fi"
+msgstr "Auf Ko-fi unterstützen"
+
 #: includes/class-famst-admin.php:22
 #: includes/class-famst-admin.php:62
 msgid "Family Tree"
@@ -314,26 +319,30 @@ msgstr "Die deutschen Attribute funktionieren weiterhin: <code>generationen</cod
 msgid "Permission to edit: capability <code>famst_edit_tree</code> (given to administrators and editors on activation)."
 msgstr "Berechtigung zum Bearbeiten: Fähigkeit <code>famst_edit_tree</code> (bei Aktivierung an Administratoren und Redakteure vergeben)."
 
-#: includes/class-famst-admin.php:325
-#: includes/class-famst-admin.php:340
-#: includes/class-famst-admin.php:363
+#: includes/class-famst-admin.php:318
+msgid "Do you like the plugin? It is free – if it helps you with your family research, you can support its development:"
+msgstr "Gefällt Ihnen das Plugin? Es ist kostenlos – wenn es Ihnen bei der Familienforschung hilft, können Sie die Weiterentwicklung unterstützen:"
+
+#: includes/class-famst-admin.php:331
+#: includes/class-famst-admin.php:346
+#: includes/class-famst-admin.php:369
 msgid "You are not allowed to do this."
 msgstr "Keine Berechtigung."
 
-#: includes/class-famst-admin.php:346
+#: includes/class-famst-admin.php:352
 msgid "No file uploaded."
 msgstr "Keine Datei hochgeladen."
 
-#: includes/class-famst-admin.php:350
+#: includes/class-famst-admin.php:356
 msgid "The file is too large (max. 50 MB)."
 msgstr "Die Datei ist zu groß (max. 50 MB)."
 
 #. translators: 1: number of persons, 2: number of families.
-#: includes/class-famst-admin.php:357
+#: includes/class-famst-admin.php:363
 msgid "Import finished. Persons: %1$d, families: %2$d."
 msgstr "Import abgeschlossen. Personen: %1$d, Familien: %2$d."
 
-#: includes/class-famst-admin.php:367
+#: includes/class-famst-admin.php:373
 #: includes/class-famst-i18n.php:97
 msgid "Person deleted."
 msgstr "Person gelöscht."
