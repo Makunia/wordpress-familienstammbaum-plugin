@@ -194,6 +194,7 @@ class FST_Admin {
 			'hide_living'         => empty( $in['hide_living'] ) ? 0 : 1,
 			'living_show_name'    => empty( $in['living_show_name'] ) ? 0 : 1,
 			'living_show_birth'   => empty( $in['living_show_birth'] ) ? 0 : 1,
+			'living_roles'        => array_values( array_intersect( array_map( 'sanitize_key', (array) ( $in['living_roles'] ?? array() ) ), array_keys( wp_roles()->get_names() ) ) ),
 			'default_root'        => isset( $in['default_root'] ) ? absint( $in['default_root'] ) : 0,
 			'generations'         => isset( $in['generations'] ) ? max( 2, min( 7, absint( $in['generations'] ) ) ) : 4,
 			'frontend_edit'       => empty( $in['frontend_edit'] ) ? 0 : 1,
@@ -216,7 +217,7 @@ class FST_Admin {
 					</tr>
 					<tr>
 						<th scope="row">Datenschutz</th>
-						<td><label><input type="checkbox" name="fst_settings[hide_living]" value="1" <?php checked( $s['hide_living'] ); ?>> Als „lebend“ markierte Personen für nicht angemeldete Besucher anonymisieren</label>
+						<td><label><input type="checkbox" name="fst_settings[hide_living]" value="1" <?php checked( $s['hide_living'] ); ?>> Als „lebend“ markierte Personen anonymisieren</label>
 						<p class="description">Empfohlen (DSGVO): Daten und Fotos lebender Personen werden dann ausgeblendet; ohne weitere Freigabe erscheint nur „Lebende Person“.</p></td>
 					</tr>
 					<tr>
@@ -224,7 +225,29 @@ class FST_Admin {
 						<td>
 							<label><input type="checkbox" name="fst_settings[living_show_name]" value="1" <?php checked( $s['living_show_name'] ); ?>> Name (Vor-, Nach- und Geburtsname)</label><br>
 							<label><input type="checkbox" name="fst_settings[living_show_birth]" value="1" <?php checked( $s['living_show_birth'] ); ?>> Geburtsdatum</label>
-							<p class="description">Gilt nur, wenn die Anonymisierung oben aktiv ist. Geburtsort, Foto, Beruf, Notizen und Heiratsdaten bleiben immer verborgen. Angemeldete Benutzer sehen stets alle Angaben.</p>
+							<p class="description">Gilt nur, wenn die Anonymisierung oben aktiv ist. Geburtsort, Foto, Beruf, Notizen und Heiratsdaten bleiben immer verborgen.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Wer sieht lebende Personen vollständig?</th>
+						<td>
+							<?php
+							foreach ( wp_roles()->get_names() as $fst_role_key => $fst_role_name ) :
+								$fst_role   = get_role( $fst_role_key );
+								$fst_always = $fst_role && $fst_role->has_cap( 'fst_edit_tree' );
+								?>
+								<label><input type="checkbox" name="fst_settings[living_roles][]" value="<?php echo esc_attr( $fst_role_key ); ?>"
+									<?php checked( $fst_always || in_array( $fst_role_key, (array) $s['living_roles'], true ) ); ?> <?php disabled( $fst_always ); ?>>
+									<?php echo esc_html( translate_user_role( $fst_role_name ) ); ?><?php echo $fst_always ? ' <em>(immer – darf den Stammbaum bearbeiten)</em>' : ''; ?></label><br>
+							<?php endforeach; ?>
+							<p class="description">Alle anderen – nicht angemeldete Besucher und angemeldete Benutzer ohne freigegebene Rolle – sehen lebende Personen nur anonymisiert.
+							<?php
+							if ( get_option( 'users_can_register' ) ) :
+								$fst_default_role = (string) get_option( 'default_role', 'subscriber' );
+								$fst_role_names   = wp_roles()->get_names();
+								?>
+								<br><strong>Achtung:</strong> Auf dieser Seite kann sich jeder registrieren. Neue Benutzer erhalten die Rolle „<?php echo esc_html( isset( $fst_role_names[ $fst_default_role ] ) ? translate_user_role( $fst_role_names[ $fst_default_role ] ) : $fst_default_role ); ?>“ – diese Rolle sollte hier nicht freigegeben sein.
+							<?php endif; ?></p>
 						</td>
 					</tr>
 					<tr>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Familienstammbaum
  * Description:       Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [familienstammbaum].
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Familienforschung Kuttig
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FST_VERSION', '1.1.0' );
+define( 'FST_VERSION', '1.2.0' );
 define( 'FST_FILE', __FILE__ );
 define( 'FST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FST_URL', plugin_dir_url( __FILE__ ) );
@@ -33,7 +33,8 @@ require_once FST_DIR . 'includes/class-fst-shortcode.php';
 function fst_default_settings() {
 	return array(
 		'public_view'         => 1, // Stammbaum für Besucher ohne Anmeldung sichtbar.
-		'hide_living'         => 1, // Lebende Personen für nicht angemeldete Besucher anonymisieren.
+		'hide_living'         => 1, // Lebende Personen für Besucher ohne Berechtigung anonymisieren.
+		'living_roles'        => array(), // Zusätzliche Rollen, die lebende Personen vollständig sehen (Bearbeiter immer).
 		'living_show_name'    => 0, // Trotz Anonymisierung den Namen lebender Personen zeigen.
 		'living_show_birth'   => 0, // Trotz Anonymisierung das Geburtsdatum lebender Personen zeigen.
 		'default_root'        => 0, // Startperson.

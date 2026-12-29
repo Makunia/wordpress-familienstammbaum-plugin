@@ -27,11 +27,32 @@ class FST_REST {
 		return current_user_can( 'fst_edit_tree' );
 	}
 
+	/**
+	 * Darf der aktuelle Benutzer lebende Personen vollständig sehen?
+	 * Immer: Benutzer mit Bearbeitungsrecht. Sonst nur die in den Einstellungen freigegebenen Rollen.
+	 */
+	public static function can_see_living() {
+		static $cache = array();
+		$uid = get_current_user_id();
+		if ( ! isset( $cache[ $uid ] ) ) {
+			if ( self::can_edit() ) {
+				$cache[ $uid ] = true;
+			} elseif ( ! $uid ) {
+				$cache[ $uid ] = false;
+			} else {
+				$allowed       = (array) fst_settings( 'living_roles' );
+				$roles         = (array) wp_get_current_user()->roles;
+				$cache[ $uid ] = (bool) array_intersect( $allowed, $roles );
+			}
+		}
+		return $cache[ $uid ];
+	}
+
 	public static function is_private( $p ) {
-		if ( ! $p || self::can_edit() || is_user_logged_in() ) {
+		if ( ! $p || empty( $p['living'] ) || ! fst_settings( 'hide_living' ) ) {
 			return false;
 		}
-		return (bool) fst_settings( 'hide_living' ) && ! empty( $p['living'] );
+		return ! self::can_see_living();
 	}
 
 	/* ------------------------------------------------------------------ */

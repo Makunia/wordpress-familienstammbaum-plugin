@@ -15,7 +15,7 @@ und GEDCOM-Import/-Export.
 - **Suche**, Zoom (auch Strg + Mausrad), Verschieben mit der Maus, „Zurück“.
 - **Freie Datumsangaben:** „12.03.1850“, „03.1850“, „um 1850“, „vor 1900“, „nach 1900“, „zwischen 1850 und 1860“.
 - **GEDCOM 5.5.1** Import und Export (Ahnenblatt, Gramps, MyHeritage, Ancestry, FamilySearch …).
-- **Datenschutz:** Als „lebend“ markierte Personen werden für nicht angemeldete Besucher anonymisiert, wahlweise trotzdem mit Name und/oder Geburtsdatum. Der Stammbaum kann auch ganz auf angemeldete Benutzer beschränkt werden.
+- **Datenschutz:** Als „lebend“ markierte Personen werden anonymisiert, wahlweise trotzdem mit Name und/oder Geburtsdatum. Vollständig sehen sie nur Benutzer, die den Stammbaum bearbeiten dürfen, und die Benutzerrollen, die Sie in den Einstellungen freigeben. Bei offener Registrierung warnt die Einstellungsseite, falls neue Benutzer betroffen wären. Der Stammbaum kann auch ganz auf angemeldete Benutzer beschränkt werden.
 - **Berechtigungen:** Bearbeiten nur mit der Fähigkeit `fst_edit_tree` (bei Aktivierung an Administratoren und Redakteure vergeben).
 
 ## Installation

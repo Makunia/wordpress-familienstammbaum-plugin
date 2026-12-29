@@ -1,7 +1,7 @@
 === Familienstammbaum ===
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 
 Interaktiver Familienstammbaum für WordPress: Porträt-Ahnentafel, Nachkommenansicht,
@@ -38,6 +38,7 @@ Personenverwaltung direkt im Baum, Fotos, Datenschutz für Lebende, GEDCOM-Impor
 
 * Bearbeiten dürfen Benutzer mit der Fähigkeit „fst_edit_tree“ (Administratoren und Redakteure).
 * Einstellungen: Sichtbarkeit für Besucher, Anonymisierung lebender Personen (empfohlen) –
-  wahlweise trotzdem mit Name und/oder Geburtsdatum,
+  wahlweise trotzdem mit Name und/oder Geburtsdatum, Auswahl der Benutzerrollen, die
+  lebende Personen vollständig sehen (Bearbeiter immer),
   Startperson, Bearbeitung im Frontend.
 * Beim Löschen des Plugins bleiben die Daten erhalten, außer dies wurde in den Einstellungen aktiviert.
