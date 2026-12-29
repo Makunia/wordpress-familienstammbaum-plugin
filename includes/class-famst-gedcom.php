@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class FST_Gedcom {
+class FAMST_Gedcom {
 
 	protected static $months = array( 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC' );
 
@@ -148,12 +148,12 @@ class FST_Gedcom {
 	}
 
 	public static function export() {
-		$persons  = FST_DB::all_persons();
-		$families = FST_DB::all_families();
-		$children = FST_DB::all_children();
-		$doc_labels = FST_DB::doc_types();
+		$persons  = FAMST_DB::all_persons();
+		$families = FAMST_DB::all_families();
+		$children = FAMST_DB::all_children();
+		$doc_labels = FAMST_DB::doc_types();
 		$media      = array();
-		foreach ( FST_DB::all_media() as $m ) {
+		foreach ( FAMST_DB::all_media() as $m ) {
 			$media[ (int) $m['person_id'] ][] = $m;
 		}
 
@@ -175,7 +175,7 @@ class FST_Gedcom {
 		$l   = array();
 		$l[] = '0 HEAD';
 		$l[] = '1 SOUR FAMILIENSTAMMBAUM';
-		$l[] = '2 VERS ' . FST_VERSION;
+		$l[] = '2 VERS ' . FAMST_VERSION;
 		$l[] = '2 NAME Familienstammbaum (WordPress)';
 		$l[] = '1 DATE ' . strtoupper( gmdate( 'j M Y' ) );
 		$l[] = '1 GEDC';
@@ -207,7 +207,7 @@ class FST_Gedcom {
 			}
 			$l = array_merge( $l, self::event( 'BIRT', $p['birth_date'], $p['birth_place'] ) );
 			$death = self::event( 'DEAT', $p['death_date'], $p['death_place'] );
-			if ( ! $death && ! (int) $p['living'] && ( $p['birth_date'] && FST_DB::year_of( $p['birth_date'] ) && FST_DB::year_of( $p['birth_date'] ) < (int) gmdate( 'Y' ) - 110 ) ) {
+			if ( ! $death && ! (int) $p['living'] && ( $p['birth_date'] && FAMST_DB::year_of( $p['birth_date'] ) && FAMST_DB::year_of( $p['birth_date'] ) < (int) gmdate( 'Y' ) - 110 ) ) {
 				$death = array( '1 DEAT Y' );
 			}
 			$l = array_merge( $l, $death );
@@ -371,7 +371,7 @@ class FST_Gedcom {
 		}
 		$records = self::parse( $content );
 		if ( ! $records || 'HEAD' !== $records[0]->tag ) {
-			return new WP_Error( 'fst_gedcom', __( 'The file does not seem to be a valid GEDCOM file.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_gedcom', __( 'The file does not seem to be a valid GEDCOM file.', 'familienstammbaum' ) );
 		}
 
 		$notes = array();
@@ -382,7 +382,7 @@ class FST_Gedcom {
 		}
 
 		if ( $replace ) {
-			FST_DB::truncate_all();
+			FAMST_DB::truncate_all();
 		}
 
 		$map     = array();
@@ -451,14 +451,14 @@ class FST_Gedcom {
 				}
 			}
 
-			$by     = FST_DB::year_of( $birth['date'] );
+			$by     = FAMST_DB::year_of( $birth['date'] );
 			// Als lebend gilt nur, wer keinen Tod hat und vor weniger als 100 Jahren geboren wurde.
 			$living = ( ! $death['found'] && $by && $by > $year - 100 ) ? 1 : 0;
 
 			$sex = strtoupper( substr( self::sub_value( $r, 'SEX' ), 0, 1 ) );
 			$sex = in_array( $sex, array( 'M', 'F' ), true ) ? $sex : 'U';
 
-			$id = FST_DB::create_person(
+			$id = FAMST_DB::create_person(
 				array(
 					'given_name'  => $given,
 					'surname'     => $surname,
@@ -486,7 +486,7 @@ class FST_Gedcom {
 			$h    = self::sub_value( $r, 'HUSB' );
 			$w    = self::sub_value( $r, 'WIFE' );
 			$marr = self::event_data( $r, array( 'MARR', 'ENGA' ) );
-			$fid  = FST_DB::create_family(
+			$fid  = FAMST_DB::create_family(
 				isset( $map[ $h ] ) ? $map[ $h ] : 0,
 				isset( $map[ $w ] ) ? $map[ $w ] : 0,
 				array(
@@ -506,7 +506,7 @@ class FST_Gedcom {
 				}
 				$wpdb->query( // phpcs:ignore
 					$wpdb->prepare(
-						'INSERT IGNORE INTO ' . FST_DB::t( 'children' ) . ' (family_id, child_id, sort) VALUES (%d, %d, %d)', // phpcs:ignore
+						'INSERT IGNORE INTO ' . FAMST_DB::t( 'children' ) . ' (family_id, child_id, sort) VALUES (%d, %d, %d)', // phpcs:ignore
 						$fid,
 						$map[ $x ],
 						$sort++
@@ -514,7 +514,7 @@ class FST_Gedcom {
 				);
 			}
 		}
-		FST_DB::cleanup_families();
+		FAMST_DB::cleanup_families();
 
 		return array(
 			'persons'  => $persons,

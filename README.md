@@ -24,7 +24,7 @@ The plugin speaks **English** and **German**. It follows the site language set i
 - **Free-form dates:** “12 Mar 1850”, “Mar 1850”, “about 1850”, “before 1900”, “after 1900”, “between 1850 and 1860”. German input such as “12.03.1850” or “um 1850” works too.
 - **GEDCOM 5.5.1** import and export (Gramps, MyHeritage, Ancestry, FamilySearch, Ahnenblatt …).
 - **Privacy:** persons marked as “living” are anonymized, optionally still with name and/or date of birth. Only users who may edit the tree, and the user roles you release in the settings, see them in full. If anyone can register on the site, the settings page warns you when new users would be affected. The tree can also be limited to logged-in users.
-- **Permissions:** editing requires the capability `fst_edit_tree` (given to administrators and editors on activation).
+- **Permissions:** editing requires the capability `famst_edit_tree` (given to administrators and editors on activation).
 
 ## Installation
 
@@ -64,10 +64,10 @@ The screenshots show made-up test data.
 ## Technical notes
 
 - PHP ≥ 7.4, WordPress ≥ 5.8, no external dependencies.
-- Own tables `wp_fst_persons`, `wp_fst_families`, `wp_fst_children` (modelled on GEDCOM) and `wp_fst_media` (archive; the files themselves live in the WordPress media library).
-- REST API under `/wp-json/fst/v1/` for the interface; writing calls only with `fst_edit_tree` and a WordPress nonce.
+- Own tables `wp_famst_persons`, `wp_famst_families`, `wp_famst_children` (modelled on GEDCOM) and `wp_famst_media` (archive; the files themselves live in the WordPress media library).
+- REST API under `/wp-json/famst/v1/` for the interface; writing calls only with `famst_edit_tree` and a WordPress nonce.
 - When the plugin is deleted the data is kept, unless you turned on removal in the settings.
-- Translations: `languages/familienstammbaum.pot` is the template for new languages; German is in `languages/familienstammbaum-de_DE.po`. Texts of the JavaScript app are listed in `includes/class-fst-i18n.php`.
+- Translations: `languages/familienstammbaum.pot` is the template for new languages; German is in `languages/familienstammbaum-de_DE.po`. Texts of the JavaScript app are listed in `includes/class-famst-i18n.php`.
 - Privacy note: files in the media library can generally be opened by anyone who knows their address. The archive of living persons is not shown to anonymized visitors; still, do not upload sensitive documents of living persons.
 
 ## Support
@@ -112,7 +112,7 @@ unter **Einstellungen → Allgemein → Sprache der Website**. Auf einer deutsch
 - **Freie Datumsangaben:** „12.03.1850“, „03.1850“, „um 1850“, „vor 1900“, „nach 1900“, „zwischen 1850 und 1860“.
 - **GEDCOM 5.5.1** Import und Export (Ahnenblatt, Gramps, MyHeritage, Ancestry, FamilySearch …).
 - **Datenschutz:** Als „lebend“ markierte Personen werden anonymisiert, wahlweise trotzdem mit Name und/oder Geburtsdatum. Vollständig sehen sie nur Benutzer, die den Stammbaum bearbeiten dürfen, und die Benutzerrollen, die Sie in den Einstellungen freigeben. Bei offener Registrierung warnt die Einstellungsseite, falls neue Benutzer betroffen wären. Der Stammbaum kann auch ganz auf angemeldete Benutzer beschränkt werden.
-- **Berechtigungen:** Bearbeiten nur mit der Fähigkeit `fst_edit_tree` (bei Aktivierung an Administratoren und Redakteure vergeben).
+- **Berechtigungen:** Bearbeiten nur mit der Fähigkeit `famst_edit_tree` (bei Aktivierung an Administratoren und Redakteure vergeben).
 
 ## Installation
 
@@ -158,8 +158,8 @@ Die Screenshots zeigen erfundene Testdaten.
 ## Technik
 
 - PHP ≥ 7.4, WordPress ≥ 5.8, keine externen Abhängigkeiten.
-- Eigene Tabellen `wp_fst_persons`, `wp_fst_families`, `wp_fst_children` (an GEDCOM angelehnt) und `wp_fst_media` (Archiv; die Dateien selbst liegen in der WordPress-Mediathek).
-- REST-API unter `/wp-json/fst/v1/` für die Oberfläche; schreibende Aufrufe nur mit `fst_edit_tree` und WordPress-Nonce.
+- Eigene Tabellen `wp_famst_persons`, `wp_famst_families`, `wp_famst_children` (an GEDCOM angelehnt) und `wp_famst_media` (Archiv; die Dateien selbst liegen in der WordPress-Mediathek).
+- REST-API unter `/wp-json/famst/v1/` für die Oberfläche; schreibende Aufrufe nur mit `famst_edit_tree` und WordPress-Nonce.
 - Beim Löschen des Plugins bleiben die Daten erhalten, außer dies wurde in den Einstellungen aktiviert.
 - Übersetzung: Die deutschen Texte stehen in `languages/familienstammbaum-de_DE.po`, die Vorlage für weitere Sprachen in `languages/familienstammbaum.pot`.
 - Hinweis Datenschutz: Dateien der Mediathek sind über ihre Adresse grundsätzlich öffentlich abrufbar. Das Archiv lebender Personen wird anonymisierten Besuchern nicht angezeigt; heikle Dokumente lebender Personen sollten trotzdem nicht hochgeladen werden.

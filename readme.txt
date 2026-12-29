@@ -4,7 +4,7 @@ Tags: family tree, genealogy, gedcom, pedigree, stammbaum
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/makunfox
@@ -55,13 +55,17 @@ German attribute names also work:
 
 == Permissions and privacy ==
 
-* Users with the capability “fst_edit_tree” (administrators and editors) may edit.
+* Users with the capability “famst_edit_tree” (administrators and editors) may edit.
 * Settings: visibility for visitors, anonymization of living persons (recommended) –
   optionally still with name and/or date of birth, the user roles that see living persons
   in full (editors always), start person, editing on the site.
 * When the plugin is deleted the data is kept, unless you turned on removal in the settings.
 
 == Changelog ==
+
+= 1.5.0 =
+* Longer, unique prefix "famst" for functions, classes, options, tables and the REST API.
+* Existing family trees are moved over automatically on update; the old tables are removed only after all rows were copied.
 
 = 1.4.1 =
 * Fixes from the Plugin Check report (output escaping, upload checks).

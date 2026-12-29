@@ -1,11 +1,11 @@
 /**
  * Family tree – interactive view (portrait pedigree & descendants).
- * No dependencies. Talks to the REST API fst/v1.
+ * No dependencies. Talks to the REST API famst/v1.
  */
 (function () {
 	'use strict';
 
-	var G = window.FST_GLOBAL || {};
+	var G = window.FAMST_GLOBAL || {};
 	var CW = 236; // Kartenbreite
 	var CH = 78; // Kartenhöhe
 	var GAP_X = 58; // horizontaler Abstand
@@ -37,7 +37,7 @@
 		};
 	}
 
-	/** Translation: English source text -> text in the site language (from FST_GLOBAL.i18n). */
+	/** Translation: English source text -> text in the site language (from FAMST_GLOBAL.i18n). */
 	function __(s) {
 		var t = G.i18n && G.i18n[s];
 		return t || s;
@@ -79,7 +79,7 @@
 	/* ------------------------------------------------------------------ */
 
 	App.prototype.url = function (path) {
-		var base = G.restUrl || '/wp-json/fst/v1/';
+		var base = G.restUrl || '/wp-json/famst/v1/';
 		var parts = path.split('?');
 		var url = base + parts[0];
 		if (parts[1]) url += (base.indexOf('?') >= 0 ? '&' : '?') + parts[1];
@@ -115,75 +115,75 @@
 		for (var i = 2; i <= 7; i++) {
 			genOpts += '<option value="' + i + '"' + (i === this.gens ? ' selected' : '') + '>' + i + '</option>';
 		}
-		this.el.classList.add('fst-app');
+		this.el.classList.add('famst-app');
 		this.el.innerHTML =
-			'<div class="fst-toolbar">' +
-				'<div class="fst-search"><input type="search" placeholder="' + L('Search person …') + '" aria-label="' + L('Search person') + '"><div class="fst-search-results" hidden></div></div>' +
-				'<div class="fst-seg" role="group" aria-label="' + L('View') + '">' +
+			'<div class="famst-toolbar">' +
+				'<div class="famst-search"><input type="search" placeholder="' + L('Search person …') + '" aria-label="' + L('Search person') + '"><div class="famst-search-results" hidden></div></div>' +
+				'<div class="famst-seg" role="group" aria-label="' + L('View') + '">' +
 					'<button type="button" data-view="pedigree">' + L('Ancestors') + '</button>' +
 					'<button type="button" data-view="descendants">' + L('Descendants') + '</button>' +
 				'</div>' +
-				'<label class="fst-gen">' + L('Generations') + ' <select>' + genOpts + '</select></label>' +
-				'<div class="fst-tools">' +
-					'<button type="button" class="fst-btn" data-tool="back" title="' + L('Back to the previous person') + '" disabled>&larr; ' + L('Back') + '</button>' +
-					'<button type="button" class="fst-btn fst-icon" data-tool="zoomout" title="' + L('Zoom out') + '">&minus;</button>' +
-					'<button type="button" class="fst-btn fst-icon" data-tool="zoomin" title="' + L('Zoom in') + '">+</button>' +
-					'<button type="button" class="fst-btn fst-icon" data-tool="fit" title="' + L('Center on main person') + '">&#9678;</button>' +
-					(this.editable ? '<button type="button" class="fst-btn fst-primary" data-tool="new">+ ' + L('New person') + '</button>' : '') +
+				'<label class="famst-gen">' + L('Generations') + ' <select>' + genOpts + '</select></label>' +
+				'<div class="famst-tools">' +
+					'<button type="button" class="famst-btn" data-tool="back" title="' + L('Back to the previous person') + '" disabled>&larr; ' + L('Back') + '</button>' +
+					'<button type="button" class="famst-btn famst-icon" data-tool="zoomout" title="' + L('Zoom out') + '">&minus;</button>' +
+					'<button type="button" class="famst-btn famst-icon" data-tool="zoomin" title="' + L('Zoom in') + '">+</button>' +
+					'<button type="button" class="famst-btn famst-icon" data-tool="fit" title="' + L('Center on main person') + '">&#9678;</button>' +
+					(this.editable ? '<button type="button" class="famst-btn famst-primary" data-tool="new">+ ' + L('New person') + '</button>' : '') +
 				'</div>' +
 			'</div>' +
-			'<div class="fst-body">' +
-				'<div class="fst-canvas" tabindex="0"><div class="fst-sizer"><div class="fst-stage"></div></div></div>' +
-				'<aside class="fst-panel" hidden></aside>' +
+			'<div class="famst-body">' +
+				'<div class="famst-canvas" tabindex="0"><div class="famst-sizer"><div class="famst-stage"></div></div></div>' +
+				'<aside class="famst-panel" hidden></aside>' +
 			'</div>' +
-			'<div class="fst-modal" hidden><div class="fst-modal-box" role="dialog" aria-modal="true"></div></div>' +
-			'<div class="fst-toast" hidden></div>' +
-			'<div class="fst-lightbox" hidden role="dialog" aria-modal="true" aria-label="' + L('Archive') + '">' +
-				'<div class="fst-lb-top"><div class="fst-lb-head"><strong class="fst-lb-person"></strong><span class="fst-lb-count"></span></div>' +
-					'<div class="fst-lb-tools"></div>' +
-					'<button type="button" class="fst-lb-close" data-lb="close" title="' + L('Close (Esc)') + '">&times;</button></div>' +
-				'<div class="fst-lb-main">' +
-					'<button type="button" class="fst-lb-nav fst-lb-prev" data-lb="prev" title="' + L('Previous (←)') + '">&lsaquo;</button>' +
-					'<div class="fst-lb-stage"></div>' +
-					'<button type="button" class="fst-lb-nav fst-lb-next" data-lb="next" title="' + L('Next (→)') + '">&rsaquo;</button>' +
+			'<div class="famst-modal" hidden><div class="famst-modal-box" role="dialog" aria-modal="true"></div></div>' +
+			'<div class="famst-toast" hidden></div>' +
+			'<div class="famst-lightbox" hidden role="dialog" aria-modal="true" aria-label="' + L('Archive') + '">' +
+				'<div class="famst-lb-top"><div class="famst-lb-head"><strong class="famst-lb-person"></strong><span class="famst-lb-count"></span></div>' +
+					'<div class="famst-lb-tools"></div>' +
+					'<button type="button" class="famst-lb-close" data-lb="close" title="' + L('Close (Esc)') + '">&times;</button></div>' +
+				'<div class="famst-lb-main">' +
+					'<button type="button" class="famst-lb-nav famst-lb-prev" data-lb="prev" title="' + L('Previous (←)') + '">&lsaquo;</button>' +
+					'<div class="famst-lb-stage"></div>' +
+					'<button type="button" class="famst-lb-nav famst-lb-next" data-lb="next" title="' + L('Next (→)') + '">&rsaquo;</button>' +
 				'</div>' +
-				'<div class="fst-lb-caption"></div>' +
-				'<div class="fst-lb-thumbs"></div>' +
+				'<div class="famst-lb-caption"></div>' +
+				'<div class="famst-lb-thumbs"></div>' +
 			'</div>';
 
-		this.$canvas = this.el.querySelector('.fst-canvas');
-		this.$sizer = this.el.querySelector('.fst-sizer');
-		this.$stage = this.el.querySelector('.fst-stage');
-		this.$panel = this.el.querySelector('.fst-panel');
-		this.$modal = this.el.querySelector('.fst-modal');
-		this.$box = this.el.querySelector('.fst-modal-box');
-		this.$toast = this.el.querySelector('.fst-toast');
-		this.$lb = this.el.querySelector('.fst-lightbox');
-		this.$search = this.el.querySelector('.fst-search input');
-		this.$results = this.el.querySelector('.fst-search-results');
+		this.$canvas = this.el.querySelector('.famst-canvas');
+		this.$sizer = this.el.querySelector('.famst-sizer');
+		this.$stage = this.el.querySelector('.famst-stage');
+		this.$panel = this.el.querySelector('.famst-panel');
+		this.$modal = this.el.querySelector('.famst-modal');
+		this.$box = this.el.querySelector('.famst-modal-box');
+		this.$toast = this.el.querySelector('.famst-toast');
+		this.$lb = this.el.querySelector('.famst-lightbox');
+		this.$search = this.el.querySelector('.famst-search input');
+		this.$results = this.el.querySelector('.famst-search-results');
 		this.$back = this.el.querySelector('[data-tool="back"]');
 
 		var self = this;
 		this.updateViewButtons();
 
 		// Schmale Container (z.B. Theme-Inhaltsspalte): Panel als Overlay.
-		var checkWidth = function () { self.el.classList.toggle('fst-narrow', self.el.clientWidth < 980); };
+		var checkWidth = function () { self.el.classList.toggle('famst-narrow', self.el.clientWidth < 980); };
 		checkWidth();
 		if (window.ResizeObserver) new ResizeObserver(checkWidth).observe(this.el);
 		else window.addEventListener('resize', checkWidth);
 
-		this.el.querySelector('.fst-seg').addEventListener('click', function (e) {
+		this.el.querySelector('.famst-seg').addEventListener('click', function (e) {
 			var b = e.target.closest('[data-view]');
 			if (!b) return;
 			self.view = b.getAttribute('data-view');
 			self.updateViewButtons();
 			self.load();
 		});
-		this.el.querySelector('.fst-gen select').addEventListener('change', function (e) {
+		this.el.querySelector('.famst-gen select').addEventListener('change', function (e) {
 			self.gens = parseInt(e.target.value, 10);
 			self.load();
 		});
-		this.el.querySelector('.fst-tools').addEventListener('click', function (e) {
+		this.el.querySelector('.famst-tools').addEventListener('click', function (e) {
 			var b = e.target.closest('[data-tool]');
 			if (!b) return;
 			var t = b.getAttribute('data-tool');
@@ -202,16 +202,16 @@
 				self.openRelationForm(add.getAttribute('data-add'), parseInt(add.getAttribute('data-anchor'), 10));
 				return;
 			}
-			var card = e.target.closest('.fst-card[data-id]');
+			var card = e.target.closest('.famst-card[data-id]');
 			if (card) self.select(parseInt(card.getAttribute('data-id'), 10));
 		});
 		this.$stage.addEventListener('dblclick', function (e) {
-			var card = e.target.closest('.fst-card[data-id]');
+			var card = e.target.closest('.famst-card[data-id]');
 			if (card) self.setRoot(parseInt(card.getAttribute('data-id'), 10));
 		});
 		this.$stage.addEventListener('keydown', function (e) {
 			if (e.key !== 'Enter' && e.key !== ' ') return;
-			var card = e.target.closest('.fst-card[data-id]');
+			var card = e.target.closest('.famst-card[data-id]');
 			if (card) { e.preventDefault(); self.select(parseInt(card.getAttribute('data-id'), 10)); }
 		});
 
@@ -246,7 +246,7 @@
 			self.select(id);
 		});
 		document.addEventListener('click', function (e) {
-			if (!self.el.querySelector('.fst-search').contains(e.target)) self.$results.hidden = true;
+			if (!self.el.querySelector('.famst-search').contains(e.target)) self.$results.hidden = true;
 		});
 
 		this.$modal.addEventListener('mousedown', function (e) {
@@ -259,9 +259,9 @@
 		// Verschieben mit gedrückter Maus (Hand-Werkzeug).
 		var drag = null;
 		this.$canvas.addEventListener('mousedown', function (e) {
-			if (e.button !== 0 || e.target.closest('.fst-card, button, a, input, select')) return;
+			if (e.button !== 0 || e.target.closest('.famst-card, button, a, input, select')) return;
 			drag = { x: e.clientX, y: e.clientY, l: self.$canvas.scrollLeft, t: self.$canvas.scrollTop };
-			self.$canvas.classList.add('fst-dragging');
+			self.$canvas.classList.add('famst-dragging');
 		});
 		window.addEventListener('mousemove', function (e) {
 			if (!drag) return;
@@ -270,7 +270,7 @@
 		});
 		window.addEventListener('mouseup', function () {
 			drag = null;
-			self.$canvas.classList.remove('fst-dragging');
+			self.$canvas.classList.remove('famst-dragging');
 		});
 		this.$canvas.addEventListener('wheel', function (e) {
 			if (!e.ctrlKey) return;
@@ -282,14 +282,14 @@
 	App.prototype.updateViewButtons = function () {
 		var self = this;
 		this.el.querySelectorAll('[data-view]').forEach(function (b) {
-			b.classList.toggle('fst-active', b.getAttribute('data-view') === self.view);
+			b.classList.toggle('famst-active', b.getAttribute('data-view') === self.view);
 		});
 	};
 
 	App.prototype.toast = function (msg, isError) {
 		var t = this.$toast;
 		t.textContent = msg;
-		t.classList.toggle('fst-error', !!isError);
+		t.classList.toggle('famst-error', !!isError);
 		t.hidden = false;
 		clearTimeout(this._toastT);
 		this._toastT = setTimeout(function () { t.hidden = true; }, isError ? 6000 : 2500);
@@ -308,12 +308,12 @@
 		this.$sizer.style.height = '';
 		this.$stage.style.transform = '';
 		this.$stage.innerHTML =
-			'<div class="fst-empty">' +
-				'<div class="fst-empty-icon">' + SILHOUETTE + '</div>' +
+			'<div class="famst-empty">' +
+				'<div class="famst-empty-icon">' + SILHOUETTE + '</div>' +
 				'<h3>' + L('No persons in the family tree yet') + '</h3>' +
 				(this.editable
 					? '<p>' + L('Start with yourself or the person you know most about. Then add parents, spouses and children right in the tree.') + '</p>' +
-					  '<button type="button" class="fst-btn fst-primary" data-empty-new>+ ' + L('Create first person') + '</button>'
+					  '<button type="button" class="famst-btn famst-primary" data-empty-new>+ ' + L('Create first person') + '</button>'
 					: '<p>' + L('No data has been published yet.') + '</p>') +
 			'</div>';
 		var self = this;
@@ -338,15 +338,15 @@
 	App.prototype.load = function () {
 		var self = this;
 		if (!this.rootId) { this.renderEmpty(); return Promise.resolve(); }
-		this.el.classList.add('fst-loading');
+		this.el.classList.add('famst-loading');
 		var p = this.view === 'descendants'
 			? this.api('descendants/' + this.rootId + '?generations=' + this.gens).then(function (d) { self.renderDescendants(d); })
 			: this.api('tree/' + this.rootId + '?generations=' + this.gens).then(function (d) { self.renderPedigree(d); });
 		return p.catch(function (err) {
 			if (/nicht gefunden/i.test(err.message) && self.history.length) { self.goBack(); return; }
-			self.$stage.innerHTML = '<div class="fst-empty"><p>' + esc(err.message) + '</p></div>';
+			self.$stage.innerHTML = '<div class="famst-empty"><p>' + esc(err.message) + '</p></div>';
 		}).then(function () {
-			self.el.classList.remove('fst-loading');
+			self.el.classList.remove('famst-loading');
 		});
 	};
 
@@ -365,26 +365,26 @@
 		var style = x == null ? '' : ' style="left:' + x + 'px;top:' + y + 'px;width:' + CW + 'px;height:' + CH + 'px"';
 		var photo = p.photo
 			? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">'
-			: '<span class="fst-sil">' + SILHOUETTE + '</span>';
+			: '<span class="famst-sil">' + SILHOUETTE + '</span>';
 		var name = p.private && p.name_hidden !== false
-			? '<span class="fst-given">' + esc(p.name) + '</span>'
-			: '<span class="fst-given">' + esc(p.given_name) + '</span> <span class="fst-surname">' + esc(p.surname) + '</span>';
-		return '<div class="fst-card fst-sex-' + esc(p.sex || 'U') + (p.private ? ' fst-private' : '') +
-			(p.id === this.selectedId ? ' fst-selected' : '') + (extraClass ? ' ' + extraClass : '') +
+			? '<span class="famst-given">' + esc(p.name) + '</span>'
+			: '<span class="famst-given">' + esc(p.given_name) + '</span> <span class="famst-surname">' + esc(p.surname) + '</span>';
+		return '<div class="famst-card famst-sex-' + esc(p.sex || 'U') + (p.private ? ' famst-private' : '') +
+			(p.id === this.selectedId ? ' famst-selected' : '') + (extraClass ? ' ' + extraClass : '') +
 			'" data-id="' + p.id + '" tabindex="0" role="button"' + style + ' title="' + esc(p.name) + '">' +
-			'<div class="fst-photo">' + photo + '</div>' +
-			'<div class="fst-info"><div class="fst-name">' + name + '</div>' +
-			'<div class="fst-life">' + esc(p.lifespan || '') + '</div>' +
-			'<div class="fst-pid">ID ' + p.id + '</div></div>' +
-			(p.archive_count ? '<span class="fst-badge" title="' + esc(p.archive_count === 1 ? __('1 archive entry') : fmt('%d archive entries', p.archive_count)) + '">' + ICON_ARCHIVE + p.archive_count + '</span>' : '') +
+			'<div class="famst-photo">' + photo + '</div>' +
+			'<div class="famst-info"><div class="famst-name">' + name + '</div>' +
+			'<div class="famst-life">' + esc(p.lifespan || '') + '</div>' +
+			'<div class="famst-pid">ID ' + p.id + '</div></div>' +
+			(p.archive_count ? '<span class="famst-badge" title="' + esc(p.archive_count === 1 ? __('1 archive entry') : fmt('%d archive entries', p.archive_count)) + '">' + ICON_ARCHIVE + p.archive_count + '</span>' : '') +
 			'</div>';
 	};
 
 	App.prototype.addSlotHtml = function (role, anchorId, x, y) {
 		var label = { father: __('Add father'), mother: __('Add mother'), child: __('Add child'), spouse: __('Add spouse') }[role];
-		return '<button type="button" class="fst-card fst-add-slot fst-add-' + role + '" data-add="' + role + '" data-anchor="' + anchorId +
+		return '<button type="button" class="famst-card famst-add-slot famst-add-' + role + '" data-add="' + role + '" data-anchor="' + anchorId +
 			'" style="left:' + x + 'px;top:' + y + 'px;width:' + CW + 'px;height:' + CH + 'px">' +
-			'<span class="fst-plus">+</span><span>' + label + '</span></button>';
+			'<span class="famst-plus">+</span><span>' + label + '</span></button>';
 	};
 
 	function elbow(x1, y1, x2, y2) {
@@ -415,13 +415,13 @@
 			var x = x0 + g * (CW + GAP_X);
 			var y = PAD + (i + 0.5) * H / Math.pow(2, g) - CH / 2;
 			if (node) {
-				html.push(self.cardHtml(node, x, y, g === 0 ? 'fst-root-card' : ''));
+				html.push(self.cardHtml(node, x, y, g === 0 ? 'famst-root-card' : ''));
 				if (child) paths.push(elbow(child.x + CW, child.y + CH / 2, x, y + CH / 2));
 				if (g < gens - 1) {
 					place(node.father, g + 1, 2 * i, { x: x, y: y, node: node }, 'father');
 					place(node.mother, g + 1, 2 * i + 1, { x: x, y: y, node: node }, 'mother');
 				} else if (node.has_parents) {
-					html.push('<button type="button" class="fst-more" data-more="' + node.id + '" title="' + L('Show more ancestors') + '" style="left:' +
+					html.push('<button type="button" class="famst-more" data-more="' + node.id + '" title="' + L('Show more ancestors') + '" style="left:' +
 						(x + CW + 8) + 'px;top:' + (y + CH / 2 - 15) + 'px">&rsaquo;</button>');
 				}
 			} else if (child && self.editable && !child.node.private) {
@@ -438,7 +438,7 @@
 			var startY = PAD + H / 2 - (n * slotH - GAP_Y) / 2;
 			kids.forEach(function (k, j) {
 				var y = startY + j * slotH;
-				html.push(self.cardHtml(k, PAD, y, 'fst-child-card'));
+				html.push(self.cardHtml(k, PAD, y, 'famst-child-card'));
 				paths.push(elbow(x0, rootY + CH / 2, PAD + CW, y + CH / 2));
 			});
 			if (this.editable && !root.private) {
@@ -446,22 +446,22 @@
 				html.push(this.addSlotHtml('child', root.id, PAD, y2));
 				dashed.push(elbow(x0, rootY + CH / 2, PAD + CW, y2 + CH / 2));
 			}
-			html.push('<div class="fst-col-label" style="left:' + PAD + 'px;top:4px">' + L('Children') + '</div>');
+			html.push('<div class="famst-col-label" style="left:' + PAD + 'px;top:4px">' + L('Children') + '</div>');
 		}
 		var labels = [__('Main person'), __('Parents'), __('Grandparents'), __('Great-grandparents'), __('2nd great-grandparents'), __('3rd great-grandparents'), __('4th great-grandparents')];
 		for (var g = 0; g < gens; g++) {
-			html.push('<div class="fst-col-label" style="left:' + (x0 + g * (CW + GAP_X)) + 'px;top:4px">' + esc(labels[g] || fmt('Generation %d', g)) + '</div>');
+			html.push('<div class="famst-col-label" style="left:' + (x0 + g * (CW + GAP_X)) + 'px;top:4px">' + esc(labels[g] || fmt('Generation %d', g)) + '</div>');
 		}
 
 		var totalH = H + PAD * 2;
-		var svg = '<svg class="fst-lines" width="' + W + '" height="' + totalH + '">' +
+		var svg = '<svg class="famst-lines" width="' + W + '" height="' + totalH + '">' +
 			paths.map(function (d) { return '<path d="' + d + '"/>'; }).join('') +
-			dashed.map(function (d) { return '<path class="fst-dashed" d="' + d + '"/>'; }).join('') +
+			dashed.map(function (d) { return '<path class="famst-dashed" d="' + d + '"/>'; }).join('') +
 			'</svg>';
 
 		this.stageW = W;
 		this.stageH = totalH;
-		this.$stage.className = 'fst-stage fst-pedigree';
+		this.$stage.className = 'famst-stage famst-pedigree';
 		this.$stage.innerHTML = svg + html.join('');
 		this.rootPos = { x: x0, y: PAD + H / 2 - CH / 2 };
 		this.applyZoom();
@@ -475,10 +475,10 @@
 	App.prototype.renderDescendants = function (data) {
 		var self = this;
 		function node(n, depth) {
-			var h = '<li><div class="fst-drow">' + self.cardHtml(n, null, null, depth === 0 ? 'fst-root-card' : '');
+			var h = '<li><div class="famst-drow">' + self.cardHtml(n, null, null, depth === 0 ? 'famst-root-card' : '');
 			(n.families || []).forEach(function (f) {
 				if (f.spouse) {
-					h += '<span class="fst-amp" title="Partnerschaft">&#9901;</span>' + self.cardHtml(f.spouse, null, null, 'fst-spouse-card');
+					h += '<span class="famst-amp" title="Partnerschaft">&#9901;</span>' + self.cardHtml(f.spouse, null, null, 'famst-spouse-card');
 				}
 			});
 			h += '</div>';
@@ -487,20 +487,20 @@
 				h += '<ul>';
 				groups.forEach(function (f) {
 					if ((n.families || []).length > 1) {
-						h += '<li class="fst-dgroup"><span>' + (f.spouse ? esc(fmt('with %s', f.spouse.name)) : L('other parent unknown')) + '</span></li>';
+						h += '<li class="famst-dgroup"><span>' + (f.spouse ? esc(fmt('with %s', f.spouse.name)) : L('other parent unknown')) + '</span></li>';
 					}
 					if (f.children.length) {
 						f.children.forEach(function (c) { h += node(c, depth + 1); });
 					} else {
-						h += '<li class="fst-dmore"><button type="button" class="fst-btn" data-more="' + n.id + '">' + esc(f.child_count === 1 ? __('1 child – show more') : fmt('%d children – show more', f.child_count)) + ' &rsaquo;</button></li>';
+						h += '<li class="famst-dmore"><button type="button" class="famst-btn" data-more="' + n.id + '">' + esc(f.child_count === 1 ? __('1 child – show more') : fmt('%d children – show more', f.child_count)) + ' &rsaquo;</button></li>';
 					}
 				});
 				h += '</ul>';
 			}
 			return h + '</li>';
 		}
-		this.$stage.className = 'fst-stage fst-descendants';
-		this.$stage.innerHTML = '<ul class="fst-dtree">' + node(data.root, 0) + '</ul>';
+		this.$stage.className = 'famst-stage famst-descendants';
+		this.$stage.innerHTML = '<ul class="famst-dtree">' + node(data.root, 0) + '</ul>';
 		this.stageW = this.$stage.scrollWidth;
 		this.stageH = this.$stage.scrollHeight;
 		this.applyZoom();
@@ -559,12 +559,12 @@
 		if (q.length < 2) { this.$results.hidden = true; return; }
 		this.api('persons?per_page=12&search=' + encodeURIComponent(q)).then(function (d) {
 			if (!d.items.length) {
-				self.$results.innerHTML = '<div class="fst-noresult">' + L('No matches') + '</div>';
+				self.$results.innerHTML = '<div class="famst-noresult">' + L('No matches') + '</div>';
 			} else {
 				self.$results.innerHTML = d.items.map(function (p) {
 					return '<button type="button" data-id="' + p.id + '"><strong>' + esc(p.name) + '</strong><small>' +
 						esc([p.lifespan, p.birth_place].filter(Boolean).join(' · ')) + ' · ID ' + p.id + '</small></button>';
-				}).join('') + (d.total > d.items.length ? '<div class="fst-noresult">… ' + esc(fmt('%d more – refine your search', d.total - d.items.length)) + '</div>' : '');
+				}).join('') + (d.total > d.items.length ? '<div class="famst-noresult">… ' + esc(fmt('%d more – refine your search', d.total - d.items.length)) + '</div>' : '');
 			}
 			self.$results.hidden = false;
 		}).catch(function (e) { self.toast(e.message, true); });
@@ -577,52 +577,52 @@
 	App.prototype.select = function (id, keepScroll) {
 		var self = this;
 		this.selectedId = id;
-		this.$stage.querySelectorAll('.fst-card.fst-selected').forEach(function (c) { c.classList.remove('fst-selected'); });
-		this.$stage.querySelectorAll('.fst-card[data-id="' + id + '"]').forEach(function (c) { c.classList.add('fst-selected'); });
+		this.$stage.querySelectorAll('.famst-card.famst-selected').forEach(function (c) { c.classList.remove('famst-selected'); });
+		this.$stage.querySelectorAll('.famst-card[data-id="' + id + '"]').forEach(function (c) { c.classList.add('famst-selected'); });
 		this.$panel.hidden = false;
-		this.el.classList.add('fst-has-panel');
-		if (!keepScroll) this.$panel.innerHTML = '<div class="fst-panel-loading">' + L('Loading …') + '</div>';
+		this.el.classList.add('famst-has-panel');
+		if (!keepScroll) this.$panel.innerHTML = '<div class="famst-panel-loading">' + L('Loading …') + '</div>';
 		return this.api('persons/' + id).then(function (d) {
 			self.person = d;
 			self.renderPanel(d);
 		}).catch(function (e) {
-			self.$panel.innerHTML = '<button type="button" class="fst-close" data-act="close">&times;</button><p>' + esc(e.message) + '</p>';
+			self.$panel.innerHTML = '<button type="button" class="famst-close" data-act="close">&times;</button><p>' + esc(e.message) + '</p>';
 		});
 	};
 
 	App.prototype.closePanel = function () {
 		this.$panel.hidden = true;
-		this.el.classList.remove('fst-has-panel');
+		this.el.classList.remove('famst-has-panel');
 		this.selectedId = 0;
-		this.$stage.querySelectorAll('.fst-card.fst-selected').forEach(function (c) { c.classList.remove('fst-selected'); });
+		this.$stage.querySelectorAll('.famst-card.famst-selected').forEach(function (c) { c.classList.remove('famst-selected'); });
 	};
 
 	App.prototype.personLink = function (p, unlink) {
 		if (!p) return '';
 		var x = '';
 		if (unlink && this.editable) {
-			x = '<button type="button" class="fst-x" title="' + L('Remove link') + '" data-act="unlink" data-type="' + unlink.type + '" data-other="' + (unlink.other || 0) + '">&times;</button>';
+			x = '<button type="button" class="famst-x" title="' + L('Remove link') + '" data-act="unlink" data-type="' + unlink.type + '" data-other="' + (unlink.other || 0) + '">&times;</button>';
 		}
-		return '<li class="fst-rel fst-sex-' + esc(p.sex) + '"><a href="#" data-person="' + p.id + '">' +
-			'<span class="fst-mini">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : SILHOUETTE) + '</span>' +
+		return '<li class="famst-rel famst-sex-' + esc(p.sex) + '"><a href="#" data-person="' + p.id + '">' +
+			'<span class="famst-mini">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : SILHOUETTE) + '</span>' +
 			'<span><strong>' + esc(p.name) + '</strong><small>' + esc(p.lifespan || '') + '</small></span></a>' + x + '</li>';
 	};
 
 	App.prototype.renderPanel = function (d) {
 		var ed = this.editable && !d.private;
 		var self = this;
-		var h = '<button type="button" class="fst-close" data-act="close" title="' + L('Close') + '">&times;</button>';
-		h += '<div class="fst-phead fst-sex-' + esc(d.sex) + '">' +
-			'<div class="fst-pphoto">' + (d.photo_large || d.photo ? '<img src="' + esc(d.photo_large || d.photo) + '" alt="">' : SILHOUETTE) + '</div>' +
+		var h = '<button type="button" class="famst-close" data-act="close" title="' + L('Close') + '">&times;</button>';
+		h += '<div class="famst-phead famst-sex-' + esc(d.sex) + '">' +
+			'<div class="famst-pphoto">' + (d.photo_large || d.photo ? '<img src="' + esc(d.photo_large || d.photo) + '" alt="">' : SILHOUETTE) + '</div>' +
 			'<div><h2>' + esc(d.name || __('(no name)')) + '</h2>' +
-			'<div class="fst-plife">' + esc(d.lifespan || '') + '</div>' +
-			'<div class="fst-pid">ID ' + d.id + (d.private ? '' : ' · ' + sexLabel(d.sex)) + '</div></div></div>';
+			'<div class="famst-plife">' + esc(d.lifespan || '') + '</div>' +
+			'<div class="famst-pid">ID ' + d.id + (d.private ? '' : ' · ' + sexLabel(d.sex)) + '</div></div></div>';
 
-		h += '<div class="fst-pactions">';
-		if (d.id !== this.rootId) h += '<button type="button" class="fst-btn" data-act="root">' + L("This person's tree") + '</button>';
+		h += '<div class="famst-pactions">';
+		if (d.id !== this.rootId) h += '<button type="button" class="famst-btn" data-act="root">' + L("This person's tree") + '</button>';
 		if (ed) {
-			h += '<button type="button" class="fst-btn fst-primary" data-act="edit">' + L('Edit') + '</button>';
-			h += '<button type="button" class="fst-btn fst-danger" data-act="delete">' + L('Delete') + '</button>';
+			h += '<button type="button" class="famst-btn famst-primary" data-act="edit">' + L('Edit') + '</button>';
+			h += '<button type="button" class="famst-btn famst-danger" data-act="delete">' + L('Delete') + '</button>';
 		}
 		h += '</div>';
 
@@ -630,8 +630,8 @@
 			var pf = [];
 			if (d.birth_name) pf.push([__('Birth name'), d.birth_name]);
 			if (d.birth_date) pf.push([__('Birth'), d.birth_date]);
-			h += '<section><h3>' + L('Life events') + '</h3><dl class="fst-facts">' + pf.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') +
-				'</dl><p class="fst-muted">' + L('Further details of living persons are only visible to logged-in members.') + '</p></section>';
+			h += '<section><h3>' + L('Life events') + '</h3><dl class="famst-facts">' + pf.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') +
+				'</dl><p class="famst-muted">' + L('Further details of living persons are only visible to logged-in members.') + '</p></section>';
 		}
 		if (!d.private) {
 			var facts = [];
@@ -641,50 +641,50 @@
 			if (d.occupation) facts.push([__('Occupation'), d.occupation]);
 			if (d.living) facts.push([__('Status'), __('living')]);
 			h += '<section><h3>' + L('Life events') + '</h3>' + (facts.length
-				? '<dl class="fst-facts">' + facts.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '</dl>'
-				: '<p class="fst-muted">' + L('No details.') + '</p>') + '</section>';
+				? '<dl class="famst-facts">' + facts.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '</dl>'
+				: '<p class="famst-muted">' + L('No details.') + '</p>') + '</section>';
 		}
 
 		if (!d.private) h += this.archiveSection(d, ed);
 
 		// Eltern
-		h += '<section><h3>' + L('Parents') + '</h3><ul class="fst-rels">';
-		h += d.father ? this.personLink(d.father, { type: 'parent', other: d.father.id }) : (ed ? '<li><button type="button" class="fst-link-add" data-act="add" data-role="father">+ ' + L('Add father') + '</button></li>' : '');
-		h += d.mother ? this.personLink(d.mother, { type: 'parent', other: d.mother.id }) : (ed ? '<li><button type="button" class="fst-link-add" data-act="add" data-role="mother">+ ' + L('Add mother') + '</button></li>' : '');
-		if (!d.father && !d.mother && !ed) h += '<li class="fst-muted">' + L('No parents recorded.') + '</li>';
+		h += '<section><h3>' + L('Parents') + '</h3><ul class="famst-rels">';
+		h += d.father ? this.personLink(d.father, { type: 'parent', other: d.father.id }) : (ed ? '<li><button type="button" class="famst-link-add" data-act="add" data-role="father">+ ' + L('Add father') + '</button></li>' : '');
+		h += d.mother ? this.personLink(d.mother, { type: 'parent', other: d.mother.id }) : (ed ? '<li><button type="button" class="famst-link-add" data-act="add" data-role="mother">+ ' + L('Add mother') + '</button></li>' : '');
+		if (!d.father && !d.mother && !ed) h += '<li class="famst-muted">' + L('No parents recorded.') + '</li>';
 		h += '</ul></section>';
 
 		// Ehepartner & Kinder
 		h += '<section><h3>' + L('Spouses and children') + '</h3>';
-		if (!d.families.length) h += '<p class="fst-muted">' + L('None recorded.') + '</p>';
+		if (!d.families.length) h += '<p class="famst-muted">' + L('None recorded.') + '</p>';
 		d.families.forEach(function (f) {
-			h += '<div class="fst-family">';
-			h += '<ul class="fst-rels">' + (f.spouse
+			h += '<div class="famst-family">';
+			h += '<ul class="famst-rels">' + (f.spouse
 				? self.personLink(f.spouse, { type: 'spouse', other: f.spouse.id })
-				: '<li class="fst-muted">' + L('Other parent unknown') + '</li>') + '</ul>';
+				: '<li class="famst-muted">' + L('Other parent unknown') + '</li>') + '</ul>';
 			if (f.spouse && (f.marriage_date || f.marriage_place || ed)) {
-				h += '<div class="fst-marr">&#9901; ' + (f.marriage_date || f.marriage_place
+				h += '<div class="famst-marr">&#9901; ' + (f.marriage_date || f.marriage_place
 					? esc(__('Marriage:')) + ' ' + esc([f.marriage_date, f.marriage_place].filter(Boolean).join(', '))
-					: '<span class="fst-muted">' + L('Marriage details unknown') + '</span>') +
-					(ed ? ' <button type="button" class="fst-link" data-act="family" data-family="' + f.id + '">' + L('edit') + '</button>' : '') + '</div>';
+					: '<span class="famst-muted">' + L('Marriage details unknown') + '</span>') +
+					(ed ? ' <button type="button" class="famst-link" data-act="family" data-family="' + f.id + '">' + L('edit') + '</button>' : '') + '</div>';
 			}
-			h += '<ul class="fst-rels fst-children">';
+			h += '<ul class="famst-rels famst-children">';
 			f.children.forEach(function (c) { h += self.personLink(c, { type: 'child', other: c.id }); });
-			if (ed) h += '<li><button type="button" class="fst-link-add" data-act="add" data-role="child" data-family="' + f.id + '">+ ' + L('Add child') + '</button></li>';
+			if (ed) h += '<li><button type="button" class="famst-link-add" data-act="add" data-role="child" data-family="' + f.id + '">+ ' + L('Add child') + '</button></li>';
 			h += '</ul></div>';
 		});
 		if (ed) {
-			h += '<div class="fst-padd"><button type="button" class="fst-link-add" data-act="add" data-role="spouse">+ ' + L('Add spouse') + '</button>';
-			if (!d.families.length) h += '<button type="button" class="fst-link-add" data-act="add" data-role="child">+ ' + L('Add child') + '</button>';
+			h += '<div class="famst-padd"><button type="button" class="famst-link-add" data-act="add" data-role="spouse">+ ' + L('Add spouse') + '</button>';
+			if (!d.families.length) h += '<button type="button" class="famst-link-add" data-act="add" data-role="child">+ ' + L('Add child') + '</button>';
 			h += '</div>';
 		}
 		h += '</section>';
 
 		if (d.siblings && d.siblings.length) {
-			h += '<section><h3>' + L('Siblings') + '</h3><ul class="fst-rels">' + d.siblings.map(function (s) { return self.personLink(s); }).join('') + '</ul></section>';
+			h += '<section><h3>' + L('Siblings') + '</h3><ul class="famst-rels">' + d.siblings.map(function (s) { return self.personLink(s); }).join('') + '</ul></section>';
 		}
 		if (d.notes) {
-			h += '<section><h3>' + L('Notes') + '</h3><div class="fst-notes">' + esc(d.notes).replace(/\n/g, '<br>') + '</div></section>';
+			h += '<section><h3>' + L('Notes') + '</h3><div class="famst-notes">' + esc(d.notes).replace(/\n/g, '<br>') + '</div></section>';
 		}
 		this.$panel.innerHTML = h;
 	};
@@ -770,7 +770,7 @@
 		function v(k) { return esc(p[k] != null ? p[k] : (defaults[k] || '')); }
 		var sex = p.sex || defaults.sex || 'U';
 		var photo = p.photo || '';
-		return '<div class="fst-grid">' +
+		return '<div class="famst-grid">' +
 			'<label>' + L('Given name(s)') + '<input name="given_name" value="' + v('given_name') + '" autocomplete="off"></label>' +
 			'<label>' + L('Surname') + '<input name="surname" value="' + v('surname') + '" autocomplete="off"></label>' +
 			'<label>' + L('Birth name') + '<input name="birth_name" value="' + v('birth_name') + '" placeholder="' + L('if different') + '"></label>' +
@@ -782,15 +782,15 @@
 			'<label>' + L('Date of death') + '<input name="death_date" value="' + v('death_date') + '" placeholder="' + L('e.g. Apr 1920, before 1930') + '"></label>' +
 			'<label>' + L('Place of death') + '<input name="death_place" value="' + v('death_place') + '"></label>' +
 			'<label>' + L('Occupation') + '<input name="occupation" value="' + v('occupation') + '"></label>' +
-			'<label class="fst-check"><input type="checkbox" name="living" value="1"' + (p.living ? ' checked' : '') + '> ' + L('Person is still living') + '</label>' +
-			'<div class="fst-full fst-photo-field">' +
-				'<span class="fst-photo-prev">' + (photo ? '<img src="' + esc(photo) + '" alt="">' : SILHOUETTE) + '</span>' +
+			'<label class="famst-check"><input type="checkbox" name="living" value="1"' + (p.living ? ' checked' : '') + '> ' + L('Person is still living') + '</label>' +
+			'<div class="famst-full famst-photo-field">' +
+				'<span class="famst-photo-prev">' + (photo ? '<img src="' + esc(photo) + '" alt="">' : SILHOUETTE) + '</span>' +
 				'<input type="hidden" name="photo_id" value="' + (p.photo_id || 0) + '">' +
 				(window.wp && window.wp.media && G.canMedia
-					? '<button type="button" class="fst-btn" data-photo="pick">' + L('Choose photo') + '</button> <button type="button" class="fst-btn" data-photo="remove"' + (photo ? '' : ' hidden') + '>' + L('Remove photo') + '</button>'
-					: '<span class="fst-muted">' + L('Choosing photos requires permission to upload files.') + '</span>') +
+					? '<button type="button" class="famst-btn" data-photo="pick">' + L('Choose photo') + '</button> <button type="button" class="famst-btn" data-photo="remove"' + (photo ? '' : ' hidden') + '>' + L('Remove photo') + '</button>'
+					: '<span class="famst-muted">' + L('Choosing photos requires permission to upload files.') + '</span>') +
 			'</div>' +
-			'<label class="fst-full">' + L('Notes / sources') + '<textarea name="notes" rows="4">' + v('notes') + '</textarea></label>' +
+			'<label class="famst-full">' + L('Notes / sources') + '<textarea name="notes" rows="4">' + v('notes') + '</textarea></label>' +
 			'</div>';
 	};
 
@@ -808,7 +808,7 @@
 		var pick = scope.querySelector('[data-photo="pick"]');
 		var rem = scope.querySelector('[data-photo="remove"]');
 		var input = scope.querySelector('input[name="photo_id"]');
-		var prev = scope.querySelector('.fst-photo-prev');
+		var prev = scope.querySelector('.famst-photo-prev');
 		if (pick) {
 			pick.addEventListener('click', function () {
 				var frame = window.wp.media({ title: __('Select photo'), library: { type: 'image' }, multiple: false, button: { text: __('Use photo') } });
@@ -836,11 +836,11 @@
 		var self = this;
 		var isEdit = opt.mode === 'edit';
 		this.openModal(
-			'<form class="fst-form">' +
+			'<form class="famst-form">' +
 				'<h2>' + L(isEdit ? 'Edit person' : 'Create new person') + '</h2>' +
 				this.personFields(isEdit ? opt.person : null) +
-				'<div class="fst-form-actions"><button type="button" class="fst-btn" data-cancel>' + L('Cancel') + '</button>' +
-				'<button type="submit" class="fst-btn fst-primary">' + L('Save') + '</button></div>' +
+				'<div class="famst-form-actions"><button type="button" class="famst-btn" data-cancel>' + L('Cancel') + '</button>' +
+				'<button type="submit" class="famst-btn famst-primary">' + L('Save') + '</button></div>' +
 			'</form>'
 		);
 		var form = this.$box.querySelector('form');
@@ -899,26 +899,26 @@
 				});
 				var hasSingle = (a.families || []).some(function (f) { return !f.spouse; });
 				if (!hasSingle) opts.push('<option value="0"' + (!a.families || !a.families.length ? ' selected' : '') + '>' + L('other parent unknown') + '</option>');
-				famSelect = '<label class="fst-full fst-famsel">' + L('Second parent') + '<select name="family_id">' + opts.join('') + '</select></label>';
+				famSelect = '<label class="famst-full famst-famsel">' + L('Second parent') + '<select name="family_id">' + opts.join('') + '</select></label>';
 			}
 			var marr = role === 'spouse'
-				? '<div class="fst-grid fst-marr-fields"><label>' + L('Date of marriage') + '<input name="marriage_date" placeholder="' + L('e.g. 5 Jun 1875') + '"></label><label>' + L('Place of marriage') + '<input name="marriage_place"></label></div>'
+				? '<div class="famst-grid famst-marr-fields"><label>' + L('Date of marriage') + '<input name="marriage_date" placeholder="' + L('e.g. 5 Jun 1875') + '"></label><label>' + L('Place of marriage') + '<input name="marriage_place"></label></div>'
 				: '';
 
 			self.openModal(
-				'<form class="fst-form">' +
+				'<form class="famst-form">' +
 					'<h2>' + titles[role] + '</h2>' +
-					'<p class="fst-sub">' + L('for') + ' <strong>' + esc(a.name) + '</strong> ' + esc(a.lifespan ? '(' + a.lifespan + ')' : '') + '</p>' +
-					'<div class="fst-tabs" role="tablist"><button type="button" class="fst-active" data-tab="new">' + L('New person') + '</button><button type="button" data-tab="existing">' + L('Choose existing person') + '</button></div>' +
+					'<p class="famst-sub">' + L('for') + ' <strong>' + esc(a.name) + '</strong> ' + esc(a.lifespan ? '(' + a.lifespan + ')' : '') + '</p>' +
+					'<div class="famst-tabs" role="tablist"><button type="button" class="famst-active" data-tab="new">' + L('New person') + '</button><button type="button" data-tab="existing">' + L('Choose existing person') + '</button></div>' +
 					famSelect +
-					'<div class="fst-tab" data-pane="new">' + self.personFields(null, defaults) + '</div>' +
-					'<div class="fst-tab" data-pane="existing" hidden>' +
-						'<input type="search" class="fst-pick-search" placeholder="' + L('Enter a name …') + '">' +
-						'<div class="fst-pick-list"></div><input type="hidden" name="person_id" value="">' +
+					'<div class="famst-tab" data-pane="new">' + self.personFields(null, defaults) + '</div>' +
+					'<div class="famst-tab" data-pane="existing" hidden>' +
+						'<input type="search" class="famst-pick-search" placeholder="' + L('Enter a name …') + '">' +
+						'<div class="famst-pick-list"></div><input type="hidden" name="person_id" value="">' +
 					'</div>' +
 					marr +
-					'<div class="fst-form-actions"><button type="button" class="fst-btn" data-cancel>' + L('Cancel') + '</button>' +
-					'<button type="submit" class="fst-btn fst-primary">' + L('Add') + '</button></div>' +
+					'<div class="famst-form-actions"><button type="button" class="famst-btn" data-cancel>' + L('Cancel') + '</button>' +
+					'<button type="submit" class="famst-btn famst-primary">' + L('Add') + '</button></div>' +
 				'</form>'
 			);
 
@@ -926,17 +926,17 @@
 			var mode = 'new';
 			self.bindPhoto(form);
 			form.querySelector('[data-cancel]').addEventListener('click', function () { self.closeModal(); });
-			form.querySelector('.fst-tabs').addEventListener('click', function (e) {
+			form.querySelector('.famst-tabs').addEventListener('click', function (e) {
 				var b = e.target.closest('[data-tab]');
 				if (!b) return;
 				mode = b.getAttribute('data-tab');
-				form.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('fst-active', x === b); });
+				form.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('famst-active', x === b); });
 				form.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== mode; });
-				if (mode === 'existing') form.querySelector('.fst-pick-search').focus();
+				if (mode === 'existing') form.querySelector('.famst-pick-search').focus();
 			});
 
-			var pickInput = form.querySelector('.fst-pick-search');
-			var pickList = form.querySelector('.fst-pick-list');
+			var pickInput = form.querySelector('.famst-pick-search');
+			var pickList = form.querySelector('.famst-pick-list');
 			var pickId = form.querySelector('[name="person_id"]');
 			pickInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
 			pickInput.addEventListener('input', debounce(function () {
@@ -944,16 +944,16 @@
 				if (q.length < 2) { pickList.innerHTML = ''; return; }
 				self.api('persons?per_page=15&search=' + encodeURIComponent(q)).then(function (d) {
 					pickList.innerHTML = d.items.filter(function (p) { return p.id !== anchorId; }).map(function (p) {
-						return '<button type="button" data-id="' + p.id + '" class="fst-sex-' + esc(p.sex) + '"><strong>' + esc(p.name) + '</strong><small>' +
+						return '<button type="button" data-id="' + p.id + '" class="famst-sex-' + esc(p.sex) + '"><strong>' + esc(p.name) + '</strong><small>' +
 							esc([p.lifespan, p.birth_place].filter(Boolean).join(' · ')) + ' · ID ' + p.id + '</small></button>';
-					}).join('') || '<div class="fst-noresult">' + L('No matches') + '</div>';
+					}).join('') || '<div class="famst-noresult">' + L('No matches') + '</div>';
 				});
 			}, 250));
 			pickList.addEventListener('click', function (e) {
 				var b = e.target.closest('[data-id]');
 				if (!b) return;
-				pickList.querySelectorAll('.fst-picked').forEach(function (x) { x.classList.remove('fst-picked'); });
-				b.classList.add('fst-picked');
+				pickList.querySelectorAll('.famst-picked').forEach(function (x) { x.classList.remove('famst-picked'); });
+				b.classList.add('famst-picked');
 				pickId.value = b.getAttribute('data-id');
 			});
 
@@ -979,7 +979,7 @@
 					self.toast(done[role]);
 					self.selectedId = anchorId;
 					self.$panel.hidden = false;
-					self.el.classList.add('fst-has-panel');
+					self.el.classList.add('famst-has-panel');
 					self.reload();
 				}).catch(function (err) {
 					btn.disabled = false;
@@ -1005,23 +1005,23 @@
 		this.archiveView = photos.concat(docs);
 		var idx = 0;
 		function grid(list) {
-			return '<div class="fst-agrid">' + list.map(function (m) {
+			return '<div class="famst-agrid">' + list.map(function (m) {
 				var i = idx++;
 				var inner = m.thumb
 					? '<img src="' + esc(m.thumb) + '" alt="' + esc(m.title) + '" loading="lazy">'
-					: '<span class="fst-adoc">' + ICON_DOC + '<b>' + esc(fileExt(m.url)) + '</b></span>';
-				return '<button type="button" class="fst-athumb" data-act="archive-open" data-idx="' + i + '" title="' + esc(m.title) + '">' + inner +
-					(m.doc_type !== 'photo' ? '<span class="fst-alabel">' + esc(m.type_label) + '</span>' : '') + '</button>';
+					: '<span class="famst-adoc">' + ICON_DOC + '<b>' + esc(fileExt(m.url)) + '</b></span>';
+				return '<button type="button" class="famst-athumb" data-act="archive-open" data-idx="' + i + '" title="' + esc(m.title) + '">' + inner +
+					(m.doc_type !== 'photo' ? '<span class="famst-alabel">' + esc(m.type_label) + '</span>' : '') + '</button>';
 			}).join('') + '</div>';
 		}
-		var h = '<section class="fst-archive"><h3>' + L('Archive') + (all.length ? ' <span class="fst-acount">' + all.length + '</span>' : '') + '</h3>';
-		if (!all.length) h += '<p class="fst-muted">' + L('No pictures or documents yet.') + '</p>';
+		var h = '<section class="famst-archive"><h3>' + L('Archive') + (all.length ? ' <span class="famst-acount">' + all.length + '</span>' : '') + '</h3>';
+		if (!all.length) h += '<p class="famst-muted">' + L('No pictures or documents yet.') + '</p>';
 		if (photos.length) h += (docs.length ? '<h4>' + L('Photos') + '</h4>' : '') + grid(photos);
 		if (docs.length) h += '<h4>' + L('Documents') + '</h4>' + grid(docs);
 		if (ed) {
 			h += (window.wp && window.wp.media && G.canMedia)
-				? '<button type="button" class="fst-link-add" data-act="archive-add">+ ' + L('Add pictures / documents') + '</button>'
-				: '<p class="fst-muted">' + L('Adding requires permission to upload files.') + '</p>';
+				? '<button type="button" class="famst-link-add" data-act="archive-add">+ ' + L('Add pictures / documents') + '</button>'
+				: '<p class="famst-muted">' + L('Adding requires permission to upload files.') + '</p>';
 		}
 		return h + '</section>';
 	};
@@ -1062,29 +1062,29 @@
 			var opts = Object.keys(types).map(function (k) {
 				return '<option value="' + esc(k) + '"' + (k === m.doc_type ? ' selected' : '') + '>' + esc(types[k]) + '</option>';
 			}).join('');
-			return '<div class="fst-arow" data-i="' + i + '">' +
-				'<div class="fst-arow-prev">' + (m.thumb ? '<img src="' + esc(m.thumb) + '" alt="">' : '<span class="fst-adoc">' + ICON_DOC + '<b>' + esc(fileExt(m.url)) + '</b></span>') + '</div>' +
-				'<div class="fst-grid">' +
+			return '<div class="famst-arow" data-i="' + i + '">' +
+				'<div class="famst-arow-prev">' + (m.thumb ? '<img src="' + esc(m.thumb) + '" alt="">' : '<span class="famst-adoc">' + ICON_DOC + '<b>' + esc(fileExt(m.url)) + '</b></span>') + '</div>' +
+				'<div class="famst-grid">' +
 					'<label>' + L('Type') + '<select name="doc_type">' + opts + '</select></label>' +
 					'<label>' + L('Date') + '<input name="doc_date" value="' + esc(m.doc_date) + '" placeholder="' + L('e.g. 1923, 4 Jun 1990') + '"></label>' +
-					'<label class="fst-full">' + L('Title') + '<input name="title" value="' + esc(m.own_title != null ? m.own_title : m.title) + '" placeholder="' + esc(m.placeholder || m.title || '') + '"></label>' +
-					'<label class="fst-full">' + L('Description / source') + '<textarea name="description" rows="2" placeholder="' + L('e.g. registry office, no. 123/1990') + '">' + esc(m.description) + '</textarea></label>' +
+					'<label class="famst-full">' + L('Title') + '<input name="title" value="' + esc(m.own_title != null ? m.own_title : m.title) + '" placeholder="' + esc(m.placeholder || m.title || '') + '"></label>' +
+					'<label class="famst-full">' + L('Description / source') + '<textarea name="description" rows="2" placeholder="' + L('e.g. registry office, no. 123/1990') + '">' + esc(m.description) + '</textarea></label>' +
 				'</div></div>';
 		}
 		this.openModal(
-			'<form class="fst-form fst-aform">' +
+			'<form class="famst-form famst-aform">' +
 				'<h2>' + L(existing ? 'Edit archive entry' : 'Add to archive') + '</h2>' +
-				'<p class="fst-sub">' + L('for') + ' <strong>' + esc(person.name) + '</strong>' + (existing ? '' : ' – ' + esc(items.length === 1 ? __('1 file') : fmt('%d files', items.length))) + '</p>' +
+				'<p class="famst-sub">' + L('for') + ' <strong>' + esc(person.name) + '</strong>' + (existing ? '' : ' – ' + esc(items.length === 1 ? __('1 file') : fmt('%d files', items.length))) + '</p>' +
 				items.map(row).join('') +
-				'<div class="fst-form-actions"><button type="button" class="fst-btn" data-cancel>' + L('Cancel') + '</button>' +
-				'<button type="submit" class="fst-btn fst-primary">' + L('Save') + '</button></div>' +
+				'<div class="famst-form-actions"><button type="button" class="famst-btn" data-cancel>' + L('Cancel') + '</button>' +
+				'<button type="submit" class="famst-btn famst-primary">' + L('Save') + '</button></div>' +
 			'</form>'
 		);
 		var form = this.$box.querySelector('form');
 		form.querySelector('[data-cancel]').addEventListener('click', function () { self.closeModal(); });
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
-			var data = Array.prototype.map.call(form.querySelectorAll('.fst-arow'), function (r) {
+			var data = Array.prototype.map.call(form.querySelectorAll('.famst-arow'), function (r) {
 				var m = items[parseInt(r.getAttribute('data-i'), 10)];
 				return {
 					attachment_id: m.attachment_id,
@@ -1125,23 +1125,23 @@
 			}
 		}
 		this.load().then(function () {
-			self.$stage.querySelectorAll('.fst-card[data-id="' + self.person.id + '"]').forEach(function (c) { c.classList.add('fst-selected'); });
+			self.$stage.querySelectorAll('.famst-card[data-id="' + self.person.id + '"]').forEach(function (c) { c.classList.add('famst-selected'); });
 		});
 	};
 
 	App.prototype.openLightbox = function (i) {
 		if (!this.archiveView || !this.archiveView.length) return;
 		this.$lb.hidden = false;
-		document.documentElement.classList.add('fst-noscroll');
-		this.$lb.querySelector('.fst-lb-person').textContent = this.person.name;
+		document.documentElement.classList.add('famst-noscroll');
+		this.$lb.querySelector('.famst-lb-person').textContent = this.person.name;
 		this.showLightbox(i);
-		this.$lb.querySelector('.fst-lb-close').focus();
+		this.$lb.querySelector('.famst-lb-close').focus();
 	};
 
 	App.prototype.closeLightbox = function () {
 		this.$lb.hidden = true;
-		this.$lb.querySelector('.fst-lb-stage').innerHTML = '';
-		document.documentElement.classList.remove('fst-noscroll');
+		this.$lb.querySelector('.famst-lb-stage').innerHTML = '';
+		document.documentElement.classList.remove('famst-noscroll');
 	};
 
 	App.prototype.showLightbox = function (i) {
@@ -1158,38 +1158,38 @@
 		} else if (isPdf) {
 			stage = '<iframe src="' + esc(m.url) + '" title="' + esc(m.title) + '"></iframe>';
 		} else {
-			stage = '<a class="fst-lb-file" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + ICON_DOC + '<span>' + L('Open file') + '</span></a>';
+			stage = '<a class="famst-lb-file" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + ICON_DOC + '<span>' + L('Open file') + '</span></a>';
 		}
-		this.$lb.querySelector('.fst-lb-stage').innerHTML = stage;
-		this.$lb.querySelector('.fst-lb-count').textContent = (i + 1) + ' / ' + list.length;
-		this.$lb.querySelectorAll('.fst-lb-nav').forEach(function (b) { b.hidden = list.length < 2; });
-		this.$lb.querySelector('.fst-lb-caption').innerHTML =
-			'<div class="fst-lb-title">' + esc(m.title) + '</div>' +
-			'<div class="fst-lb-meta"><span class="fst-lb-type">' + esc(m.type_label) + '</span>' + (m.doc_date ? ' · ' + esc(m.doc_date) : '') + '</div>' +
-			(m.description ? '<div class="fst-lb-desc">' + esc(m.description).replace(/\n/g, '<br>') + '</div>' : '');
-		var tools = '<a class="fst-btn" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + L('Open original') + '</a>';
+		this.$lb.querySelector('.famst-lb-stage').innerHTML = stage;
+		this.$lb.querySelector('.famst-lb-count').textContent = (i + 1) + ' / ' + list.length;
+		this.$lb.querySelectorAll('.famst-lb-nav').forEach(function (b) { b.hidden = list.length < 2; });
+		this.$lb.querySelector('.famst-lb-caption').innerHTML =
+			'<div class="famst-lb-title">' + esc(m.title) + '</div>' +
+			'<div class="famst-lb-meta"><span class="famst-lb-type">' + esc(m.type_label) + '</span>' + (m.doc_date ? ' · ' + esc(m.doc_date) : '') + '</div>' +
+			(m.description ? '<div class="famst-lb-desc">' + esc(m.description).replace(/\n/g, '<br>') + '</div>' : '');
+		var tools = '<a class="famst-btn" href="' + esc(m.url) + '" target="_blank" rel="noopener">' + L('Open original') + '</a>';
 		if (ed) {
-			tools += '<button type="button" class="fst-btn" data-lb="edit">' + L('Edit') + '</button>';
-			if (m.is_image && this.person.photo_id !== m.attachment) tools += '<button type="button" class="fst-btn" data-lb="profile">' + L('Use as profile picture') + '</button>';
+			tools += '<button type="button" class="famst-btn" data-lb="edit">' + L('Edit') + '</button>';
+			if (m.is_image && this.person.photo_id !== m.attachment) tools += '<button type="button" class="famst-btn" data-lb="profile">' + L('Use as profile picture') + '</button>';
 			var same = list.filter(function (x) { return (x.doc_type === 'photo') === (m.doc_type === 'photo'); });
 			if (same.length > 1) {
-				tools += '<button type="button" class="fst-btn fst-icon" data-lb="left" title="' + L('Move forward') + '">&larr;</button>' +
-					'<button type="button" class="fst-btn fst-icon" data-lb="right" title="' + L('Move back') + '">&rarr;</button>';
+				tools += '<button type="button" class="famst-btn famst-icon" data-lb="left" title="' + L('Move forward') + '">&larr;</button>' +
+					'<button type="button" class="famst-btn famst-icon" data-lb="right" title="' + L('Move back') + '">&rarr;</button>';
 			}
-			tools += '<button type="button" class="fst-btn fst-danger" data-lb="remove">' + L('Remove') + '</button>';
+			tools += '<button type="button" class="famst-btn famst-danger" data-lb="remove">' + L('Remove') + '</button>';
 		}
-		this.$lb.querySelector('.fst-lb-tools').innerHTML = tools;
-		this.$lb.querySelector('.fst-lb-thumbs').innerHTML = list.length < 2 ? '' : list.map(function (x, k) {
-			return '<button type="button" data-lb="go" data-idx="' + k + '" class="' + (k === i ? 'fst-active' : '') + '" title="' + esc(x.title) + '">' +
-				(x.thumb ? '<img src="' + esc(x.thumb) + '" alt="">' : '<span class="fst-adoc">' + ICON_DOC + '</span>') + '</button>';
+		this.$lb.querySelector('.famst-lb-tools').innerHTML = tools;
+		this.$lb.querySelector('.famst-lb-thumbs').innerHTML = list.length < 2 ? '' : list.map(function (x, k) {
+			return '<button type="button" data-lb="go" data-idx="' + k + '" class="' + (k === i ? 'famst-active' : '') + '" title="' + esc(x.title) + '">' +
+				(x.thumb ? '<img src="' + esc(x.thumb) + '" alt="">' : '<span class="famst-adoc">' + ICON_DOC + '</span>') + '</button>';
 		}).join('');
-		var act = this.$lb.querySelector('.fst-lb-thumbs .fst-active');
+		var act = this.$lb.querySelector('.famst-lb-thumbs .famst-active');
 		if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });
 	};
 
 	App.prototype.onLightboxClick = function (e) {
 		var self = this;
-		if (e.target === this.$lb || e.target.classList.contains('fst-lb-main') || e.target.classList.contains('fst-lb-stage')) return this.closeLightbox();
+		if (e.target === this.$lb || e.target.classList.contains('famst-lb-main') || e.target.classList.contains('famst-lb-stage')) return this.closeLightbox();
 		var b = e.target.closest('[data-lb]');
 		if (!b) return;
 		var a = b.getAttribute('data-lb');
@@ -1227,12 +1227,12 @@
 		(this.person.families || []).forEach(function (f) { if (f.id === familyId) fam = f; });
 		if (!fam) return;
 		this.openModal(
-			'<form class="fst-form"><h2>' + L('Marriage details') + '</h2>' +
-				'<p class="fst-sub">' + esc(this.person.name) + ' &#9901; ' + esc(fam.spouse ? fam.spouse.name : '') + '</p>' +
-				'<div class="fst-grid"><label>' + L('Date of marriage') + '<input name="marriage_date" value="' + esc(fam.marriage_date) + '"></label>' +
+			'<form class="famst-form"><h2>' + L('Marriage details') + '</h2>' +
+				'<p class="famst-sub">' + esc(this.person.name) + ' &#9901; ' + esc(fam.spouse ? fam.spouse.name : '') + '</p>' +
+				'<div class="famst-grid"><label>' + L('Date of marriage') + '<input name="marriage_date" value="' + esc(fam.marriage_date) + '"></label>' +
 				'<label>' + L('Place of marriage') + '<input name="marriage_place" value="' + esc(fam.marriage_place) + '"></label></div>' +
-				'<div class="fst-form-actions"><button type="button" class="fst-btn" data-cancel>' + L('Cancel') + '</button>' +
-				'<button type="submit" class="fst-btn fst-primary">' + L('Save') + '</button></div></form>'
+				'<div class="famst-form-actions"><button type="button" class="famst-btn" data-cancel>' + L('Cancel') + '</button>' +
+				'<button type="submit" class="famst-btn famst-primary">' + L('Save') + '</button></div></form>'
 		);
 		var form = this.$box.querySelector('form');
 		form.querySelector('[data-cancel]').addEventListener('click', function () { self.closeModal(); });
@@ -1254,10 +1254,10 @@
 	/* ------------------------------------------------------------------ */
 
 	function init() {
-		document.querySelectorAll('.fst-root:not(.fst-app)').forEach(function (el) {
+		document.querySelectorAll('.famst-root:not(.famst-app)').forEach(function (el) {
 			var cfg = {};
 			try { cfg = JSON.parse(el.getAttribute('data-config') || '{}'); } catch (e) { cfg = {}; }
-			el._fst = new App(el, cfg);
+			el._famst = new App(el, cfg);
 		});
 	}
 

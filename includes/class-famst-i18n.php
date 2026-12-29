@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class FST_I18n {
+class FAMST_I18n {
 
 	/**
 	 * @return array English text => text in the site language.

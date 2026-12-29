@@ -8,20 +8,21 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$fst_settings = (array) get_option( 'fst_settings', array() );
+$famst_settings = (array) get_option( 'famst_settings', array() );
 
-foreach ( array( 'administrator', 'editor' ) as $fst_role_name ) {
-	$fst_role = get_role( $fst_role_name );
-	if ( $fst_role ) {
-		$fst_role->remove_cap( 'fst_edit_tree' );
+foreach ( array( 'administrator', 'editor' ) as $famst_role_name ) {
+	$famst_role = get_role( $famst_role_name );
+	if ( $famst_role ) {
+		$famst_role->remove_cap( 'famst_edit_tree' );
 	}
 }
 
-if ( ! empty( $fst_settings['delete_on_uninstall'] ) ) {
+if ( ! empty( $famst_settings['delete_on_uninstall'] ) ) {
 	global $wpdb;
-	foreach ( array( 'media', 'children', 'families', 'persons' ) as $fst_table ) {
-		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'fst_' . $fst_table ); // phpcs:ignore
+	foreach ( array( 'media', 'children', 'families', 'persons' ) as $famst_table ) {
+		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'famst_' . $famst_table ); // phpcs:ignore
 	}
-	delete_option( 'fst_settings' );
-	delete_option( 'fst_db_version' );
+	delete_option( 'famst_settings' );
+	delete_option( 'famst_db_version' );
+	delete_option( 'famst_legacy_done' );
 }

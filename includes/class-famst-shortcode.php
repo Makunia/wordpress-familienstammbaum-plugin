@@ -8,11 +8,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class FST_Shortcode {
+class FAMST_Shortcode {
 
 	public static function init() {
 		add_shortcode( 'familienstammbaum', array( __CLASS__, 'render' ) );
-		add_shortcode( 'stammbaum', array( __CLASS__, 'render' ) );
+		// Short German alias, only if no other plugin uses it.
+		if ( ! shortcode_exists( 'stammbaum' ) ) {
+			add_shortcode( 'stammbaum', array( __CLASS__, 'render' ) );
+		}
 	}
 
 	public static function render( $atts ) {
@@ -41,17 +44,17 @@ class FST_Shortcode {
 			'familienstammbaum'
 		);
 
-		if ( ! FST_REST::can_view() ) {
-			return '<div class="fst-notice">' . esc_html__( 'The family tree is only visible to logged-in members.', 'familienstammbaum' ) .
+		if ( ! FAMST_REST::can_view() ) {
+			return '<div class="famst-notice">' . esc_html__( 'The family tree is only visible to logged-in members.', 'familienstammbaum' ) .
 				' <a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">' . esc_html__( 'Log in', 'familienstammbaum' ) . '</a></div>';
 		}
 
-		$editable = (bool) fst_settings( 'frontend_edit' );
+		$editable = (bool) famst_settings( 'frontend_edit' );
 		if ( in_array( strtolower( (string) $a['edit'] ), array( 'no', 'nein', 'false', '0' ), true ) ) {
 			$editable = false;
 		}
 
-		return FST_Assets::render_app(
+		return FAMST_Assets::render_app(
 			array(
 				'root'        => (int) $a['person'],
 				'generations' => (int) $a['generations'],

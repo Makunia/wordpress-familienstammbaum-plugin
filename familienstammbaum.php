@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Familienstammbaum
  * Description:       Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [familienstammbaum] shortcode.
- * Version:           1.4.1
+ * Version:           1.5.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Plugin URI:        https://github.com/Makunia/wordpress-familienstammbaum-plugin
@@ -30,23 +30,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FST_VERSION', '1.4.1' );
-define( 'FST_FILE', __FILE__ );
-define( 'FST_DIR', plugin_dir_path( __FILE__ ) );
-define( 'FST_URL', plugin_dir_url( __FILE__ ) );
+define( 'FAMST_VERSION', '1.5.0' );
+define( 'FAMST_FILE', __FILE__ );
+define( 'FAMST_DIR', plugin_dir_path( __FILE__ ) );
+define( 'FAMST_URL', plugin_dir_url( __FILE__ ) );
 
-require_once FST_DIR . 'includes/class-fst-i18n.php';
-require_once FST_DIR . 'includes/class-fst-db.php';
-require_once FST_DIR . 'includes/class-fst-rest.php';
-require_once FST_DIR . 'includes/class-fst-gedcom.php';
-require_once FST_DIR . 'includes/class-fst-assets.php';
-require_once FST_DIR . 'includes/class-fst-admin.php';
-require_once FST_DIR . 'includes/class-fst-shortcode.php';
+require_once FAMST_DIR . 'includes/class-famst-i18n.php';
+require_once FAMST_DIR . 'includes/class-famst-db.php';
+require_once FAMST_DIR . 'includes/class-famst-rest.php';
+require_once FAMST_DIR . 'includes/class-famst-gedcom.php';
+require_once FAMST_DIR . 'includes/class-famst-assets.php';
+require_once FAMST_DIR . 'includes/class-famst-admin.php';
+require_once FAMST_DIR . 'includes/class-famst-shortcode.php';
 
 /**
  * Standard-Einstellungen.
  */
-function fst_default_settings() {
+function famst_default_settings() {
 	return array(
 		'public_view'         => 1, // Stammbaum für Besucher ohne Anmeldung sichtbar.
 		'hide_living'         => 1, // Lebende Personen für Besucher ohne Berechtigung anonymisieren.
@@ -66,15 +66,15 @@ function fst_default_settings() {
  * @param string|null $key Einzelner Schlüssel oder null für alle.
  * @return mixed
  */
-function fst_settings( $key = null ) {
-	$s = wp_parse_args( (array) get_option( 'fst_settings', array() ), fst_default_settings() );
+function famst_settings( $key = null ) {
+	$s = wp_parse_args( (array) get_option( 'famst_settings', array() ), famst_default_settings() );
 	if ( null === $key ) {
 		return $s;
 	}
 	return isset( $s[ $key ] ) ? $s[ $key ] : null;
 }
 
-register_activation_hook( __FILE__, array( 'FST_DB', 'activate' ) );
+register_activation_hook( __FILE__, array( 'FAMST_DB', 'activate' ) );
 
 add_action(
 	'init',
@@ -89,18 +89,18 @@ add_action(
 add_action(
 	'plugins_loaded',
 	function () {
-		FST_DB::maybe_upgrade();
-		FST_REST::init();
-		FST_Assets::init();
-		FST_Admin::init();
-		FST_Shortcode::init();
+		FAMST_DB::maybe_upgrade();
+		FAMST_REST::init();
+		FAMST_Assets::init();
+		FAMST_Admin::init();
+		FAMST_Shortcode::init();
 	}
 );
 
 add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),
 	function ( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=fst-tree' ) ) . '">' . esc_html__( 'Open family tree', 'familienstammbaum' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=famst-tree' ) ) . '">' . esc_html__( 'Open family tree', 'familienstammbaum' ) . '</a>' );
 		return $links;
 	}
 );

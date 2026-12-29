@@ -25,1046 +25,1046 @@ msgstr "Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und 
 msgid "Open family tree"
 msgstr "Stammbaum öffnen"
 
-#: includes/class-fst-admin.php:22
-#: includes/class-fst-admin.php:62
+#: includes/class-famst-admin.php:22
+#: includes/class-famst-admin.php:62
 msgid "Family Tree"
 msgstr "Stammbaum"
 
-#: includes/class-fst-admin.php:25
-#: includes/class-fst-admin.php:93
+#: includes/class-famst-admin.php:25
+#: includes/class-famst-admin.php:93
 msgid "Persons"
 msgstr "Personen"
 
-#: includes/class-fst-admin.php:26
-#: includes/class-fst-admin.php:166
+#: includes/class-famst-admin.php:26
+#: includes/class-famst-admin.php:166
 msgid "Import / Export"
 msgstr "Import / Export"
 
-#: includes/class-fst-admin.php:27
+#: includes/class-famst-admin.php:27
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/class-fst-admin.php:64
+#: includes/class-famst-admin.php:64
 msgid "Click a person to see details and add relatives. The arrow (›) at the edge takes you to further generations; double-click makes a person the main person. On your site, embed the tree with <code>[familienstammbaum]</code>."
 msgstr "Klicken Sie auf eine Person, um Details zu sehen und Angehörige hinzuzufügen. Mit dem Pfeil (›) am Rand gelangen Sie zu weiteren Generationen; Doppelklick macht eine Person zur Hauptperson. Im Frontend binden Sie den Baum mit <code>[familienstammbaum]</code> ein."
 
-#: includes/class-fst-admin.php:87
-#: includes/class-fst-i18n.php:18
+#: includes/class-famst-admin.php:87
+#: includes/class-famst-i18n.php:18
 msgid "male"
 msgstr "männlich"
 
-#: includes/class-fst-admin.php:88
-#: includes/class-fst-i18n.php:19
+#: includes/class-famst-admin.php:88
+#: includes/class-famst-i18n.php:19
 msgid "female"
 msgstr "weiblich"
 
-#: includes/class-fst-admin.php:89
-#: includes/class-fst-i18n.php:20
+#: includes/class-famst-admin.php:89
+#: includes/class-famst-i18n.php:20
 msgid "unknown"
 msgstr "unbekannt"
 
-#: includes/class-fst-admin.php:94
+#: includes/class-famst-admin.php:94
 msgid "Edit in the tree"
 msgstr "Im Stammbaum bearbeiten"
 
-#: includes/class-fst-admin.php:99
+#: includes/class-famst-admin.php:99
 msgid "Search persons"
 msgstr "Personen suchen"
 
-#: includes/class-fst-admin.php:100
+#: includes/class-famst-admin.php:100
 msgid "Name, year or ID"
 msgstr "Name, Jahr oder ID"
 
-#: includes/class-fst-admin.php:101
+#: includes/class-famst-admin.php:101
 msgid "Search"
 msgstr "Suchen"
 
 #. translators: %d: number of persons.
-#: includes/class-fst-admin.php:104
+#: includes/class-famst-admin.php:104
 msgid "%d person found."
 msgid_plural "%d persons found."
 msgstr[0] "%d Person gefunden."
 msgstr[1] "%d Personen gefunden."
 
-#: includes/class-fst-admin.php:107
+#: includes/class-famst-admin.php:107
 msgid "ID"
 msgstr "ID"
 
-#: includes/class-fst-admin.php:107
+#: includes/class-famst-admin.php:107
 msgid "Name"
 msgstr "Name"
 
-#: includes/class-fst-admin.php:107
-#: includes/class-fst-i18n.php:105
+#: includes/class-famst-admin.php:107
+#: includes/class-famst-i18n.php:105
 msgid "Sex"
 msgstr "Geschlecht"
 
-#: includes/class-fst-admin.php:107
-#: includes/class-fst-i18n.php:79
+#: includes/class-famst-admin.php:107
+#: includes/class-famst-i18n.php:79
 msgid "Birth"
 msgstr "Geburt"
 
-#: includes/class-fst-admin.php:107
-#: includes/class-fst-i18n.php:82
+#: includes/class-famst-admin.php:107
+#: includes/class-famst-i18n.php:82
 msgid "Death"
 msgstr "Tod"
 
-#: includes/class-fst-admin.php:107
+#: includes/class-famst-admin.php:107
 msgid "Actions"
 msgstr "Aktionen"
 
 #. translators: %s: link to the tree editor.
-#: includes/class-fst-admin.php:115
+#: includes/class-famst-admin.php:115
 msgid "No persons yet. Create the first person in the %s or import a GEDCOM file."
 msgstr "Keine Personen vorhanden. Legen Sie die erste Person im %s an oder importieren Sie eine GEDCOM-Datei."
 
-#: includes/class-fst-admin.php:116
+#: includes/class-famst-admin.php:116
 msgid "family tree"
 msgstr "Stammbaum"
 
 #. translators: %s: birth name.
-#: includes/class-fst-admin.php:128
+#: includes/class-famst-admin.php:128
 msgid "née %s"
 msgstr "geb. %s"
 
 #. translators: %s: birth name.
-#: includes/class-fst-admin.php:129
-#: includes/class-fst-i18n.php:85
+#: includes/class-famst-admin.php:129
+#: includes/class-famst-i18n.php:85
 msgid "living"
 msgstr "lebt"
 
 #. translators: %s: place.
-#: includes/class-fst-admin.php:132
-#: includes/class-fst-admin.php:133
+#: includes/class-famst-admin.php:132
+#: includes/class-famst-admin.php:133
 msgid "in %s"
 msgstr "in %s"
 
-#: includes/class-fst-admin.php:135
+#: includes/class-famst-admin.php:135
 msgid "Open in tree"
 msgstr "Im Baum öffnen"
 
-#: includes/class-fst-admin.php:136
+#: includes/class-famst-admin.php:136
 msgid "Really delete this person? All links to them will be removed."
 msgstr "Diese Person wirklich löschen? Alle Verbindungen zu ihr werden entfernt."
 
-#: includes/class-fst-admin.php:136
-#: includes/class-fst-i18n.php:77
+#: includes/class-famst-admin.php:136
+#: includes/class-famst-i18n.php:77
 msgid "Delete"
 msgstr "Löschen"
 
-#: includes/class-fst-admin.php:167
+#: includes/class-famst-admin.php:167
 msgid "GEDCOM is the standard exchange format of genealogy programs (e.g. Ancestry, MyHeritage, Gramps, FamilySearch, Ahnenblatt)."
 msgstr "GEDCOM ist das Standard-Austauschformat für Genealogie-Programme (z. B. Ahnenblatt, Ancestry, MyHeritage, Gramps, FamilySearch)."
 
-#: includes/class-fst-admin.php:170
+#: includes/class-famst-admin.php:170
 msgid "Export"
 msgstr "Export"
 
 #. translators: %d: number of persons.
-#: includes/class-fst-admin.php:171
+#: includes/class-famst-admin.php:171
 msgid "Currently stored: %d person."
 msgid_plural "Currently stored: %d persons."
 msgstr[0] "Aktuell gespeichert: %d Person."
 msgstr[1] "Aktuell gespeichert: %d Personen."
 
-#: includes/class-fst-admin.php:175
+#: includes/class-famst-admin.php:175
 msgid "Download GEDCOM file"
 msgstr "GEDCOM-Datei herunterladen"
 
-#: includes/class-fst-admin.php:180
+#: includes/class-famst-admin.php:180
 msgid "Import"
 msgstr "Import"
 
-#: includes/class-fst-admin.php:185
+#: includes/class-famst-admin.php:185
 msgid "<strong>Delete all</strong> existing family tree data before the import"
 msgstr "Vorhandene Stammbaum-Daten vor dem Import <strong>vollständig löschen</strong>"
 
-#: includes/class-fst-admin.php:186
+#: includes/class-famst-admin.php:186
 msgid "Without this option the persons are added to the existing ones (possible duplicates). Imported are names, sex, birth/baptism, death/burial, occupation, notes, marriages and parent-child links."
 msgstr "Ohne diese Option werden die Personen zusätzlich angelegt (mögliche Dubletten). Importiert werden Namen, Geschlecht, Geburt/Taufe, Tod/Begräbnis, Beruf, Notizen, Ehen und Eltern-Kind-Beziehungen."
 
-#: includes/class-fst-admin.php:187
+#: includes/class-famst-admin.php:187
 msgid "Start import"
 msgstr "Importieren"
 
-#: includes/class-fst-admin.php:225
+#: includes/class-famst-admin.php:225
 msgid "Family Tree – Settings"
 msgstr "Stammbaum – Einstellungen"
 
-#: includes/class-fst-admin.php:230
+#: includes/class-famst-admin.php:230
 msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-#: includes/class-fst-admin.php:231
+#: includes/class-famst-admin.php:231
 msgid "Show the family tree to visitors who are not logged in"
 msgstr "Stammbaum auch für nicht angemeldete Besucher anzeigen"
 
-#: includes/class-fst-admin.php:234
+#: includes/class-famst-admin.php:234
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: includes/class-fst-admin.php:235
+#: includes/class-famst-admin.php:235
 msgid "Anonymize persons marked as “living”"
 msgstr "Als „lebend“ markierte Personen anonymisieren"
 
-#: includes/class-fst-admin.php:236
+#: includes/class-famst-admin.php:236
 msgid "Recommended (GDPR): data and photos of living persons are hidden; without further release only “Living person” is shown."
 msgstr "Empfohlen (DSGVO): Daten und Fotos lebender Personen werden dann ausgeblendet; ohne weitere Freigabe erscheint nur „Lebende Person“."
 
-#: includes/class-fst-admin.php:239
+#: includes/class-famst-admin.php:239
 msgid "Still show living persons with"
 msgstr "Lebende Personen trotzdem zeigen mit"
 
-#: includes/class-fst-admin.php:241
+#: includes/class-famst-admin.php:241
 msgid "Name (given name, surname and birth name)"
 msgstr "Name (Vor-, Nach- und Geburtsname)"
 
-#: includes/class-fst-admin.php:242
-#: includes/class-fst-i18n.php:106
+#: includes/class-famst-admin.php:242
+#: includes/class-famst-i18n.php:106
 msgid "Date of birth"
 msgstr "Geburtsdatum"
 
-#: includes/class-fst-admin.php:243
+#: includes/class-famst-admin.php:243
 msgid "Only applies when anonymization above is on. Place of birth, photo, occupation, notes and marriage data always stay hidden."
 msgstr "Gilt nur, wenn die Anonymisierung oben aktiv ist. Geburtsort, Foto, Beruf, Notizen und Heiratsdaten bleiben immer verborgen."
 
-#: includes/class-fst-admin.php:247
+#: includes/class-famst-admin.php:247
 msgid "Who sees living persons in full?"
 msgstr "Wer sieht lebende Personen vollständig?"
 
-#: includes/class-fst-admin.php:256
+#: includes/class-famst-admin.php:256
 msgid "(always – may edit the family tree)"
 msgstr "(immer – darf den Stammbaum bearbeiten)"
 
-#: includes/class-fst-admin.php:258
+#: includes/class-famst-admin.php:258
 msgid "Everyone else – visitors who are not logged in and logged-in users without a released role – sees living persons only anonymized."
 msgstr "Alle anderen – nicht angemeldete Besucher und angemeldete Benutzer ohne freigegebene Rolle – sehen lebende Personen nur anonymisiert."
 
-#: includes/class-fst-admin.php:264
+#: includes/class-famst-admin.php:264
 msgid "Warning:"
 msgstr "Achtung:"
 
 #. translators: %s: name of the default user role.
-#: includes/class-fst-admin.php:269
+#: includes/class-famst-admin.php:269
 msgid "Anyone can register on this site. New users get the role “%s” – this role should not be released here."
 msgstr "Auf dieser Seite kann sich jeder registrieren. Neue Benutzer erhalten die Rolle „%s“ – diese Rolle sollte hier nicht freigegeben sein."
 
-#: includes/class-fst-admin.php:278
+#: includes/class-famst-admin.php:278
 msgid "Start person (ID)"
 msgstr "Startperson (ID)"
 
-#: includes/class-fst-admin.php:281
+#: includes/class-famst-admin.php:281
 msgid "The person the family tree opens with by default. The ID is shown on every person card."
 msgstr "Person, mit der der Stammbaum standardmäßig geöffnet wird. Die ID steht auf jeder Personenkarte."
 
-#: includes/class-fst-admin.php:284
-#: includes/class-fst-i18n.php:28
+#: includes/class-famst-admin.php:284
+#: includes/class-famst-i18n.php:28
 msgid "Generations"
 msgstr "Generationen"
 
-#: includes/class-fst-admin.php:292
+#: includes/class-famst-admin.php:292
 msgid "Editing on the site"
 msgstr "Bearbeitung im Frontend"
 
-#: includes/class-fst-admin.php:293
+#: includes/class-famst-admin.php:293
 msgid "Authorized users (administrators, editors) may edit the tree directly on the website"
 msgstr "Berechtigte Benutzer (Administratoren, Redakteure) dürfen den Baum direkt auf der Webseite bearbeiten"
 
-#: includes/class-fst-admin.php:296
+#: includes/class-famst-admin.php:296
 msgid "Uninstall"
 msgstr "Deinstallation"
 
-#: includes/class-fst-admin.php:297
+#: includes/class-famst-admin.php:297
 msgid "Permanently remove all family tree data when the plugin is deleted"
 msgstr "Beim Löschen des Plugins alle Stammbaum-Daten unwiderruflich entfernen"
 
-#: includes/class-fst-admin.php:303
+#: includes/class-famst-admin.php:303
 msgid "Embedding with a shortcode"
 msgstr "Einbindung per Shortcode"
 
-#: includes/class-fst-admin.php:304
+#: includes/class-famst-admin.php:304
 msgid "family tree with the start person and default settings"
 msgstr "Stammbaum mit Startperson und Standard-Einstellungen"
 
-#: includes/class-fst-admin.php:307
+#: includes/class-famst-admin.php:307
 msgid "ID of the start person"
 msgstr "ID der Startperson"
 
-#: includes/class-fst-admin.php:308
+#: includes/class-famst-admin.php:308
 msgid "2 to 7"
 msgstr "2 bis 7"
 
-#: includes/class-fst-admin.php:309
+#: includes/class-famst-admin.php:309
 msgid "<code>ancestors</code> (default) or <code>descendants</code>"
 msgstr "<code>ancestors</code> (Standard) oder <code>descendants</code>"
 
-#: includes/class-fst-admin.php:310
+#: includes/class-famst-admin.php:310
 msgid "height of the area, e.g. <code>800px</code> or <code>80vh</code>"
 msgstr "Höhe des Bereichs, z. B. <code>800px</code> oder <code>80vh</code>"
 
-#: includes/class-fst-admin.php:311
+#: includes/class-famst-admin.php:311
 msgid "always turn off editing on this page"
 msgstr "Bearbeitung auf dieser Seite immer ausschalten"
 
-#: includes/class-fst-admin.php:313
+#: includes/class-famst-admin.php:313
 msgid "The German attribute names also work: <code>generationen</code>, <code>ansicht=\"vorfahren|nachkommen\"</code>, <code>hoehe</code>, <code>bearbeiten=\"nein\"</code>."
 msgstr "Die deutschen Attribute funktionieren weiterhin: <code>generationen</code>, <code>ansicht=\"vorfahren|nachkommen\"</code>, <code>hoehe</code>, <code>bearbeiten=\"nein\"</code>."
 
-#: includes/class-fst-admin.php:314
-msgid "Permission to edit: capability <code>fst_edit_tree</code> (given to administrators and editors on activation)."
-msgstr "Berechtigung zum Bearbeiten: Fähigkeit <code>fst_edit_tree</code> (bei Aktivierung an Administratoren und Redakteure vergeben)."
+#: includes/class-famst-admin.php:314
+msgid "Permission to edit: capability <code>famst_edit_tree</code> (given to administrators and editors on activation)."
+msgstr "Berechtigung zum Bearbeiten: Fähigkeit <code>famst_edit_tree</code> (bei Aktivierung an Administratoren und Redakteure vergeben)."
 
-#: includes/class-fst-admin.php:325
-#: includes/class-fst-admin.php:340
-#: includes/class-fst-admin.php:363
+#: includes/class-famst-admin.php:325
+#: includes/class-famst-admin.php:340
+#: includes/class-famst-admin.php:363
 msgid "You are not allowed to do this."
 msgstr "Keine Berechtigung."
 
-#: includes/class-fst-admin.php:346
+#: includes/class-famst-admin.php:346
 msgid "No file uploaded."
 msgstr "Keine Datei hochgeladen."
 
-#: includes/class-fst-admin.php:350
+#: includes/class-famst-admin.php:350
 msgid "The file is too large (max. 50 MB)."
 msgstr "Die Datei ist zu groß (max. 50 MB)."
 
 #. translators: 1: number of persons, 2: number of families.
-#: includes/class-fst-admin.php:357
+#: includes/class-famst-admin.php:357
 msgid "Import finished. Persons: %1$d, families: %2$d."
 msgstr "Import abgeschlossen. Personen: %1$d, Familien: %2$d."
 
-#: includes/class-fst-admin.php:367
-#: includes/class-fst-i18n.php:97
+#: includes/class-famst-admin.php:367
+#: includes/class-famst-i18n.php:97
 msgid "Person deleted."
 msgstr "Person gelöscht."
 
-#: includes/class-fst-assets.php:89
+#: includes/class-famst-assets.php:89
 msgid "The family tree requires JavaScript."
 msgstr "Für den Stammbaum wird JavaScript benötigt."
 
-#: includes/class-fst-db.php:29
-#: includes/class-fst-i18n.php:144
+#: includes/class-famst-db.php:29
+#: includes/class-famst-i18n.php:144
 msgid "Photo"
 msgstr "Foto"
 
-#: includes/class-fst-db.php:30
+#: includes/class-famst-db.php:30
 msgid "Birth certificate"
 msgstr "Geburtsurkunde"
 
-#: includes/class-fst-db.php:31
+#: includes/class-famst-db.php:31
 msgid "Baptism record"
 msgstr "Taufeintrag"
 
-#: includes/class-fst-db.php:32
+#: includes/class-famst-db.php:32
 msgid "Marriage certificate"
 msgstr "Heiratsurkunde"
 
-#: includes/class-fst-db.php:33
+#: includes/class-famst-db.php:33
 msgid "Death certificate"
 msgstr "Sterbeurkunde"
 
-#: includes/class-fst-db.php:34
+#: includes/class-famst-db.php:34
 msgid "Grave / gravestone"
 msgstr "Grab / Grabstein"
 
-#: includes/class-fst-db.php:35
+#: includes/class-famst-db.php:35
 msgid "Census / residence record"
 msgstr "Melde- / Einwohnerunterlage"
 
-#: includes/class-fst-db.php:36
+#: includes/class-famst-db.php:36
 msgid "Military record"
 msgstr "Militärunterlage"
 
-#: includes/class-fst-db.php:37
+#: includes/class-famst-db.php:37
 msgid "Letter / written document"
 msgstr "Brief / Schriftstück"
 
-#: includes/class-fst-db.php:38
-#: includes/class-fst-i18n.php:145
+#: includes/class-famst-db.php:38
+#: includes/class-famst-i18n.php:145
 msgid "Other document"
 msgstr "Sonstiges Dokument"
 
-#: includes/class-fst-db.php:470
+#: includes/class-famst-db.php:534
 msgid "A person cannot be their own parent."
 msgstr "Eine Person kann nicht ihr eigener Elternteil sein."
 
-#: includes/class-fst-db.php:473
+#: includes/class-famst-db.php:537
 msgid "This link would create a loop in the family tree (the person is already a descendant)."
 msgstr "Diese Verbindung würde einen Kreis im Stammbaum erzeugen (die Person ist bereits Nachkomme)."
 
-#: includes/class-fst-db.php:482
-#: includes/class-fst-db.php:577
+#: includes/class-famst-db.php:546
+#: includes/class-famst-db.php:641
 msgid "This link already exists."
 msgstr "Diese Verbindung besteht bereits."
 
-#: includes/class-fst-db.php:485
+#: includes/class-famst-db.php:549
 msgid "This person already has a mother. Please remove the parent link first."
 msgstr "Für diese Person ist bereits eine Mutter eingetragen. Bitte zuerst die Eltern-Verbindung lösen."
 
-#: includes/class-fst-db.php:485
+#: includes/class-famst-db.php:549
 msgid "This person already has a father. Please remove the parent link first."
 msgstr "Für diese Person ist bereits ein Vater eingetragen. Bitte zuerst die Eltern-Verbindung lösen."
 
-#: includes/class-fst-db.php:516
+#: includes/class-famst-db.php:580
 msgid "A person cannot be married to themselves."
 msgstr "Eine Person kann nicht mit sich selbst verheiratet sein."
 
-#: includes/class-fst-db.php:521
+#: includes/class-famst-db.php:585
 msgid "These persons are already linked as a couple."
 msgstr "Diese Personen sind bereits als Paar verbunden."
 
-#: includes/class-fst-db.php:526
-#: includes/class-fst-rest.php:352
-#: includes/class-fst-rest.php:412
-#: includes/class-fst-rest.php:448
-#: includes/class-fst-rest.php:481
-#: includes/class-fst-rest.php:494
-#: includes/class-fst-rest.php:506
-#: includes/class-fst-rest.php:656
+#: includes/class-famst-db.php:590
+#: includes/class-famst-rest.php:352
+#: includes/class-famst-rest.php:412
+#: includes/class-famst-rest.php:448
+#: includes/class-famst-rest.php:481
+#: includes/class-famst-rest.php:494
+#: includes/class-famst-rest.php:506
+#: includes/class-famst-rest.php:656
 msgid "Person not found."
 msgstr "Person nicht gefunden."
 
-#: includes/class-fst-db.php:560
+#: includes/class-famst-db.php:624
 msgid "A person cannot be their own child."
 msgstr "Eine Person kann nicht ihr eigenes Kind sein."
 
-#: includes/class-fst-db.php:563
+#: includes/class-famst-db.php:627
 msgid "This link would create a loop in the family tree (the person is already an ancestor)."
 msgstr "Diese Verbindung würde einen Kreis im Stammbaum erzeugen (die Person ist bereits Vorfahre)."
 
-#: includes/class-fst-db.php:569
+#: includes/class-famst-db.php:633
 msgid "Invalid family."
 msgstr "Ungültige Familie."
 
-#: includes/class-fst-db.php:580
+#: includes/class-famst-db.php:644
 msgid "This person already has parents. Please remove the parent link first, or add the missing parent directly on that person."
 msgstr "Diese Person hat bereits Eltern. Bitte zuerst die Eltern-Verbindung lösen oder den fehlenden Elternteil direkt bei der Person ergänzen."
 
-#: includes/class-fst-db.php:644
-#: includes/class-fst-db.php:654
+#: includes/class-famst-db.php:708
+#: includes/class-famst-db.php:718
 msgid "There is no parent link."
 msgstr "Keine Eltern-Verbindung vorhanden."
 
-#: includes/class-fst-db.php:688
+#: includes/class-famst-db.php:752
 msgid "There is no partnership."
 msgstr "Keine Partnerschaft vorhanden."
 
-#: includes/class-fst-db.php:758
+#: includes/class-famst-db.php:822
 msgid "The file was not found in the media library."
 msgstr "Die Datei wurde in der Mediathek nicht gefunden."
 
 #. translators: 1: earliest date, 2: latest date.
-#: includes/class-fst-gedcom.php:78
+#: includes/class-famst-gedcom.php:78
 msgid "between %1$s and %2$s"
 msgstr "zwischen %1$s und %2$s"
 
 #. translators: %s: date.
-#: includes/class-fst-gedcom.php:85
+#: includes/class-famst-gedcom.php:85
 msgid "about %s"
 msgstr "um %s"
 
 #. translators: %s: date.
-#: includes/class-fst-gedcom.php:88
+#: includes/class-famst-gedcom.php:88
 msgid "before %s"
 msgstr "vor %s"
 
 #. translators: %s: date.
-#: includes/class-fst-gedcom.php:91
+#: includes/class-famst-gedcom.php:91
 msgid "after %s"
 msgstr "nach %s"
 
-#: includes/class-fst-gedcom.php:374
+#: includes/class-famst-gedcom.php:374
 msgid "The file does not seem to be a valid GEDCOM file."
 msgstr "Die Datei scheint keine gültige GEDCOM-Datei zu sein."
 
 #. translators: %s: baptism date.
-#: includes/class-fst-gedcom.php:435
+#: includes/class-famst-gedcom.php:435
 msgid "baptized %s"
 msgstr "getauft %s"
 
 #. translators: %s: burial date.
-#: includes/class-fst-gedcom.php:439
+#: includes/class-famst-gedcom.php:439
 msgid "buried %s"
 msgstr "begraben %s"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:22
+#: includes/class-famst-i18n.php:22
 msgid "Error %d"
 msgstr "Fehler %d"
 
-#: includes/class-fst-i18n.php:23
+#: includes/class-famst-i18n.php:23
 msgid "Search person …"
 msgstr "Person suchen …"
 
-#: includes/class-fst-i18n.php:24
+#: includes/class-famst-i18n.php:24
 msgid "Search person"
 msgstr "Person suchen"
 
-#: includes/class-fst-i18n.php:25
+#: includes/class-famst-i18n.php:25
 msgid "View"
 msgstr "Ansicht"
 
-#: includes/class-fst-i18n.php:26
+#: includes/class-famst-i18n.php:26
 msgid "Ancestors"
 msgstr "Vorfahren"
 
-#: includes/class-fst-i18n.php:27
+#: includes/class-famst-i18n.php:27
 msgid "Descendants"
 msgstr "Nachkommen"
 
-#: includes/class-fst-i18n.php:29
+#: includes/class-famst-i18n.php:29
 msgid "Back to the previous person"
 msgstr "Zurück zur vorherigen Person"
 
-#: includes/class-fst-i18n.php:30
+#: includes/class-famst-i18n.php:30
 msgid "Back"
 msgstr "Zurück"
 
-#: includes/class-fst-i18n.php:31
+#: includes/class-famst-i18n.php:31
 msgid "Zoom out"
 msgstr "Verkleinern"
 
-#: includes/class-fst-i18n.php:32
+#: includes/class-famst-i18n.php:32
 msgid "Zoom in"
 msgstr "Vergrößern"
 
-#: includes/class-fst-i18n.php:33
+#: includes/class-famst-i18n.php:33
 msgid "Center on main person"
 msgstr "Auf Hauptperson zentrieren"
 
-#: includes/class-fst-i18n.php:34
+#: includes/class-famst-i18n.php:34
 msgid "New person"
 msgstr "Neue Person"
 
-#: includes/class-fst-i18n.php:35
+#: includes/class-famst-i18n.php:35
 msgid "Archive"
 msgstr "Archiv"
 
-#: includes/class-fst-i18n.php:36
+#: includes/class-famst-i18n.php:36
 msgid "Close (Esc)"
 msgstr "Schließen (Esc)"
 
-#: includes/class-fst-i18n.php:37
+#: includes/class-famst-i18n.php:37
 msgid "Previous (←)"
 msgstr "Vorheriges (←)"
 
-#: includes/class-fst-i18n.php:38
+#: includes/class-famst-i18n.php:38
 msgid "Next (→)"
 msgstr "Nächstes (→)"
 
-#: includes/class-fst-i18n.php:39
+#: includes/class-famst-i18n.php:39
 msgid "No persons in the family tree yet"
 msgstr "Noch keine Personen im Stammbaum"
 
-#: includes/class-fst-i18n.php:40
+#: includes/class-famst-i18n.php:40
 msgid "Start with yourself or the person you know most about. Then add parents, spouses and children right in the tree."
 msgstr "Beginnen Sie mit sich selbst oder einer Person, über die Sie am meisten wissen. Danach fügen Sie Eltern, Ehepartner und Kinder direkt im Baum hinzu."
 
-#: includes/class-fst-i18n.php:41
+#: includes/class-famst-i18n.php:41
 msgid "Create first person"
 msgstr "Erste Person anlegen"
 
-#: includes/class-fst-i18n.php:42
+#: includes/class-famst-i18n.php:42
 msgid "No data has been published yet."
 msgstr "Es wurden noch keine Daten veröffentlicht."
 
-#: includes/class-fst-i18n.php:43
+#: includes/class-famst-i18n.php:43
 msgid "1 archive entry"
 msgstr "1 Archiv-Eintrag"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:45
+#: includes/class-famst-i18n.php:45
 msgid "%d archive entries"
 msgstr "%d Archiv-Einträge"
 
-#: includes/class-fst-i18n.php:46
+#: includes/class-famst-i18n.php:46
 msgid "Add father"
 msgstr "Vater hinzufügen"
 
-#: includes/class-fst-i18n.php:47
+#: includes/class-famst-i18n.php:47
 msgid "Add mother"
 msgstr "Mutter hinzufügen"
 
-#: includes/class-fst-i18n.php:48
+#: includes/class-famst-i18n.php:48
 msgid "Add child"
 msgstr "Kind hinzufügen"
 
-#: includes/class-fst-i18n.php:49
+#: includes/class-famst-i18n.php:49
 msgid "Add spouse"
 msgstr "Ehepartner hinzufügen"
 
-#: includes/class-fst-i18n.php:50
+#: includes/class-famst-i18n.php:50
 msgid "Show more ancestors"
 msgstr "Weitere Vorfahren anzeigen"
 
-#: includes/class-fst-i18n.php:51
+#: includes/class-famst-i18n.php:51
 msgid "Children"
 msgstr "Kinder"
 
-#: includes/class-fst-i18n.php:52
+#: includes/class-famst-i18n.php:52
 msgid "Main person"
 msgstr "Hauptperson"
 
-#: includes/class-fst-i18n.php:53
+#: includes/class-famst-i18n.php:53
 msgid "Parents"
 msgstr "Eltern"
 
-#: includes/class-fst-i18n.php:54
+#: includes/class-famst-i18n.php:54
 msgid "Grandparents"
 msgstr "Großeltern"
 
-#: includes/class-fst-i18n.php:55
+#: includes/class-famst-i18n.php:55
 msgid "Great-grandparents"
 msgstr "Urgroßeltern"
 
-#: includes/class-fst-i18n.php:56
+#: includes/class-famst-i18n.php:56
 msgid "2nd great-grandparents"
 msgstr "Ururgroßeltern"
 
-#: includes/class-fst-i18n.php:57
+#: includes/class-famst-i18n.php:57
 msgid "3rd great-grandparents"
 msgstr "3. Urgroßeltern"
 
-#: includes/class-fst-i18n.php:58
+#: includes/class-famst-i18n.php:58
 msgid "4th great-grandparents"
 msgstr "4. Urgroßeltern"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:60
+#: includes/class-famst-i18n.php:60
 msgid "Generation %d"
 msgstr "%d. Generation"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:62
+#: includes/class-famst-i18n.php:62
 msgid "with %s"
 msgstr "mit %s"
 
-#: includes/class-fst-i18n.php:63
+#: includes/class-famst-i18n.php:63
 msgid "other parent unknown"
 msgstr "anderer Elternteil unbekannt"
 
-#: includes/class-fst-i18n.php:64
+#: includes/class-famst-i18n.php:64
 msgid "1 child – show more"
 msgstr "1 Kind – weiter anzeigen"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:66
+#: includes/class-famst-i18n.php:66
 msgid "%d children – show more"
 msgstr "%d Kinder – weiter anzeigen"
 
-#: includes/class-fst-i18n.php:67
+#: includes/class-famst-i18n.php:67
 msgid "No matches"
 msgstr "Keine Treffer"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:69
+#: includes/class-famst-i18n.php:69
 msgid "%d more – refine your search"
 msgstr "%d weitere – Suche verfeinern"
 
-#: includes/class-fst-i18n.php:70
+#: includes/class-famst-i18n.php:70
 msgid "Loading …"
 msgstr "Lade …"
 
-#: includes/class-fst-i18n.php:71
+#: includes/class-famst-i18n.php:71
 msgid "Remove link"
 msgstr "Verbindung lösen"
 
-#: includes/class-fst-i18n.php:72
+#: includes/class-famst-i18n.php:72
 msgid "Close"
 msgstr "Schließen"
 
-#: includes/class-fst-i18n.php:73
+#: includes/class-famst-i18n.php:73
 msgid "(no name)"
 msgstr "(ohne Namen)"
 
-#: includes/class-fst-i18n.php:74
+#: includes/class-famst-i18n.php:74
 msgid "This person's tree"
 msgstr "Stammbaum dieser Person"
 
-#: includes/class-fst-i18n.php:75
+#: includes/class-famst-i18n.php:75
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: includes/class-fst-i18n.php:76
+#: includes/class-famst-i18n.php:76
 msgid "edit"
 msgstr "bearbeiten"
 
-#: includes/class-fst-i18n.php:78
+#: includes/class-famst-i18n.php:78
 msgid "Birth name"
 msgstr "Geburtsname"
 
-#: includes/class-fst-i18n.php:80
+#: includes/class-famst-i18n.php:80
 msgid "Life events"
 msgstr "Lebensdaten"
 
-#: includes/class-fst-i18n.php:81
+#: includes/class-famst-i18n.php:81
 msgid "Further details of living persons are only visible to logged-in members."
 msgstr "Weitere Angaben zu lebenden Personen sind nur für angemeldete Mitglieder sichtbar."
 
-#: includes/class-fst-i18n.php:83
+#: includes/class-famst-i18n.php:83
 msgid "Occupation"
 msgstr "Beruf"
 
-#: includes/class-fst-i18n.php:84
+#: includes/class-famst-i18n.php:84
 msgid "Status"
 msgstr "Status"
 
-#: includes/class-fst-i18n.php:86
+#: includes/class-famst-i18n.php:86
 msgid "No details."
 msgstr "Keine Angaben."
 
-#: includes/class-fst-i18n.php:87
+#: includes/class-famst-i18n.php:87
 msgid "No parents recorded."
 msgstr "Keine Eltern erfasst."
 
-#: includes/class-fst-i18n.php:88
+#: includes/class-famst-i18n.php:88
 msgid "Spouses and children"
 msgstr "Ehepartner und Kinder"
 
-#: includes/class-fst-i18n.php:89
+#: includes/class-famst-i18n.php:89
 msgid "None recorded."
 msgstr "Keine erfasst."
 
-#: includes/class-fst-i18n.php:90
+#: includes/class-famst-i18n.php:90
 msgid "Other parent unknown"
 msgstr "Anderer Elternteil unbekannt"
 
-#: includes/class-fst-i18n.php:91
+#: includes/class-famst-i18n.php:91
 msgid "Marriage:"
 msgstr "Heirat:"
 
-#: includes/class-fst-i18n.php:92
+#: includes/class-famst-i18n.php:92
 msgid "Marriage details unknown"
 msgstr "Heiratsdaten unbekannt"
 
-#: includes/class-fst-i18n.php:93
+#: includes/class-famst-i18n.php:93
 msgid "Siblings"
 msgstr "Geschwister"
 
-#: includes/class-fst-i18n.php:94
+#: includes/class-famst-i18n.php:94
 msgid "Notes"
 msgstr "Notizen"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:96
+#: includes/class-famst-i18n.php:96
 msgid "Really delete “%s”? All links to this person will be removed. This cannot be undone."
 msgstr "„%s“ wirklich löschen? Alle Verbindungen zu dieser Person werden entfernt. Dies kann nicht rückgängig gemacht werden."
 
-#: includes/class-fst-i18n.php:98
+#: includes/class-famst-i18n.php:98
 msgid "Remove the link to this parent? The persons themselves are kept."
 msgstr "Verbindung zu diesem Elternteil lösen? Die Personen selbst bleiben erhalten."
 
-#: includes/class-fst-i18n.php:99
+#: includes/class-famst-i18n.php:99
 msgid "Remove this partnership? Shared children stay linked to the other parent."
 msgstr "Partnerschaft lösen? Gemeinsame Kinder bleiben dem anderen Elternteil zugeordnet."
 
-#: includes/class-fst-i18n.php:100
+#: includes/class-famst-i18n.php:100
 msgid "Remove the link to this child? The persons themselves are kept."
 msgstr "Verbindung zu diesem Kind lösen? Die Personen selbst bleiben erhalten."
 
-#: includes/class-fst-i18n.php:101
+#: includes/class-famst-i18n.php:101
 msgid "Link removed."
 msgstr "Verbindung gelöst."
 
-#: includes/class-fst-i18n.php:102
+#: includes/class-famst-i18n.php:102
 msgid "Given name(s)"
 msgstr "Vorname(n)"
 
-#: includes/class-fst-i18n.php:103
+#: includes/class-famst-i18n.php:103
 msgid "Surname"
 msgstr "Nachname"
 
-#: includes/class-fst-i18n.php:104
+#: includes/class-famst-i18n.php:104
 msgid "if different"
 msgstr "falls abweichend"
 
-#: includes/class-fst-i18n.php:107
+#: includes/class-famst-i18n.php:107
 msgid "e.g. 12 Mar 1850, about 1850"
 msgstr "z.B. 12.03.1850, um 1850"
 
-#: includes/class-fst-i18n.php:108
+#: includes/class-famst-i18n.php:108
 msgid "Place of birth"
 msgstr "Geburtsort"
 
-#: includes/class-fst-i18n.php:109
+#: includes/class-famst-i18n.php:109
 msgid "Date of death"
 msgstr "Sterbedatum"
 
-#: includes/class-fst-i18n.php:110
+#: includes/class-famst-i18n.php:110
 msgid "e.g. Apr 1920, before 1930"
 msgstr "z.B. 04.1920, vor 1930"
 
-#: includes/class-fst-i18n.php:111
+#: includes/class-famst-i18n.php:111
 msgid "Place of death"
 msgstr "Sterbeort"
 
-#: includes/class-fst-i18n.php:112
+#: includes/class-famst-i18n.php:112
 msgid "Person is still living"
 msgstr "Person lebt noch"
 
-#: includes/class-fst-i18n.php:113
+#: includes/class-famst-i18n.php:113
 msgid "Choose photo"
 msgstr "Foto wählen"
 
-#: includes/class-fst-i18n.php:114
+#: includes/class-famst-i18n.php:114
 msgid "Remove photo"
 msgstr "Foto entfernen"
 
-#: includes/class-fst-i18n.php:115
+#: includes/class-famst-i18n.php:115
 msgid "Choosing photos requires permission to upload files."
 msgstr "Fotos können nur mit Berechtigung zum Hochladen gewählt werden."
 
-#: includes/class-fst-i18n.php:116
+#: includes/class-famst-i18n.php:116
 msgid "Notes / sources"
 msgstr "Notizen / Quellen"
 
-#: includes/class-fst-i18n.php:117
+#: includes/class-famst-i18n.php:117
 msgid "Select photo"
 msgstr "Foto auswählen"
 
-#: includes/class-fst-i18n.php:118
+#: includes/class-famst-i18n.php:118
 msgid "Use photo"
 msgstr "Foto übernehmen"
 
-#: includes/class-fst-i18n.php:119
+#: includes/class-famst-i18n.php:119
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: includes/class-fst-i18n.php:120
+#: includes/class-famst-i18n.php:120
 msgid "Save"
 msgstr "Speichern"
 
-#: includes/class-fst-i18n.php:121
+#: includes/class-famst-i18n.php:121
 msgid "Saved."
 msgstr "Gespeichert."
 
-#: includes/class-fst-i18n.php:122
+#: includes/class-famst-i18n.php:122
 msgid "Person created."
 msgstr "Person angelegt."
 
-#: includes/class-fst-i18n.php:123
+#: includes/class-famst-i18n.php:123
 msgid "Father added."
 msgstr "Vater hinzugefügt."
 
-#: includes/class-fst-i18n.php:124
+#: includes/class-famst-i18n.php:124
 msgid "Mother added."
 msgstr "Mutter hinzugefügt."
 
-#: includes/class-fst-i18n.php:125
+#: includes/class-famst-i18n.php:125
 msgid "Spouse added."
 msgstr "Ehepartner hinzugefügt."
 
-#: includes/class-fst-i18n.php:126
+#: includes/class-famst-i18n.php:126
 msgid "Child added."
 msgstr "Kind hinzugefügt."
 
-#: includes/class-fst-i18n.php:127
+#: includes/class-famst-i18n.php:127
 msgid "Second parent"
 msgstr "Zweiter Elternteil"
 
-#: includes/class-fst-i18n.php:128
+#: includes/class-famst-i18n.php:128
 msgid "Date of marriage"
 msgstr "Heiratsdatum"
 
-#: includes/class-fst-i18n.php:129
+#: includes/class-famst-i18n.php:129
 msgid "e.g. 5 Jun 1875"
 msgstr "z.B. 05.06.1875"
 
-#: includes/class-fst-i18n.php:130
+#: includes/class-famst-i18n.php:130
 msgid "Place of marriage"
 msgstr "Heiratsort"
 
-#: includes/class-fst-i18n.php:131
+#: includes/class-famst-i18n.php:131
 msgid "for"
 msgstr "für"
 
-#: includes/class-fst-i18n.php:132
+#: includes/class-famst-i18n.php:132
 msgid "Choose existing person"
 msgstr "Vorhandene Person wählen"
 
-#: includes/class-fst-i18n.php:133
+#: includes/class-famst-i18n.php:133
 msgid "Enter a name …"
 msgstr "Name eingeben …"
 
-#: includes/class-fst-i18n.php:134
+#: includes/class-famst-i18n.php:134
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: includes/class-fst-i18n.php:135
+#: includes/class-famst-i18n.php:135
 msgid "Please choose a person from the list."
 msgstr "Bitte eine Person aus der Liste wählen."
 
-#: includes/class-fst-i18n.php:136
+#: includes/class-famst-i18n.php:136
 msgid "FILE"
 msgstr "DATEI"
 
-#: includes/class-fst-i18n.php:137
+#: includes/class-famst-i18n.php:137
 msgid "No pictures or documents yet."
 msgstr "Noch keine Bilder oder Dokumente."
 
-#: includes/class-fst-i18n.php:138
+#: includes/class-famst-i18n.php:138
 msgid "Photos"
 msgstr "Fotos"
 
-#: includes/class-fst-i18n.php:139
+#: includes/class-famst-i18n.php:139
 msgid "Documents"
 msgstr "Dokumente"
 
-#: includes/class-fst-i18n.php:140
+#: includes/class-famst-i18n.php:140
 msgid "Add pictures / documents"
 msgstr "Bilder / Dokumente hinzufügen"
 
-#: includes/class-fst-i18n.php:141
+#: includes/class-famst-i18n.php:141
 msgid "Adding requires permission to upload files."
 msgstr "Zum Hinzufügen wird die Berechtigung zum Hochladen von Dateien benötigt."
 
-#: includes/class-fst-i18n.php:142
+#: includes/class-famst-i18n.php:142
 msgid "Add pictures and documents to the archive"
 msgstr "Bilder und Dokumente zum Archiv hinzufügen"
 
-#: includes/class-fst-i18n.php:143
+#: includes/class-famst-i18n.php:143
 msgid "Add to archive"
 msgstr "Zum Archiv hinzufügen"
 
-#: includes/class-fst-i18n.php:146
+#: includes/class-famst-i18n.php:146
 msgid "Type"
 msgstr "Art"
 
-#: includes/class-fst-i18n.php:147
+#: includes/class-famst-i18n.php:147
 msgid "Date"
 msgstr "Datum"
 
-#: includes/class-fst-i18n.php:148
+#: includes/class-famst-i18n.php:148
 msgid "e.g. 1923, 4 Jun 1990"
 msgstr "z.B. 1923, 04.06.1990"
 
-#: includes/class-fst-i18n.php:149
+#: includes/class-famst-i18n.php:149
 msgid "Title"
 msgstr "Titel"
 
-#: includes/class-fst-i18n.php:150
+#: includes/class-famst-i18n.php:150
 msgid "Description / source"
 msgstr "Beschreibung / Quelle"
 
-#: includes/class-fst-i18n.php:151
+#: includes/class-famst-i18n.php:151
 msgid "e.g. registry office, no. 123/1990"
 msgstr "z.B. Standesamt Görlitz, Nr. 123/1990"
 
-#: includes/class-fst-i18n.php:152
+#: includes/class-famst-i18n.php:152
 msgid "1 file"
 msgstr "1 Datei"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:154
+#: includes/class-famst-i18n.php:154
 msgid "%d files"
 msgstr "%d Dateien"
 
-#: includes/class-fst-i18n.php:155
+#: includes/class-famst-i18n.php:155
 msgid "Added to the archive."
 msgstr "Zum Archiv hinzugefügt."
 
-#: includes/class-fst-i18n.php:156
+#: includes/class-famst-i18n.php:156
 msgid "Open file"
 msgstr "Datei öffnen"
 
-#: includes/class-fst-i18n.php:157
+#: includes/class-famst-i18n.php:157
 msgid "Open original"
 msgstr "Original öffnen"
 
-#: includes/class-fst-i18n.php:158
+#: includes/class-famst-i18n.php:158
 msgid "Use as profile picture"
 msgstr "Als Profilbild"
 
-#: includes/class-fst-i18n.php:159
+#: includes/class-famst-i18n.php:159
 msgid "Move forward"
 msgstr "Nach vorne verschieben"
 
-#: includes/class-fst-i18n.php:160
+#: includes/class-famst-i18n.php:160
 msgid "Move back"
 msgstr "Nach hinten verschieben"
 
-#: includes/class-fst-i18n.php:161
+#: includes/class-famst-i18n.php:161
 msgid "Remove"
 msgstr "Entfernen"
 
 #. translators: placeholders are numbers or names filled in by the app.
-#: includes/class-fst-i18n.php:163
+#: includes/class-famst-i18n.php:163
 msgid "Remove “%s” from this person's archive? The file itself stays in the media library."
 msgstr "„%s“ aus dem Archiv dieser Person entfernen? Die Datei selbst bleibt in der Mediathek erhalten."
 
-#: includes/class-fst-i18n.php:164
+#: includes/class-famst-i18n.php:164
 msgid "Removed from the archive."
 msgstr "Aus dem Archiv entfernt."
 
-#: includes/class-fst-i18n.php:165
+#: includes/class-famst-i18n.php:165
 msgid "Profile picture changed."
 msgstr "Profilbild geändert."
 
-#: includes/class-fst-i18n.php:166
+#: includes/class-famst-i18n.php:166
 msgid "Marriage details"
 msgstr "Heiratsdaten"
 
-#: includes/class-fst-i18n.php:167
+#: includes/class-famst-i18n.php:167
 msgid "Edit person"
 msgstr "Person bearbeiten"
 
-#: includes/class-fst-i18n.php:168
+#: includes/class-famst-i18n.php:168
 msgid "Create new person"
 msgstr "Neue Person anlegen"
 
-#: includes/class-fst-i18n.php:169
+#: includes/class-famst-i18n.php:169
 msgid "Edit archive entry"
 msgstr "Archiv-Eintrag bearbeiten"
 
-#: includes/class-fst-rest.php:205
-#: includes/class-fst-rest.php:242
+#: includes/class-famst-rest.php:205
+#: includes/class-famst-rest.php:242
 msgid "Living"
 msgstr "Lebend"
 
-#: includes/class-fst-rest.php:208
+#: includes/class-famst-rest.php:208
 msgid "Deceased"
 msgstr "Verstorben"
 
-#: includes/class-fst-rest.php:236
-#: includes/class-fst-rest.php:239
+#: includes/class-famst-rest.php:236
+#: includes/class-famst-rest.php:239
 msgid "Living person"
 msgstr "Lebende Person"
 
-#: includes/class-fst-rest.php:461
+#: includes/class-famst-rest.php:461
 msgid "Please enter at least a given name or a surname."
 msgstr "Bitte mindestens Vor- oder Nachnamen angeben."
 
-#: includes/class-fst-rest.php:473
-#: includes/class-fst-rest.php:528
+#: includes/class-famst-rest.php:473
+#: includes/class-famst-rest.php:528
 msgid "The person could not be saved."
 msgstr "Person konnte nicht gespeichert werden."
 
-#: includes/class-fst-rest.php:511
-#: includes/class-fst-rest.php:588
+#: includes/class-famst-rest.php:511
+#: includes/class-famst-rest.php:588
 msgid "Unknown relationship type."
 msgstr "Unbekannte Beziehungsart."
 
-#: includes/class-fst-rest.php:518
+#: includes/class-famst-rest.php:518
 msgid "The selected person was not found."
 msgstr "Ausgewählte Person nicht gefunden."
 
-#: includes/class-fst-rest.php:600
+#: includes/class-famst-rest.php:600
 msgid "Family not found."
 msgstr "Familie nicht gefunden."
 
-#: includes/class-fst-rest.php:661
+#: includes/class-famst-rest.php:661
 msgid "No files selected."
 msgstr "Keine Dateien ausgewählt."
 
-#: includes/class-fst-rest.php:681
-#: includes/class-fst-rest.php:694
+#: includes/class-famst-rest.php:681
+#: includes/class-famst-rest.php:694
 msgid "Archive entry not found."
 msgstr "Archiv-Eintrag nicht gefunden."
 
-#: includes/class-fst-shortcode.php:45
+#: includes/class-famst-shortcode.php:48
 msgid "The family tree is only visible to logged-in members."
 msgstr "Der Stammbaum ist nur für angemeldete Mitglieder sichtbar."
 
-#: includes/class-fst-shortcode.php:46
+#: includes/class-famst-shortcode.php:49
 msgid "Log in"
 msgstr "Anmelden"
