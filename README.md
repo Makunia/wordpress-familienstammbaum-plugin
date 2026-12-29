@@ -1,6 +1,8 @@
-# Familienstammbaum – Family Tree for WordPress
+# Sippora – Genealogy Tree for WordPress
 
 **English** · [Deutsch](#deutsch)
+
+*Formerly “Familienstammbaum”.*
 
 > The official, free original of this plugin is only available here: https://github.com/Makunia/wordpress-familienstammbaum-plugin
 
@@ -31,14 +33,16 @@ The plugin speaks **English** and **German**. It follows the site language set i
 1. On GitHub choose **Code → Download ZIP**.
 2. In WordPress admin: **Plugins → Add New → Upload Plugin**, choose the ZIP file, install and activate.
 3. In the **Family Tree** menu create the first person, or import a GEDCOM file under **Family Tree → Import / Export**.
-4. Create a page and add the shortcode: `[familienstammbaum]`
+4. Create a page and add the shortcode: `[sippora]`
 
 To update, repeat these steps and confirm “Replace current with uploaded”. Your family tree data is kept.
+
+**Switching from “Familienstammbaum” (up to version 1.5.1):** the plugin has a new name and folder, so WordPress treats it as a new plugin. Deactivate and delete the old plugin – make sure “remove all data” is *not* turned on in its settings – then install and activate Sippora. All persons, archives and settings are back afterwards.
 
 ## Shortcode
 
 ```
-[familienstammbaum person="12" generations="5" view="descendants" height="800px" edit="no"]
+[sippora person="12" generations="5" view="descendants" height="800px" edit="no"]
 ```
 
 | Attribute | Meaning |
@@ -49,7 +53,7 @@ To update, repeat these steps and confirm “Replace current with uploaded”. Y
 | `height` | height of the area, e.g. `800px` or `80vh` |
 | `edit="no"` | always turn off editing on this page |
 
-`[stammbaum]` works as a short form. The German attribute names from earlier versions keep working.
+The older shortcodes `[familienstammbaum]` and `[stammbaum]` keep working, as do the German attribute names from earlier versions.
 
 ## Screenshots
 
@@ -67,7 +71,7 @@ The screenshots show made-up test data.
 - Own tables `wp_famst_persons`, `wp_famst_families`, `wp_famst_children` (modelled on GEDCOM) and `wp_famst_media` (archive; the files themselves live in the WordPress media library).
 - REST API under `/wp-json/famst/v1/` for the interface; writing calls only with `famst_edit_tree` and a WordPress nonce.
 - When the plugin is deleted the data is kept, unless you turned on removal in the settings.
-- Translations: `languages/familienstammbaum.pot` is the template for new languages; German is in `languages/familienstammbaum-de_DE.po`. Texts of the JavaScript app are listed in `includes/class-famst-i18n.php`.
+- Translations: `languages/sippora-genealogy-tree.pot` is the template for new languages; German is in `languages/sippora-genealogy-tree-de_DE.po`. Texts of the JavaScript app are listed in `includes/class-famst-i18n.php`.
 - Privacy note: files in the media library can generally be opened by anyone who knows their address. The archive of living persons is not shown to anonymized visitors; still, do not upload sensitive documents of living persons.
 
 ## Support
@@ -86,9 +90,11 @@ Free software under the GNU General Public License, version 2 or (at your option
 
 <a id="deutsch"></a>
 
-# Familienstammbaum – WordPress-Plugin
+# Sippora – Stammbaum-Plugin für WordPress
 
-[English](#familienstammbaum--family-tree-for-wordpress) · **Deutsch**
+[English](#sippora--genealogy-tree-for-wordpress) · **Deutsch**
+
+*Früher „Familienstammbaum“.*
 
 > Das offizielle, kostenlose Original dieses Plugins gibt es nur hier: https://github.com/Makunia/wordpress-familienstammbaum-plugin
 
@@ -119,14 +125,16 @@ unter **Einstellungen → Allgemein → Sprache der Website**. Auf einer deutsch
 1. Auf GitHub **Code → Download ZIP** wählen.
 2. Im WordPress-Admin: **Plugins → Installieren → Plugin hochladen**, die ZIP-Datei wählen, installieren und aktivieren.
 3. Im Menü **Stammbaum** die erste Person anlegen oder unter **Stammbaum → Import / Export** eine GEDCOM-Datei importieren.
-4. Eine Seite anlegen und den Shortcode einfügen: `[familienstammbaum]`
+4. Eine Seite anlegen und den Shortcode einfügen: `[sippora]`
 
 Für ein Update dieselben Schritte wiederholen und „Vorhandene durch hochgeladene ersetzen“ bestätigen. Die Stammbaum-Daten bleiben erhalten.
+
+**Umstieg von „Familienstammbaum“ (bis Version 1.5.1):** Das Plugin hat einen neuen Namen und Ordner, WordPress sieht es deshalb als neues Plugin. Das alte Plugin deaktivieren und löschen – dabei in den Einstellungen *nicht* „alle Daten entfernen“ aktiviert haben –, dann Sippora installieren und aktivieren. Alle Personen, Archive und Einstellungen sind danach wieder da.
 
 ## Shortcode
 
 ```
-[familienstammbaum person="12" generationen="5" ansicht="nachkommen" hoehe="800px" bearbeiten="nein"]
+[sippora person="12" generationen="5" ansicht="nachkommen" hoehe="800px" bearbeiten="nein"]
 ```
 
 | Parameter | Bedeutung |
@@ -137,7 +145,7 @@ Für ein Update dieselben Schritte wiederholen und „Vorhandene durch hochgelad
 | `hoehe` | Höhe des Bereichs, z. B. `800px` oder `80vh` |
 | `bearbeiten="nein"` | Bearbeitung auf dieser Seite immer ausschalten |
 
-Die englischen Namen (`generations`, `view="ancestors|descendants"`, `height`, `edit="no"`) funktionieren ebenso.
+Die englischen Namen (`generations`, `view="ancestors|descendants"`, `height`, `edit="no"`) funktionieren ebenso, und die bisherigen Shortcodes `[familienstammbaum]` und `[stammbaum]` weiterhin.
 
 ## Screenshots
 
@@ -161,7 +169,7 @@ Die Screenshots zeigen erfundene Testdaten.
 - Eigene Tabellen `wp_famst_persons`, `wp_famst_families`, `wp_famst_children` (an GEDCOM angelehnt) und `wp_famst_media` (Archiv; die Dateien selbst liegen in der WordPress-Mediathek).
 - REST-API unter `/wp-json/famst/v1/` für die Oberfläche; schreibende Aufrufe nur mit `famst_edit_tree` und WordPress-Nonce.
 - Beim Löschen des Plugins bleiben die Daten erhalten, außer dies wurde in den Einstellungen aktiviert.
-- Übersetzung: Die deutschen Texte stehen in `languages/familienstammbaum-de_DE.po`, die Vorlage für weitere Sprachen in `languages/familienstammbaum.pot`.
+- Übersetzung: Die deutschen Texte stehen in `languages/sippora-genealogy-tree-de_DE.po`, die Vorlage für weitere Sprachen in `languages/sippora-genealogy-tree.pot`.
 - Hinweis Datenschutz: Dateien der Mediathek sind über ihre Adresse grundsätzlich öffentlich abrufbar. Das Archiv lebender Personen wird anonymisierten Besuchern nicht angezeigt; heikle Dokumente lebender Personen sollten trotzdem nicht hochgeladen werden.
 
 ## Unterstützen

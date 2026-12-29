@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Familienstammbaum
- * Description:       Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [familienstammbaum] shortcode.
- * Version:           1.5.1
+ * Plugin Name:       Sippora – Genealogy Tree
+ * Description:       Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [sippora] shortcode.
+ * Version:           1.6.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Plugin URI:        https://github.com/Makunia/wordpress-familienstammbaum-plugin
@@ -10,7 +10,7 @@
  * Author URI:        https://github.com/Makunia
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       familienstammbaum
+ * Text Domain:       sippora-genealogy-tree
  * Domain Path:       /languages
  *
  * Copyright (C) 2026 Makunia
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FAMST_VERSION', '1.5.1' );
+define( 'FAMST_VERSION', '1.6.0' );
 define( 'FAMST_FILE', __FILE__ );
 define( 'FAMST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FAMST_URL', plugin_dir_url( __FILE__ ) );
@@ -81,7 +81,7 @@ add_action(
 	function () {
 		// Loads the translations shipped in /languages (installs from GitHub or ZIP).
 		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
-		load_plugin_textdomain( 'familienstammbaum', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'sippora-genealogy-tree', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	},
 	0
 );
@@ -100,7 +100,7 @@ add_action(
 add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),
 	function ( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=famst-tree' ) ) . '">' . esc_html__( 'Open family tree', 'familienstammbaum' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=famst-tree' ) ) . '">' . esc_html__( 'Open family tree', 'sippora-genealogy-tree' ) . '</a>' );
 		return $links;
 	}
 );
@@ -109,7 +109,7 @@ add_filter(
 	'plugin_row_meta',
 	function ( $meta, $file ) {
 		if ( plugin_basename( __FILE__ ) === $file ) {
-			$meta[] = '<a href="https://ko-fi.com/makunfox" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support on Ko-fi', 'familienstammbaum' ) . '</a>';
+			$meta[] = '<a href="https://ko-fi.com/makunfox" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support on Ko-fi', 'sippora-genealogy-tree' ) . '</a>';
 		}
 		return $meta;
 	},

@@ -1,6 +1,6 @@
 <?php
 /**
- * Shortcode [familienstammbaum person="12" generations="4" view="ancestors|descendants" height="720px" edit="no"]
+ * Shortcode [sippora person="12" generations="4" view="ancestors|descendants" height="720px" edit="no"]
  * German attribute names (generationen, ansicht, hoehe, bearbeiten) and values (vorfahren, nachkommen, nein) work as well.
  */
 
@@ -11,10 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 class FAMST_Shortcode {
 
 	public static function init() {
-		add_shortcode( 'familienstammbaum', array( __CLASS__, 'render' ) );
-		// Short German alias, only if no other plugin uses it.
-		if ( ! shortcode_exists( 'stammbaum' ) ) {
-			add_shortcode( 'stammbaum', array( __CLASS__, 'render' ) );
+		add_shortcode( 'sippora', array( __CLASS__, 'render' ) );
+		// Older names, kept for existing pages – only if no other plugin uses them.
+		foreach ( array( 'familienstammbaum', 'stammbaum' ) as $tag ) {
+			if ( ! shortcode_exists( $tag ) ) {
+				add_shortcode( $tag, array( __CLASS__, 'render' ) );
+			}
 		}
 	}
 
@@ -41,12 +43,12 @@ class FAMST_Shortcode {
 				'edit'        => '',
 			),
 			$atts,
-			'familienstammbaum'
+			'sippora'
 		);
 
 		if ( ! FAMST_REST::can_view() ) {
-			return '<div class="famst-notice">' . esc_html__( 'The family tree is only visible to logged-in members.', 'familienstammbaum' ) .
-				' <a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">' . esc_html__( 'Log in', 'familienstammbaum' ) . '</a></div>';
+			return '<div class="famst-notice">' . esc_html__( 'The family tree is only visible to logged-in members.', 'sippora-genealogy-tree' ) .
+				' <a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">' . esc_html__( 'Log in', 'sippora-genealogy-tree' ) . '</a></div>';
 		}
 
 		$editable = (bool) famst_settings( 'frontend_edit' );

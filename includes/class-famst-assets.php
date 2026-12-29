@@ -86,7 +86,7 @@ class FAMST_Assets {
 			'<div class="famst-root" style="height:%s" data-config="%s"><noscript>%s</noscript></div>',
 			esc_attr( $height ),
 			esc_attr( wp_json_encode( $config ) ),
-			esc_html__( 'The family tree requires JavaScript.', 'familienstammbaum' )
+			esc_html__( 'The family tree requires JavaScript.', 'sippora-genealogy-tree' )
 		);
 	}
 }

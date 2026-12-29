@@ -26,16 +26,16 @@ class FAMST_DB {
 	/** Archive entry types with translated labels. */
 	public static function doc_types() {
 		return array(
-			'photo'    => __( 'Photo', 'familienstammbaum' ),
-			'birth'    => __( 'Birth certificate', 'familienstammbaum' ),
-			'baptism'  => __( 'Baptism record', 'familienstammbaum' ),
-			'marriage' => __( 'Marriage certificate', 'familienstammbaum' ),
-			'death'    => __( 'Death certificate', 'familienstammbaum' ),
-			'burial'   => __( 'Grave / gravestone', 'familienstammbaum' ),
-			'census'   => __( 'Census / residence record', 'familienstammbaum' ),
-			'military' => __( 'Military record', 'familienstammbaum' ),
-			'letter'   => __( 'Letter / written document', 'familienstammbaum' ),
-			'other'    => __( 'Other document', 'familienstammbaum' ),
+			'photo'    => __( 'Photo', 'sippora-genealogy-tree' ),
+			'birth'    => __( 'Birth certificate', 'sippora-genealogy-tree' ),
+			'baptism'  => __( 'Baptism record', 'sippora-genealogy-tree' ),
+			'marriage' => __( 'Marriage certificate', 'sippora-genealogy-tree' ),
+			'death'    => __( 'Death certificate', 'sippora-genealogy-tree' ),
+			'burial'   => __( 'Grave / gravestone', 'sippora-genealogy-tree' ),
+			'census'   => __( 'Census / residence record', 'sippora-genealogy-tree' ),
+			'military' => __( 'Military record', 'sippora-genealogy-tree' ),
+			'letter'   => __( 'Letter / written document', 'sippora-genealogy-tree' ),
+			'other'    => __( 'Other document', 'sippora-genealogy-tree' ),
 		);
 	}
 
@@ -531,10 +531,10 @@ class FAMST_DB {
 		$child_id  = (int) $child_id;
 		$parent_id = (int) $parent_id;
 		if ( $child_id === $parent_id ) {
-			return new WP_Error( 'famst_self', __( 'A person cannot be their own parent.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_self', __( 'A person cannot be their own parent.', 'sippora-genealogy-tree' ) );
 		}
 		if ( self::is_ancestor( $child_id, $parent_id ) ) {
-			return new WP_Error( 'famst_cycle', __( 'This link would create a loop in the family tree (the person is already a descendant).', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_cycle', __( 'This link would create a loop in the family tree (the person is already a descendant).', 'sippora-genealogy-tree' ) );
 		}
 		$slot  = ( 'mother' === $role ) ? 'partner2_id' : 'partner1_id';
 		$other = ( 'mother' === $role ) ? 'partner1_id' : 'partner2_id';
@@ -543,10 +543,10 @@ class FAMST_DB {
 		if ( $fid ) {
 			$fam = self::get_family( $fid );
 			if ( (int) $fam[ $slot ] === $parent_id ) {
-				return new WP_Error( 'famst_exists', __( 'This link already exists.', 'familienstammbaum' ) );
+				return new WP_Error( 'famst_exists', __( 'This link already exists.', 'sippora-genealogy-tree' ) );
 			}
 			if ( (int) $fam[ $slot ] ) {
-				return new WP_Error( 'famst_slot', ( 'mother' === $role ? __( 'This person already has a mother. Please remove the parent link first.', 'familienstammbaum' ) : __( 'This person already has a father. Please remove the parent link first.', 'familienstammbaum' ) ) );
+				return new WP_Error( 'famst_slot', ( 'mother' === $role ? __( 'This person already has a mother. Please remove the parent link first.', 'sippora-genealogy-tree' ) : __( 'This person already has a father. Please remove the parent link first.', 'sippora-genealogy-tree' ) ) );
 			}
 			$other_id = (int) $fam[ $other ];
 			if ( $other_id ) {
@@ -577,17 +577,17 @@ class FAMST_DB {
 		$person_id = (int) $person_id;
 		$spouse_id = (int) $spouse_id;
 		if ( $person_id === $spouse_id ) {
-			return new WP_Error( 'famst_self', __( 'A person cannot be married to themselves.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_self', __( 'A person cannot be married to themselves.', 'sippora-genealogy-tree' ) );
 		}
 		$f      = self::t( 'families' );
 		$exists = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $f WHERE (partner1_id = %d AND partner2_id = %d) OR (partner1_id = %d AND partner2_id = %d) LIMIT 1", $person_id, $spouse_id, $spouse_id, $person_id ) ); // phpcs:ignore
 		if ( $exists ) {
-			return new WP_Error( 'famst_exists', __( 'These persons are already linked as a couple.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_exists', __( 'These persons are already linked as a couple.', 'sippora-genealogy-tree' ) );
 		}
 		$p = self::get_person( $person_id );
 		$s = self::get_person( $spouse_id );
 		if ( ! $p || ! $s ) {
-			return new WP_Error( 'famst_missing', __( 'Person not found.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_missing', __( 'Person not found.', 'sippora-genealogy-tree' ) );
 		}
 
 		// Gibt es eine Ein-Eltern-Familie der Person (Kinder ohne zweiten Elternteil)? Dann dort ergänzen.
@@ -621,16 +621,16 @@ class FAMST_DB {
 		$f         = self::t( 'families' );
 
 		if ( $person_id === $child_id ) {
-			return new WP_Error( 'famst_self', __( 'A person cannot be their own child.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_self', __( 'A person cannot be their own child.', 'sippora-genealogy-tree' ) );
 		}
 		if ( self::is_ancestor( $child_id, $person_id ) ) {
-			return new WP_Error( 'famst_cycle', __( 'This link would create a loop in the family tree (the person is already an ancestor).', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_cycle', __( 'This link would create a loop in the family tree (the person is already an ancestor).', 'sippora-genealogy-tree' ) );
 		}
 
 		if ( $family_id ) {
 			$fam = self::get_family( $family_id );
 			if ( ! $fam || ( (int) $fam['partner1_id'] !== $person_id && (int) $fam['partner2_id'] !== $person_id ) ) {
-				return new WP_Error( 'famst_family', __( 'Invalid family.', 'familienstammbaum' ) );
+				return new WP_Error( 'famst_family', __( 'Invalid family.', 'sippora-genealogy-tree' ) );
 			}
 		}
 
@@ -638,10 +638,10 @@ class FAMST_DB {
 		if ( $child_fid ) {
 			$cf = self::get_family( $child_fid );
 			if ( $family_id && $child_fid === $family_id ) {
-				return new WP_Error( 'famst_exists', __( 'This link already exists.', 'familienstammbaum' ) );
+				return new WP_Error( 'famst_exists', __( 'This link already exists.', 'sippora-genealogy-tree' ) );
 			}
 			if ( (int) $cf['partner1_id'] || (int) $cf['partner2_id'] ) {
-				return new WP_Error( 'famst_has_parents', __( 'This person already has parents. Please remove the parent link first, or add the missing parent directly on that person.', 'familienstammbaum' ) );
+				return new WP_Error( 'famst_has_parents', __( 'This person already has parents. Please remove the parent link first, or add the missing parent directly on that person.', 'sippora-genealogy-tree' ) );
 			}
 			// Elternlose Geschwistergruppe: Person herauslösen.
 			$wpdb->delete( self::t( 'children' ), array( 'child_id' => $child_id ) );
@@ -705,7 +705,7 @@ class FAMST_DB {
 		global $wpdb;
 		$fid = self::get_parent_family_id( $child_id );
 		if ( ! $fid ) {
-			return new WP_Error( 'famst_none', __( 'There is no parent link.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_none', __( 'There is no parent link.', 'sippora-genealogy-tree' ) );
 		}
 		$fam = self::get_family( $fid );
 		$slot = null;
@@ -715,7 +715,7 @@ class FAMST_DB {
 			$slot = 'partner2_id';
 		}
 		if ( ! $slot ) {
-			return new WP_Error( 'famst_none', __( 'There is no parent link.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_none', __( 'There is no parent link.', 'sippora-genealogy-tree' ) );
 		}
 		$siblings = self::get_children_ids( $fid );
 		if ( count( $siblings ) <= 1 ) {
@@ -749,7 +749,7 @@ class FAMST_DB {
 		$f   = self::t( 'families' );
 		$fam = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $f WHERE (partner1_id = %d AND partner2_id = %d) OR (partner1_id = %d AND partner2_id = %d) LIMIT 1", $person_id, $spouse_id, $spouse_id, $person_id ), ARRAY_A ); // phpcs:ignore
 		if ( ! $fam ) {
-			return new WP_Error( 'famst_none', __( 'There is no partnership.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_none', __( 'There is no partnership.', 'sippora-genealogy-tree' ) );
 		}
 		$slot = ( (int) $fam['partner1_id'] === (int) $spouse_id ) ? 'partner1_id' : 'partner2_id';
 		$wpdb->update(
@@ -819,7 +819,7 @@ class FAMST_DB {
 		global $wpdb;
 		$attachment_id = (int) $attachment_id;
 		if ( 'attachment' !== get_post_type( $attachment_id ) ) {
-			return new WP_Error( 'famst_attachment', __( 'The file was not found in the media library.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_attachment', __( 'The file was not found in the media library.', 'sippora-genealogy-tree' ) );
 		}
 		$m      = self::t( 'media' );
 		$exists = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $m WHERE person_id = %d AND attachment_id = %d", (int) $person_id, $attachment_id ) ); // phpcs:ignore

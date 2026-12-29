@@ -75,20 +75,20 @@ class FAMST_Gedcom {
 		}
 		if ( preg_match( '/^(BET|FROM)\s+(.+?)\s+(AND|TO)\s+(.+)$/i', $s, $m ) ) {
 			/* translators: 1: earliest date, 2: latest date. */
-			return sprintf( __( 'between %1$s and %2$s', 'familienstammbaum' ), self::date_from_ged( $m[2] ), self::date_from_ged( $m[4] ) );
+			return sprintf( __( 'between %1$s and %2$s', 'sippora-genealogy-tree' ), self::date_from_ged( $m[2] ), self::date_from_ged( $m[4] ) );
 		}
 		$fmt = '%s';
 		if ( preg_match( '/^(ABT|EST|CAL|BEF|AFT|FROM|TO|INT)\s+(.*)$/i', $s, $m ) ) {
 			$p = strtoupper( $m[1] );
 			if ( in_array( $p, array( 'ABT', 'EST', 'CAL' ), true ) ) {
 				/* translators: %s: date. */
-				$fmt = __( 'about %s', 'familienstammbaum' );
+				$fmt = __( 'about %s', 'sippora-genealogy-tree' );
 			} elseif ( 'BEF' === $p || 'TO' === $p ) {
 				/* translators: %s: date. */
-				$fmt = __( 'before %s', 'familienstammbaum' );
+				$fmt = __( 'before %s', 'sippora-genealogy-tree' );
 			} elseif ( 'AFT' === $p || 'FROM' === $p ) {
 				/* translators: %s: date. */
-				$fmt = __( 'after %s', 'familienstammbaum' );
+				$fmt = __( 'after %s', 'sippora-genealogy-tree' );
 			}
 			$s = preg_replace( '/\s*\(.*\)$/', '', $m[2] );
 		}
@@ -174,9 +174,9 @@ class FAMST_Gedcom {
 
 		$l   = array();
 		$l[] = '0 HEAD';
-		$l[] = '1 SOUR FAMILIENSTAMMBAUM';
+		$l[] = '1 SOUR SIPPORA';
 		$l[] = '2 VERS ' . FAMST_VERSION;
-		$l[] = '2 NAME Familienstammbaum (WordPress)';
+		$l[] = '2 NAME Sippora Genealogy Tree (WordPress)';
 		$l[] = '1 DATE ' . strtoupper( gmdate( 'j M Y' ) );
 		$l[] = '1 GEDC';
 		$l[] = '2 VERS 5.5.1';
@@ -371,7 +371,7 @@ class FAMST_Gedcom {
 		}
 		$records = self::parse( $content );
 		if ( ! $records || 'HEAD' !== $records[0]->tag ) {
-			return new WP_Error( 'famst_gedcom', __( 'The file does not seem to be a valid GEDCOM file.', 'familienstammbaum' ) );
+			return new WP_Error( 'famst_gedcom', __( 'The file does not seem to be a valid GEDCOM file.', 'sippora-genealogy-tree' ) );
 		}
 
 		$notes = array();
@@ -432,11 +432,11 @@ class FAMST_Gedcom {
 			$death = self::event_data( $r, array( 'DEAT', 'BURI', 'CREM' ) );
 			if ( $birth['found'] && 'BIRT' !== $birth['tag'] && $birth['date'] ) {
 				/* translators: %s: baptism date. */
-				$birth['date'] = sprintf( __( 'baptized %s', 'familienstammbaum' ), $birth['date'] );
+				$birth['date'] = sprintf( __( 'baptized %s', 'sippora-genealogy-tree' ), $birth['date'] );
 			}
 			if ( $death['found'] && 'DEAT' !== $death['tag'] && $death['date'] ) {
 				/* translators: %s: burial date. */
-				$death['date'] = sprintf( __( 'buried %s', 'familienstammbaum' ), $death['date'] );
+				$death['date'] = sprintf( __( 'buried %s', 'sippora-genealogy-tree' ), $death['date'] );
 			}
 
 			$note_parts = array();

@@ -1,34 +1,25 @@
-# German translation of the Familienstammbaum plugin.
+# German translation of the Sippora – Genealogy Tree plugin.
 # Copyright (C) 2026 Makunia
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Familienstammbaum\n"
-"Language: de_DE\n"
+"Project-Id-Version: Sippora – Genealogy Tree\n"
+"Language: de_DE_formal\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: familienstammbaum\n"
+"X-Domain: sippora-genealogy-tree\n"
 
 #. Plugin Name of the plugin
-#: familienstammbaum.php
-msgid "Familienstammbaum"
-msgstr "Familienstammbaum"
+#: sippora-genealogy-tree.php
+msgid "Sippora – Genealogy Tree"
+msgstr "Sippora – Genealogy Tree"
 
 #. Description of the plugin
-#: familienstammbaum.php
-msgid "Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [familienstammbaum] shortcode."
-msgstr "Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Archiv mit Bildern und Urkunden je Person, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [familienstammbaum]."
-
-#: familienstammbaum.php:103
-msgid "Open family tree"
-msgstr "Stammbaum öffnen"
-
-#: familienstammbaum.php:112
-#: includes/class-famst-admin.php:319
-msgid "Support on Ko-fi"
-msgstr "Auf Ko-fi unterstützen"
+#: sippora-genealogy-tree.php
+msgid "Interactive family tree with portrait pedigree and descendant views, editing right in the tree, photos, a per-person archive for pictures and records, privacy for living persons and GEDCOM import/export. Embed it with the [sippora] shortcode."
+msgstr "Interaktiver Familienstammbaum mit Vorfahren- (Porträt-Ahnentafel) und Nachkommenansicht, Personenverwaltung direkt im Baum, Fotos, Archiv mit Bildern und Urkunden je Person, Datenschutz für lebende Personen sowie GEDCOM-Import/-Export. Einbindung per Shortcode [sippora]."
 
 #: includes/class-famst-admin.php:22
 #: includes/class-famst-admin.php:62
@@ -50,8 +41,8 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: includes/class-famst-admin.php:64
-msgid "Click a person to see details and add relatives. The arrow (›) at the edge takes you to further generations; double-click makes a person the main person. On your site, embed the tree with <code>[familienstammbaum]</code>."
-msgstr "Klicken Sie auf eine Person, um Details zu sehen und Angehörige hinzuzufügen. Mit dem Pfeil (›) am Rand gelangen Sie zu weiteren Generationen; Doppelklick macht eine Person zur Hauptperson. Im Frontend binden Sie den Baum mit <code>[familienstammbaum]</code> ein."
+msgid "Click a person to see details and add relatives. The arrow (›) at the edge takes you to further generations; double-click makes a person the main person. On your site, embed the tree with <code>[sippora]</code>."
+msgstr "Klicken Sie auf eine Person, um Details zu sehen und Angehörige hinzuzufügen. Mit dem Pfeil (›) am Rand gelangen Sie zu weiteren Generationen; Doppelklick macht eine Person zur Hauptperson. Im Frontend binden Sie den Baum mit <code>[sippora]</code> ein."
 
 #: includes/class-famst-admin.php:87
 #: includes/class-famst-i18n.php:18
@@ -312,37 +303,46 @@ msgid "always turn off editing on this page"
 msgstr "Bearbeitung auf dieser Seite immer ausschalten"
 
 #: includes/class-famst-admin.php:313
+msgid "The older shortcodes <code>[familienstammbaum]</code> and <code>[stammbaum]</code> keep working."
+msgstr "Die bisherigen Shortcodes <code>[familienstammbaum]</code> und <code>[stammbaum]</code> funktionieren weiterhin."
+
+#: includes/class-famst-admin.php:314
 msgid "The German attribute names also work: <code>generationen</code>, <code>ansicht=\"vorfahren|nachkommen\"</code>, <code>hoehe</code>, <code>bearbeiten=\"nein\"</code>."
 msgstr "Die deutschen Attribute funktionieren weiterhin: <code>generationen</code>, <code>ansicht=\"vorfahren|nachkommen\"</code>, <code>hoehe</code>, <code>bearbeiten=\"nein\"</code>."
 
-#: includes/class-famst-admin.php:314
+#: includes/class-famst-admin.php:315
 msgid "Permission to edit: capability <code>famst_edit_tree</code> (given to administrators and editors on activation)."
 msgstr "Berechtigung zum Bearbeiten: Fähigkeit <code>famst_edit_tree</code> (bei Aktivierung an Administratoren und Redakteure vergeben)."
 
-#: includes/class-famst-admin.php:318
+#: includes/class-famst-admin.php:319
 msgid "Do you like the plugin? It is free – if it helps you with your family research, you can support its development:"
 msgstr "Gefällt Ihnen das Plugin? Es ist kostenlos – wenn es Ihnen bei der Familienforschung hilft, können Sie die Weiterentwicklung unterstützen:"
 
-#: includes/class-famst-admin.php:331
-#: includes/class-famst-admin.php:346
-#: includes/class-famst-admin.php:369
+#: includes/class-famst-admin.php:320
+#: sippora-genealogy-tree.php:112
+msgid "Support on Ko-fi"
+msgstr "Auf Ko-fi unterstützen"
+
+#: includes/class-famst-admin.php:332
+#: includes/class-famst-admin.php:347
+#: includes/class-famst-admin.php:370
 msgid "You are not allowed to do this."
 msgstr "Keine Berechtigung."
 
-#: includes/class-famst-admin.php:352
+#: includes/class-famst-admin.php:353
 msgid "No file uploaded."
 msgstr "Keine Datei hochgeladen."
 
-#: includes/class-famst-admin.php:356
+#: includes/class-famst-admin.php:357
 msgid "The file is too large (max. 50 MB)."
 msgstr "Die Datei ist zu groß (max. 50 MB)."
 
 #. translators: 1: number of persons, 2: number of families.
-#: includes/class-famst-admin.php:363
+#: includes/class-famst-admin.php:364
 msgid "Import finished. Persons: %1$d, families: %2$d."
 msgstr "Import abgeschlossen. Personen: %1$d, Familien: %2$d."
 
-#: includes/class-famst-admin.php:373
+#: includes/class-famst-admin.php:374
 #: includes/class-famst-i18n.php:97
 msgid "Person deleted."
 msgstr "Person gelöscht."
@@ -1070,10 +1070,14 @@ msgstr "Keine Dateien ausgewählt."
 msgid "Archive entry not found."
 msgstr "Archiv-Eintrag nicht gefunden."
 
-#: includes/class-famst-shortcode.php:48
+#: includes/class-famst-shortcode.php:50
 msgid "The family tree is only visible to logged-in members."
 msgstr "Der Stammbaum ist nur für angemeldete Mitglieder sichtbar."
 
-#: includes/class-famst-shortcode.php:49
+#: includes/class-famst-shortcode.php:51
 msgid "Log in"
 msgstr "Anmelden"
+
+#: sippora-genealogy-tree.php:103
+msgid "Open family tree"
+msgstr "Stammbaum öffnen"

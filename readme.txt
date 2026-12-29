@@ -1,10 +1,10 @@
-=== Familienstammbaum ===
+=== Sippora – Genealogy Tree ===
 Contributors: makunia89
-Tags: family tree, genealogy, gedcom, pedigree, stammbaum
+Tags: family tree, genealogy, gedcom, pedigree, ancestry
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/makunfox
@@ -13,7 +13,7 @@ Interactive family tree: portrait pedigree, descendant view, editing in the tree
 
 == Description ==
 
-Familienstammbaum shows your family tree on your WordPress site and lets you build it right in the tree.
+Sippora shows your family tree on your WordPress site and lets you build it right in the tree.
 The interface is available in English and German and follows the site language.
 
 * Ancestor view (portrait pedigree, 2–7 generations) and descendant view with spouses.
@@ -28,11 +28,11 @@ The interface is available in English and German and follows the site language.
 == Installation ==
 
 1. In WordPress admin: Plugins → Add New → Upload Plugin.
-2. Choose familienstammbaum.zip → Install Now → Activate.
+2. Choose sippora-genealogy-tree.zip → Install Now → Activate.
 3. The menu “Family Tree” appears. Create the first person there, or import a GEDCOM file under
    “Family Tree → Import / Export”.
 4. Create a page (e.g. “Family Tree”) and add the shortcode:
-   [familienstammbaum]
+   [sippora]
    Tip: choose a full-width page template of your theme for plenty of room.
 
 == Usage ==
@@ -48,10 +48,10 @@ The interface is available in English and German and follows the site language.
 
 == Shortcode ==
 
-[familienstammbaum person="12" generations="5" view="descendants" height="800px" edit="no"]
+[sippora person="12" generations="5" view="descendants" height="800px" edit="no"]
 
 German attribute names also work:
-[familienstammbaum person="12" generationen="5" ansicht="nachkommen" hoehe="800px" bearbeiten="nein"]
+[sippora person="12" generationen="5" ansicht="nachkommen" hoehe="800px" bearbeiten="nein"]
 
 == Permissions and privacy ==
 
@@ -62,6 +62,10 @@ German attribute names also work:
 * When the plugin is deleted the data is kept, unless you turned on removal in the settings.
 
 == Changelog ==
+
+= 1.6.0 =
+* New name: Sippora – Genealogy Tree (formerly Familienstammbaum).
+* New shortcode [sippora]; [familienstammbaum] and [stammbaum] keep working.
 
 = 1.5.1 =
 * Ko-fi support link on the settings page and in the plugin list (admins only).
